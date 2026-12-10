@@ -1,0 +1,61 @@
+/* Shared visual polish. No changes to content, navigation destinations or terminal logic. */
+:root {
+  --motion-fast: 160ms;
+  --motion-normal: 240ms;
+  --motion-ease: cubic-bezier(.2,.65,.35,1);
+}
+.site-nav a {
+  border-bottom: 2px solid transparent;
+  transition: color var(--motion-normal), border-color var(--motion-normal),
+    text-shadow var(--motion-normal);
+}
+.site-nav a[aria-current="page"] { border-bottom-color: var(--accent); }
+.logo, .profile-links a { transition: color var(--motion-fast), text-shadow var(--motion-fast); }
+.button, .menu-toggle, .skill-controls button {
+  transition: background-color var(--motion-fast), color var(--motion-fast),
+    border-color var(--motion-fast), box-shadow var(--motion-fast), filter var(--motion-fast);
+}
+.card, .credential, .case-content section, .case-sidebar section {
+  transition: border-color var(--motion-normal), box-shadow var(--motion-normal),
+    transform var(--motion-normal) var(--motion-ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .card:hover, .credential:hover {
+    border-color: var(--accent-border);
+    box-shadow: 0 8px 26px color-mix(in srgb, var(--accent) 9%, transparent);
+    transform: translateY(-3px);
+  }
+  .case-content section:hover, .case-sidebar section:hover {
+    border-color: var(--accent-border);
+  }
+  .logo:hover { text-shadow: 0 0 16px color-mix(in srgb, var(--accent) 55%, transparent); }
+  .button:hover { box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 13%, transparent); }
+}
+@media (hover: none), (pointer: coarse) { .card:hover { transform: none; } }
+.card:focus-within, .credential:focus-within { border-color: var(--accent-border); }
+
+/* Short entrances leave the content readable from the first frame. */
+@keyframes portfolio-enter {
+  from { opacity: .72; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .page-header, .case-header, .intro { animation: portfolio-enter 340ms var(--motion-ease) both; }
+  .hero .terminal { animation: portfolio-enter 400ms var(--motion-ease) both; }
+  .reveal-on-entry { animation: portfolio-enter 340ms var(--motion-ease) both; }
+}
+/* Progressive enhancement: cross-document transitions on supported same-origin browsers.
+   Ordinary HTML navigation is the fallback; no links are intercepted or delayed. */
+@view-transition { navigation: auto; }
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) { animation-duration: 150ms; animation-timing-function: ease-out; }
+  ::view-transition-new(root) { animation-duration: 230ms; animation-timing-function: ease-in; }
+}
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; }
+  .card:hover, .credential:hover { transform: none; }
+}
+@media print {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

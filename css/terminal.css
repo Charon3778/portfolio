@@ -13,3 +13,27 @@
 .terminal-status button { margin-left: auto; color: var(--accent); background: transparent; border: 1px solid #31583f; border-radius: 4px; padding: 5px 10px; font: inherit; }
 .terminal.paused .cursor { animation: none; }
 @media(max-width: 450px) { .feed { padding: 12px; font-size: .7rem; } .terminal { aspect-ratio: auto; min-height: 350px; } .feed { height: 265px; flex: 1 0 265px; } }
+
+/* The live feed and simulated command console occupy the same square. */
+.terminal [hidden] { display: none !important; }
+.terminal-console { display: flex; flex: 1; flex-direction: column; min-height: 0; padding: 12px; gap: 10px; font: .8rem/1.6 var(--mono); }
+.terminal-log { flex: 1; min-height: 0; overflow: auto; overflow-wrap: anywhere; padding: 3px 4px 8px; color: var(--text); scrollbar-color: #31583f transparent; }
+.terminal-entry { margin-bottom: 12px; white-space: pre-wrap; }
+.terminal-entry-command { color: var(--accent); margin-bottom: 4px; }
+.terminal-entry-output { color: var(--text); }
+.terminal-entry-output a { display: block; margin-top: 4px; }
+.terminal-shortcuts { display: flex; gap: 5px; flex-wrap: wrap; }
+.terminal-shortcuts button,.terminal-form button { background: #142019; border: 1px solid #31583f; color: var(--accent); font: inherit; border-radius: 3px; padding: 4px 7px; }
+.terminal-shortcuts button:hover,.terminal-form button:hover,.terminal-status button:hover { background: #1c3324; }
+.terminal-form { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; border-top: 1px solid #253b30; padding-top: 9px; }
+.terminal-form label { color: var(--accent); font-size: .75rem; }
+.terminal-form input { flex: 1 1 70px; min-width: 0; color: var(--text); background: #080e0c; border: 1px solid #31583f; border-radius: 3px; padding: 6px; font: inherit; }
+.terminal-form input::placeholder { color: var(--muted); }
+.terminal-status #terminal-mode { margin-left: 0; white-space: nowrap; }
+.terminal-status #terminal-pause { margin-left: auto; }
+.terminal-status #terminal-mode[aria-pressed="true"] { margin-left: auto; background: #17291e; }
+@media(max-width: 450px) {
+  .terminal.interactive { min-height: 420px; }
+  .terminal-console { flex: 1 0 335px; font-size: .74rem; }
+  .terminal-status { padding: 10px 8px; gap: 5px; font-size: .63rem; }
+}

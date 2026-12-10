@@ -79,3 +79,17 @@
 .site-nav a[data-page="projects"] { --nav-accent: #c59aff; }
 .site-nav a[data-page="lab"] { --nav-accent: #45e1e5; }
 .site-nav a[data-page="contact"] { --nav-accent: #ff91bf; }
+
+:root[data-theme="resume"] {
+  --background: #090c0e;
+  --panel: #151a20;
+  --accent: #dce5ed;
+  --muted: #a7b4bf;
+  --text: #edf1f6;
+  --border: #333c44;
+  --accent-border: #606e7b;
+  --tag-text: #dce5ed;
+  --tag-bg: #25313b;
+  --art-glow: #334155;
+}
+.site-nav a[data-page="resume"] { --nav-accent: #dce5ed; }

@@ -1,0 +1,19 @@
+.about-intro { max-width: 850px; margin-bottom: 50px; display: grid; gap: 20px; }
+.about-intro p { max-width: 740px; }
+.skills-heading { display: grid; gap: 10px; margin-bottom: 22px; }
+.skill-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.skill-controls button { padding: 9px 13px; border: 1px solid var(--border); border-radius: 5px; background: var(--panel); color: var(--muted); font: .8rem var(--mono); }
+.skill-controls button:hover { border-color: var(--accent); color: var(--accent); }
+.skill-controls button[aria-pressed="true"] { background: var(--tag-bg); color: var(--accent); border-color: var(--accent); }
+.skill-result { font: .8rem var(--mono); color: var(--muted); margin-bottom: 16px; }
+.skill-card[hidden] { display: none; }
+.skill-card h3 { min-height: 1.2em; }
+.skill-card .text-link { align-self: flex-start; }
+.skill-icon { color: var(--accent); font: 1rem var(--mono); letter-spacing: .04em; }
+.credential-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+.credential { display: grid; gap: 8px; align-content: start; padding: 21px; background: var(--panel); border: 1px solid var(--border); border-radius: 8px; }
+.credential .eyebrow { font-size: .72rem; }
+.credential p { font-size: .9rem; }
+.education-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; }
+@media(max-width: 710px) { .credential-list,.education-grid { grid-template-columns: 1fr; } }
+.skill-controls[hidden], .skill-result[hidden] { display: none; }

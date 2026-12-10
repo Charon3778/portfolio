@@ -1,0 +1,14 @@
+/* Original personal monogram. Colors follow the active page palette. */
+.logo { display: inline-flex; align-items: center; gap: 8px; }
+.logo-mark { width: 38px; height: 38px; flex: none; color: var(--accent); }
+.logo-mark path { stroke: currentColor; }
+.brand-story { display: grid; grid-template-columns: minmax(115px, .65fr) minmax(0, 2fr); gap: 26px; align-items: center; }
+.brand-emblem { display: grid; justify-items: center; gap: 10px; }
+.brand-emblem .logo-mark { width: 120px; height: 120px; }
+.brand-emblem figcaption { color: var(--muted); font: .7rem var(--mono); text-align: center; }
+.brand-copy { display: grid; gap: 12px; }
+.brand-values { display: grid; gap: 10px; }
+.brand-values div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; border-left: 2px solid var(--accent-border); padding-left: 12px; }
+.brand-values strong { color: var(--accent); font-size: .9rem; }
+.brand-values p { font-size: .9rem; }
+@media(max-width: 580px) { .brand-story { grid-template-columns: 1fr; } .brand-emblem { margin: 0; } }

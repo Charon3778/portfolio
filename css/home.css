@@ -4,3 +4,7 @@
 .role { color: var(--accent); font: 1.05rem/1.65 var(--mono); }
 .intro p { max-width: 510px; }
 @media(max-width: 800px) { .hero { grid-template-columns: 1fr; } }
+
+.profile-links { display: flex; flex-wrap: wrap; gap: 20px; font: .85rem/1.5 var(--mono); }
+.profile-links a { color: var(--muted); }
+.profile-links a:hover { color: var(--accent); }
