@@ -29,6 +29,7 @@
 .case-media img { display: block; width: 100%; height: auto; border-radius: 5px; }
 .case-next { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; padding-bottom: 48px; }
 @media(max-width: 800px) { .case-grid { grid-template-columns: 1fr; } }
+<<<<<<< HEAD
 
 .interactive-demo { margin: 0 0 36px; padding: clamp(14px,2vw,24px); border: 1px solid var(--border); background: var(--panel); border-radius: 8px; display: grid; gap: 16px; }
 .demo-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
@@ -57,3 +58,5 @@
 .case-cover { padding: 8px; border-style: solid; }
 .case-cover figcaption { padding: 0 8px 8px; }
 @media(max-width: 480px) { .case-scene-flow { flex-direction: column; align-items: stretch; } .case-scene-flow > div { flex-basis: auto; } .case-scene-flow > span { align-self: center; transform: rotate(90deg); } }
+=======
+>>>>>>> parent of 8f6da95 (Adding project examples)
