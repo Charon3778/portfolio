@@ -1,0 +1,219 @@
+
+/* Offline portfolio demo: uses the original font fallback. */
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0px;
+    font-family: Helvetica;
+    background-color: rgb(0, 0, 0);
+    color: white;
+    overflow-x: hidden;
+    width: 100vw;
+
+    /* Added to push footer to the bottom */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    color: rgb(0, 0, 0);
+    background-color: rgb(214, 19, 19);
+}
+
+.text-center {
+    text-align: center;
+}
+
+/* ===== Hero slideshow ===== */
+
+.hero {
+    position: relative;
+    width: 100%;
+    height: 70vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    animation: imageFade 20s infinite;
+    background-size: cover;
+    background-position: center;
+}
+
+.overlay {
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    color: white;
+    text-align: center;
+    background-color: rgba(0, 0, 0, 0.5);
+    padding: 20px;
+    border-radius: 20px;
+}
+
+@keyframes imageFade {
+    0%, 20%, 100% {
+        background-image: url('../images/american.png');
+    }
+
+    25%, 45% {
+        background-image: url('../images/hotrod.jpeg');
+    }
+
+    50%, 70% {
+        background-image: url('../images/icon.jpeg');
+    }
+
+    75%, 95% {
+        background-image: url('../images/ganster.png');
+    }
+}
+
+body::after {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+    z-index: -1;
+    content: url('../images/american.png')
+             url('../images/hotrod.jpeg')
+             url('../images/icon.jpeg')
+             url('../images/ganster.png');
+}
+
+.bg-red {
+    background-color: rgb(214, 19, 19);
+}
+
+/* ===== Homepage car image glow ===== */
+
+.hero + .bg-red-wrapper .alt-image img {
+    box-shadow: 0 0 10px #e67f24;
+}
+
+/* ===== Homepage car section typography ===== */
+
+/* Car category headings */
+
+.hero + .bg-red-wrapper .alt-content h2 {
+    font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1.2;
+    margin: 0 0 12px;
+}
+
+/* Car category descriptions */
+
+.hero + .bg-red-wrapper .alt-content p {
+    font-size: clamp(1rem, 1.8vw, 1.25rem);
+    line-height: 1.6;
+    margin: 0 0 20px;
+}
+
+/* See more buttons */
+
+.hero + .bg-red-wrapper .alt-content .btn {
+    font-size: clamp(1rem, 1.6vw, 1.125rem);
+    line-height: 1.4;
+}
+
+/* ===== Locks footer to the bottom of the screen ===== */
+
+footer {
+    margin-top: auto;
+}
+
+/* ===== Shared footer ===== */
+
+.site-footer {
+    background: #000;
+    color: #fff;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.footer-logo {
+    max-width: 200px;
+    margin-bottom: 10px;
+}
+
+.slogan {
+    font-size: 1.1rem;
+    font-style: italic;
+    margin: 0 0 20px;
+}
+
+.footer-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 20px;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.site-footer a {
+    color: #e67f24;
+    text-decoration: none;
+}
+
+/* Hover / keyboard focus: orange button with black text */
+
+.footer-nav a,
+.social a {
+    padding: 8px 16px;
+    border-radius: 999px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.footer-nav a:hover,
+.footer-nav a:focus-visible,
+.social a:hover,
+.social a:focus-visible {
+    background-color: #e67f24;
+    color: #000;
+}
+
+.social {
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+}
+
+.social a {
+    margin: 0 4px;
+}
+
+.site-footer address {
+    font-style: normal;
+}
+
+.site-footer address p {
+    margin: 5px 0;
+}
+
+/* ===== Screen-reader-only text ===== */
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+/* ===== Typography ===== */
+
+h1,
+h2 {
+    font-family: "Barlow Condensed", Helvetica, Arial, sans-serif;
+}
