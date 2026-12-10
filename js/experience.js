@@ -1,37 +1,38 @@
-// The dock uses fixed, pre-authored HTML. Without JavaScript, all milestones remain readable.
+// Stable timeline: details stay in normal flow; only visibility changes.
 (() => {
   const layout = document.querySelector(".career-dock-layout");
   if (!layout) return;
   const links = [...layout.querySelectorAll(".dock-year")];
   const panels = [...layout.querySelectorAll(".career-spotlight-panel")];
-  if (!links.length || links.length !== panels.length) return;
+  const items = links.map(link => link.closest(".dock-item"));
+  const details = panels.map(panel => panel.querySelector(".career-skill-detail"));
+  if (!links.length || links.length !== panels.length || details.some(detail => !detail)) return;
   layout.classList.add("dock-enhanced");
   let selected = -1;
   function select(index) {
     if (index === selected || index < 0 || index >= panels.length) return;
     selected = index;
     links.forEach((link, i) => {
-      if (i === index) link.setAttribute("aria-current", "true");
+      const active = i === index;
+      if (active) link.setAttribute("aria-current", "true");
       else link.removeAttribute("aria-current");
-      link.closest(".dock-item").classList.toggle("is-active", i === index);
-      link.closest(".dock-item").classList.toggle("is-neighbor", Math.abs(i - index) === 1);
-    });
-    panels.forEach((panel, i) => {
-      const detail = panel.querySelector(".career-skill-detail");
-      detail.hidden = i !== index;
-      detail.classList.toggle("spotlight-enter", i === index);
-      links[i].setAttribute("aria-expanded", String(i === index));
+      items[i].classList.toggle("is-active", active);
+      items[i].classList.toggle("is-neighbor", Math.abs(i - index) === 1);
+      details[i].setAttribute("aria-hidden", String(!active));
+      link.setAttribute("aria-expanded", String(active));
     });
   }
   links.forEach((link, i) => {
-    link.addEventListener("pointerenter", event => {
+    // The whole stationary milestone row is the hover target; spacer gaps are not.
+    const activateHover = event => {
       if (event.pointerType === "mouse" || event.pointerType === "pen") select(i);
-    });
+    };
+    items[i].addEventListener("pointerenter", activateHover);
+    items[i].addEventListener("pointermove", activateHover);
     link.addEventListener("focus", () => select(i));
     link.addEventListener("click", event => {
       event.preventDefault();
       select(i);
-
     });
     link.addEventListener("keydown", event => {
       const delta = event.key === "ArrowDown" ? 1 : event.key === "ArrowUp" ? -1 : 0;
