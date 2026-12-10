@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Josh Shollenberger | Portfolio</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #38bdf8;
+            --border: #334155;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 2rem 1rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-main);
+        }
+
+        .subtitle {
+            color: var(--accent);
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .bio {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 1.5rem auto;
+        }
+
+        .links a {
+            color: var(--text-main);
+            text-decoration: none;
+            margin: 0 0.5rem;
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            transition: all 0.2s;
+            display: inline-block;
+        }
+
+        .links a:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        section {
+            margin-bottom: 3rem;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid var(--accent);
+            padding-left: 0.5rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.5rem;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent);
+        }
+
+        .card h3 {
+            margin-bottom: 0.5rem;
+            color: var(--accent);
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .tag {
+            display: inline-block;
+            background-color: rgba(56, 189, 248, 0.1);
+            color: var(--accent);
+            font-size: 0.75rem;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            margin-right: 0.25rem;
+            margin-bottom: 0.25rem;
+        }
+
+        footer {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-top: 4rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Josh Shollenberger</h1>
+        <div class="subtitle">Computer Science Student & IT Support Professional</div>
+        <p class="bio">
+            Detail-oriented IT support and operations professional with experience in technical troubleshooting, hardware/software maintenance, and systems analysis. Currently pursuing a Computer Science degree while building expertise in networking, cybersecurity, and AI-enabled technologies.
+        </p>
+        <div class="links">
+            <a href="https://linkedin.com" target="_blank">LinkedIn</a>
+            <a href="https://github.com/Charon3778" target="_blank">GitHub</a>
+            <a href="mailto:joshuashollenberger@me.com">Contact</a>
+        </div>
+    </header>
+
+    <main>
+        <section>
+            <h2>Core Competencies</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>IT Support & Systems</h3>
+                    <p>Hardware and software troubleshooting, workstation maintenance, POS systems, and network configuration.</p>
+                    <span class="tag">Troubleshooting</span>
+                    <span class="tag">Networking</span>
+                    <span class="tag">Administration</span>
+                </div>
+                <div class="card">
+                    <h3>Data & Analysis</h3>
+                    <p>Synthesizing complex technical information, evaluating AI tool outputs, and maintaining strict quality assurance.</p>
+                    <span class="tag">Data Analysis</span>
+                    <span class="tag">Synthesis</span>
+                    <span class="tag">Documentation</span>
+                </div>
+                <div class="card">
+                    <h3>Development & Security</h3>
+                    <p>Building foundational knowledge in computer science, Linux environments, and security principles.</p>
+                    <span class="tag">Kali Linux</span>
+                    <span class="tag">Independent Research</span>
+                    <span class="tag">Collaboration</span>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Semester Showcase</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Web Design Portfolio</h3>
+                    <p>Designed and deployed a fully responsive personal portfolio website using modern HTML5 and CSS3, hosted securely via Vercel and Cloudflare.</p>
+                    <span class="tag">HTML/CSS</span>
+                    <span class="tag">Git</span>
+                    <span class="tag">Deployment</span>
+                </div>
+                <div class="card">
+                    <h3>Upcoming Project</h3>
+                    <p>Space reserved for next semester's coursework and technical projects.</p>
+                    <span class="tag">Computer Science</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Josh Shollenberger. Built with HTML & CSS.</p>
+    </footer>
+
+</body>
+</html>
