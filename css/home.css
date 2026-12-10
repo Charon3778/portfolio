@@ -1,0 +1,6 @@
+.hero { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: clamp(28px,6vw,84px); padding: clamp(50px,9vw,116px) 0; }
+.intro { display: grid; gap: 22px; }
+.intro h1 { overflow-wrap: anywhere; }
+.role { color: var(--accent); font: 1.05rem/1.65 var(--mono); }
+.intro p { max-width: 510px; }
+@media(max-width: 800px) { .hero { grid-template-columns: 1fr; } }

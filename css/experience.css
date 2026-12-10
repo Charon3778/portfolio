@@ -1,0 +1,3 @@
+.timeline { display: grid; gap: 22px; border-left: 1px solid var(--accent-border); padding-left: 25px; margin: 8px 0 60px; }
+.timeline .card { position: relative; }
+.timeline .card::before { content: ""; position: absolute; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); left: -31px; top: 30px; }

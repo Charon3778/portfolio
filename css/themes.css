@@ -1,0 +1,81 @@
+/* Page palettes: edit these values to change the site colors. */
+:root {
+  --background: #080e0c;
+  --panel: #101a14;
+  --accent: #5df6a1;
+  --muted: #91a69b;
+  --text: #e4e9e6;
+  --border: #253b30;
+  --accent-border: #448a63;
+  --tag-text: #a3d8b7;
+  --tag-bg: #17291e;
+  --art-glow: #193527;
+}
+:root[data-theme="about"] {
+  --background: #080c12;
+  --panel: #101925;
+  --accent: #78b8ff;
+  --muted: #9aaec5;
+  --text: #e4ebf5;
+  --border: #263a50;
+  --accent-border: #426f9d;
+  --tag-text: #b4d6ff;
+  --tag-bg: #172b40;
+  --art-glow: #193c60;
+}
+:root[data-theme="experience"] {
+  --background: #100d08;
+  --panel: #201a10;
+  --accent: #f5c66e;
+  --muted: #b8ad98;
+  --text: #f1e9dc;
+  --border: #403524;
+  --accent-border: #98743e;
+  --tag-text: #f6dca9;
+  --tag-bg: #302515;
+  --art-glow: #49371d;
+}
+:root[data-theme="projects"] {
+  --background: #0e0913;
+  --panel: #1a1225;
+  --accent: #c59aff;
+  --muted: #ad9dbf;
+  --text: #eee6f4;
+  --border: #38294b;
+  --accent-border: #8057b0;
+  --tag-text: #dbc2ff;
+  --tag-bg: #291c3d;
+  --art-glow: #38244f;
+}
+:root[data-theme="lab"] {
+  --background: #080f11;
+  --panel: #102024;
+  --accent: #45e1e5;
+  --muted: #91b3b7;
+  --text: #e3f0f1;
+  --border: #244049;
+  --accent-border: #388a94;
+  --tag-text: #a2e7e9;
+  --tag-bg: #143238;
+  --art-glow: #16454b;
+}
+:root[data-theme="contact"] {
+  --background: #10090e;
+  --panel: #20131b;
+  --accent: #ff91bf;
+  --muted: #c0a2b1;
+  --text: #f5e5ed;
+  --border: #472b3b;
+  --accent-border: #a6577c;
+  --tag-text: #ffbed9;
+  --tag-bg: #341c2b;
+  --art-glow: #51243c;
+}
+
+/* Navigation destination colors remain consistent on every page. */
+.site-nav a[data-page="home"] { --nav-accent: #5df6a1; }
+.site-nav a[data-page="about"] { --nav-accent: #78b8ff; }
+.site-nav a[data-page="experience"] { --nav-accent: #f5c66e; }
+.site-nav a[data-page="projects"] { --nav-accent: #c59aff; }
+.site-nav a[data-page="lab"] { --nav-accent: #45e1e5; }
+.site-nav a[data-page="contact"] { --nav-accent: #ff91bf; }
