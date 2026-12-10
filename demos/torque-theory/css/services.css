@@ -1,0 +1,149 @@
+/* Services introduction */
+.services-intro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    padding: 48px 20px 40px;
+    background-color: rgb(36, 34, 34);
+    color: #ffffff;
+    text-align: center;
+}
+
+.services-intro h1 {
+    margin: 0;
+    font-size: 2.5rem;
+    font-weight: 700;
+}
+
+.services-intro .hero-img {
+    display: block;
+    width: 100%;
+    max-width: 600px;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.services-intro .intro-content {
+    max-width: 900px;
+}
+
+.services-intro h2 {
+    margin: 0 0 8px;
+    color: #e67f24;
+    font-size: 1.5rem;
+}
+
+.services-intro p {
+    margin: 0;
+    line-height: 1.5;
+}
+
+.services-intro .intro-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+/* Services card grid */
+.services-list {
+    padding: 48px 20px 60px;
+    scroll-margin-top: 140px;
+}
+
+.services-list h2 {
+    margin: 0 0 24px;
+    color: #e67f24;
+    font-size: 2rem;
+    text-align: center;
+}
+
+.services-list .card-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.services-list .card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow: hidden;
+    border: 1px solid #5a5a5a;
+    border-radius: 10px;
+    background-color: rgb(36, 34, 34);
+    color: #000;
+    text-align: center;
+}
+
+.services-list .card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.services-list .card-text {
+    padding: 16px;
+    color: white;
+}
+
+.services-list .card-text h3 {
+    margin: 0 0 8px;
+    color: #e67f24;
+    font-size: 1.5rem;
+}
+
+.services-list .card-text p {
+    margin: 0;
+    line-height: 1.5;
+}
+
+.services-list .card .btn {
+    margin: auto 12px 20px;
+}
+
+/* Link buttons */
+.services-page .btn {
+    display: inline-block;
+    padding: 12px 24px;
+    border: 1px solid #252525;
+    border-radius: 7px;
+    background-color: #353434;
+    color: #fff;
+    font-size: 1rem;
+    text-align: center;
+    text-decoration: none;
+}
+
+.services-page .btn-outline {
+    background-color: #ffd08a;
+    border-color: #252525;
+    color: #252525;
+}
+
+.services-page .btn:hover {
+    background-color: #de8c20;
+    color: #000;
+}
+
+.services-page .btn:focus-visible {
+    outline: 3px solid #b01111;
+    outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+    .services-intro,
+    .services-list {
+        padding-top: 32px;
+    }
+
+    .services-list {
+        scroll-margin-top: 180px;
+    }
+}
