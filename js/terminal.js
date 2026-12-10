@@ -1,28 +1,28 @@
 // Edit this list to add or remove skills displayed on the homepage.
 const lines = [
   ["cmd", "josh@portfolio:~$ initialize"],
-  ["dim", "Loading technical profile..."],
+  ["dim", "Configuring Skills Display..."],
   ["ok", "Joshua Shollenberger"],
   ["ok", "Computer Science Student"],
   ["cmd", "josh@portfolio:~$ list_skills"],
-  ["ok", "IT support & troubleshooting"],
-  ["ok", "Hardware / software maintenance"],
-  ["ok", "Networking & Linux environments"],
-  ["ok", "HTML / CSS — Web development"],
-  ["ok", "C# / Unity — Game development"],
-  ["ok", "Blender — 3D modeling"],
+  ["ok", "IT Support & Troubleshooting"],
+  ["ok", "Hardware / Software Maintenance"],
+  ["ok", "Networking & Linux Environments"],
+  ["ok", "HTML / CSS — Web Development"],
+  ["ok", "C# / Unity — Game Development"],
+  ["ok", "Blender — 3D Modeling"],
   ["ok", "Swift / Xcode — Exploring"],
-  ["ok", "Debugging & problem-solving"],
+  ["ok", "Debugging & Problem-Solving"],
   ["cmd", "josh@portfolio:~$ projects"],
-  ["ok", "Beyond the Hearth — 100% grade"],
-  ["ok", "Torque Theory — Web design"],
+  ["ok", "Beyond the Hearth — 100% Grade"],
+  ["ok", "Torque Theory — Web Design"],
   ["ok", "PrivateBrowser — Experimental"],
   ["cmd", "josh@portfolio:~$ load_resume"],
-  ["ok", "Professional experience"],
-  ["ok", "Education & certifications"],
-  ["ok", "Resume available for download"],
+  ["ok", "Professional Experience"],
+  ["ok", "Education & Certifications"],
+  ["ok", "Résumé Available for Download"],
   ["cmd", "josh@portfolio:~$ status"],
-  ["ok", "Always learning. Always building."]
+  ["ok", "Always Learning. Always Building."]
 ];
 const feed = document.querySelector(".feed");
 const pause = document.querySelector("#terminal-pause");

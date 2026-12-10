@@ -42,3 +42,18 @@
 .demo-toolbar p { margin-inline: auto; font: .7rem var(--mono); }
 .demo-frame iframe { display: block; width: 100%; height: clamp(500px, 72vh, 780px); border: 0; background: #080808; }
 .demo-note { font-size: .82rem; }
+
+/* Expandable technical documentation: Beyond the Hearth */
+.case-scene-flow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.case-scene-flow > div { display: grid; flex: 1 1 100px; gap: 5px; padding: 12px; background: var(--background); border: 1px solid var(--border); border-radius: 5px; min-width: 0; }
+.case-scene-flow > span, .case-scene-flow small { color: var(--accent); font-family: var(--mono); }
+.case-scene-flow div span { color: var(--muted); font-size: .8rem; }
+.technical-documentation details { background: var(--background); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+.technical-documentation summary { padding: 15px; cursor: pointer; color: var(--accent); font: .88rem/1.5 var(--mono); }
+.technical-documentation summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+.technical-documentation details[open] summary { border-bottom: 1px solid var(--border); }
+.technical-body { display: grid; gap: 10px; padding: 16px; }
+.technical-files { font-size: .8rem; color: var(--muted); overflow-wrap: anywhere; }
+.case-cover { padding: 8px; border-style: solid; }
+.case-cover figcaption { padding: 0 8px 8px; }
+@media(max-width: 480px) { .case-scene-flow { flex-direction: column; align-items: stretch; } .case-scene-flow > div { flex-basis: auto; } .case-scene-flow > span { align-self: center; transform: rotate(90deg); } }

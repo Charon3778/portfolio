@@ -17,3 +17,33 @@
 .education-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; }
 @media(max-width: 710px) { .credential-list,.education-grid { grid-template-columns: 1fr; } }
 .skill-controls[hidden], .skill-result[hidden] { display: none; }
+
+/* Compact three-line skills cards; native details remain usable without JS. */
+.skill-card { display: block; padding: 0; overflow: hidden; }
+.skill-summary { cursor: pointer; display: grid; gap: 8px; padding: 24px; list-style: none; min-height: 135px; align-content: start; }
+.skill-summary::-webkit-details-marker { display: none; }
+.skill-summary::marker { content: ""; }
+.skill-summary:focus-visible { outline-offset: -4px; border-radius: 8px; }
+.skill-name { font-size: 1.2rem; font-weight: 650; line-height: 1.25; }
+.skill-summary:hover .skill-name, .skill-summary:focus-visible .skill-name { color: var(--accent); }
+.skill-details { padding: 0 24px 24px; display: grid; gap: 16px; }
+.skill-dialog { width: min(560px, calc(100% - 32px)); max-height: 85vh; overflow: auto; padding: 26px; border: 1px solid var(--accent-border); border-radius: 12px; color: var(--text); background: var(--panel); box-shadow: 0 16px 65px #0009; }
+.skill-dialog:not([open]) { display: none; }
+.skill-dialog::backdrop { background: #000b; }
+.skill-dialog-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; border-bottom: 1px solid var(--border); padding-bottom: 18px; }
+.skill-dialog-header > div { display: grid; gap: 8px; }
+.skill-dialog-header h2 { font-size: clamp(1.4rem,4vw,2rem); }
+.skill-close { flex: none; width: 36px; height: 36px; font-size: 1.5rem; line-height: 1; color: var(--accent); background: var(--background); border: 1px solid var(--border); border-radius: 5px; }
+.skill-dialog-content { display: grid; gap: 18px; padding: 22px 0; }
+.skill-dialog-content .text-link { justify-self: start; }
+.skill-dialog-actions { display: flex; justify-content: flex-end; }
+@media(max-width: 450px) { .skill-dialog { padding: 18px; } }
+
+/* Approved portrait alongside the original introduction. */
+.about-profile { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); align-items: center; gap: clamp(24px,5vw,64px); padding: 60px 0 48px; }
+.about-portrait { margin: 0; width: 100%; max-width: 300px; border: 1px solid var(--accent-border); border-radius: 10px; overflow: hidden; box-shadow: 0 0 25px #78b8ff14; }
+.about-portrait img { display: block; width: 100%; height: auto; }
+.about-profile-copy { min-width: 0; }
+.about-profile-copy .page-header { padding: 0 0 20px; }
+.about-profile-copy .about-intro { margin-bottom: 0; }
+@media(max-width: 700px) { .about-profile { grid-template-columns: 1fr; padding: 36px 0; gap: 24px; } .about-portrait { max-width: 240px; } }
