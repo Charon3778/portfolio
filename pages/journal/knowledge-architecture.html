@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="lab">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Joshua Shollenberger — computer science, IT support and technical projects.">
+  <title>Designing an Interactive Knowledge Architecture | Joshua Shollenberger</title>
+  <link rel="stylesheet" href="../../css/global.css">
+  <link rel="stylesheet" href="../../css/themes.css">
+  <link rel="stylesheet" href="../../css/navigation.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <script defer src="../../js/navigation.js"></script>
+  <link rel="stylesheet" href="../../css/animations.css">
+  <script defer src="../../js/animations.js"></script>
+  <link rel="icon" type="image/svg+xml" href="../../assets/branding/favicon.svg">
+  <link rel="stylesheet" href="../../css/branding.css">
+  <link rel="stylesheet" href="../../css/lab.css">
+<link rel="stylesheet" href="../../css/journal.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><div class="container nav-inner">
+    <a class="logo" href="../../index.html" aria-label="Joshua Shollenberger home"><svg class="logo-mark" viewBox="0 0 96 96" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><g stroke="currentColor" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M48 5 88 18V49C88 70 73 83 48 93 23 83 8 70 8 49V18Z"/><path d="M39 28V44Q39 53 30 53Q23 53 23 46M65 28H52Q46 28 46 35Q46 41 54 41H59Q66 41 66 48Q66 54 58 54H46"/><path d="M28 66 34 60 40 66M28 73 34 67 40 73"/><path d="M48 75C42 71 44 65 49 60 48 66 57 67 53 73 52 75 50 76 48 75Z" stroke-width="2.5"/><path d="M60 62 66 67 60 72M69 73H74" stroke-width="2.7"/></g></svg><span>&lt;JS /&gt;</span></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main navigation"><a href="../../pages/about.html" data-page="about">About</a><a href="../../pages/experience.html" data-page="experience">Experience</a><a href="../../pages/projects.html" data-page="projects">Projects</a><a href="../../pages/lab.html" aria-current="page" data-page="lab">Technical Lab</a><a href="../../pages/resume.html" data-page="resume">Résumé</a><a href="../../pages/contact.html" data-page="contact">Contact</a></nav>
+  </div></header>
+  <main id="main" class="container">
+<div class="page-header"><a class="lab-back" href="../journal.html">← Engineering Journal</a><span class="eyebrow">ENGINEERING JOURNAL // Front-end engineering</span><h1>Designing an Interactive Knowledge Architecture<span class="accent">.</span></h1><p>How a circuit-inspired design, progressive disclosure, and real-device testing transformed the About page.</p></div>
+<article class="journal-article">
+<div class="journal-meta"><span>Joshua Shollenberger</span><span>December 11, 2026</span><span>Front-end engineering / User experience</span></div>
+<section><h2>Design Goal</h2><p>I wanted the About page to express how knowledge connects, rather than simply present a list of skills. The career timeline inspired a nervous-system metaphor; the About page extends that idea into an electronic knowledge architecture, where experience, building, and learning connect to a central core of continuous development.</p></section>
+<section><h2>Implementation</h2><p>The design uses a structured HTML knowledge map, CSS circuit traces and SVG charge rings, and lightweight JavaScript. Native disclosure controls reveal the three pathways; individual modules open a details dialog and retain a visual charge after selection. The central core can power all three pathways.</p><p>Five sequentially numbered sections organize the page. The introduction starts open, while later sections expand as the reader scrolls down and fold away on the return journey. Manual controls and direct section links remain available.</p></section>
+<section><h2>Challenges and Solutions</h2><p>Automatic disclosure can create unexpected changes in document height. To avoid feedback loops, expansion and collapse use different viewport thresholds. Sections below the reading area collapse in reverse order, while the introduction remains open by default and focused content is protected. Scroll updates are throttled with requestAnimationFrame.</p><p>A continuously moving charge effect provides a visual invitation to explore the core. The decorative animation pauses outside the viewport, when its section is closed, in an inactive tab, or by user request. Reduced-motion preferences are respected. These are design measures to reduce unnecessary work, not measured performance benchmarks.</p></section>
+<section><h2>Testing and Validation</h2><div class="journal-table-wrap"><table class="journal-table"><thead><tr><th>Test</th><th>Observed result</th></tr></thead><tbody><tr><td>Desktop scroll down and return to top</td><td>Progressive reveal and reverse collapse worked; the initial compact layout returned.</td></tr><tr><td>Manual disclosure and section links</td><td>Manual toggles and direct links to Skills and Education were verified.</td></tr><tr><td>Browser console</td><td>No errors were reported during the tested interaction.</td></tr><tr><td>Physical iPhone / Safari</td><td>Tested the unpublished page over the local Wi-Fi network using iPhone Mirroring. I observed no functionality issues during my review.</td></tr></tbody></table></div></section>
+<section><h2>Lessons Learned</h2><p>A consistent visual metaphor can make technical information easier to explore. Native HTML controls provide a useful baseline before JavaScript enhancement. I learned to consider animation cost, scroll stability, keyboard access, and real-device behavior alongside the visual design.</p><p>Build. Learn. Repeat. is not simply a slogan: it describes how this page evolved through ideas, implementation, testing, and refinement.</p></section>
+<section><h2>Development Note</h2><p>This design was developed through AI-assisted programming, my design feedback, and collaborative testing. The journal records the decisions and observed outcomes, not a claim of independent authorship of every line of code.</p><a class="text-link" href="../about.html#skills">Explore Knowledge Architecture →</a></section>
+</article><div class="lab-bottom"><a class="button" href="../journal.html">← All journal entries</a></div>
+  </main>
+  <footer><div class="container footer-inner"><span>© 2026 Joshua Shollenberger</span><span>BUILD. LEARN. REPEAT.</span></div></footer>
+</body>
+</html>

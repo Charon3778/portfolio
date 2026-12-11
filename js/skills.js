@@ -1,25 +1,55 @@
-// Filters are optional: all skills remain visible without JavaScript.
-const skillControls = document.querySelector(".skill-controls");
+// The branch disclosures are native HTML details elements.
 const skillCards = [...document.querySelectorAll(".skill-card")];
-const skillResult = document.querySelector(".skill-result");
-if (skillControls && skillResult && skillCards.length) {
-  skillControls.hidden = false;
-  skillResult.hidden = false;
-  const filters = [...skillControls.querySelectorAll("button[data-filter]")];
-  function applyFilter(filter) {
-    let shown = 0;
-    skillCards.forEach(card => {
-      const matches = filter === "all" || card.dataset.category === filter;
-      card.hidden = !matches;
-      if (matches) shown++;
+const knowledgeMap = document.querySelector(".knowledge-map");
+const lanes = [...document.querySelectorAll(".knowledge-lane")];
+if (knowledgeMap) {
+  const power = document.getElementById("knowledge-power");
+  const action = document.getElementById("core-power-action");
+  const syncCircuit = () => {
+    lanes.forEach(lane => {
+      const trace = knowledgeMap.querySelector('[data-trace="' + lane.dataset.lane + '"]');
+      if (trace) trace.classList.toggle("trace-powered", lane.open);
     });
-    filters.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.filter === filter)));
-    skillResult.textContent = "Showing " + shown + " of " + skillCards.length + " skill areas";
+    const allPowered = lanes.length > 0 && lanes.every(lane => lane.open);
+    if (power && action) {
+      power.setAttribute("aria-pressed", String(allPowered));
+      action.textContent = allPowered ? "Collapse All Pathways" : "Power All Pathways";
+      knowledgeMap.classList.toggle("core-energized", allPowered);
+    }
+  };
+  if (power && lanes.length) {
+    power.disabled = false;
+    power.addEventListener("click", () => {
+      const next = !lanes.every(lane => lane.open);
+      lanes.forEach(lane => { lane.open = next; });
+      syncCircuit();
+    });
   }
-  filters.forEach(button => button.addEventListener("click", () => applyFilter(button.dataset.filter)));
-  applyFilter("all");
-}
+  lanes.forEach(lane => lane.addEventListener("toggle", syncCircuit));
+  syncCircuit();
 
+  // Pause the decorative current off-screen, in background tabs, or by request.
+  const chip = knowledgeMap.querySelector(".core-chip");
+  const currentToggle = document.getElementById("core-current-toggle");
+  if (chip && currentToggle) {
+    let visible = true, manuallyPaused = false;
+    const updateCurrent = () => {
+      chip.classList.toggle("core-current-paused", !visible || document.hidden || manuallyPaused);
+      currentToggle.textContent = manuallyPaused ? "Resume Current" : "Pause Current";
+    };
+    currentToggle.hidden = false;
+    currentToggle.addEventListener("click", () => { manuallyPaused = !manuallyPaused; updateCurrent(); });
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(entries => {
+        visible = entries[0].isIntersecting;
+        updateCurrent();
+      }, { threshold: 0 });
+      observer.observe(chip);
+    }
+    document.addEventListener("visibilitychange", updateCurrent);
+    updateCurrent();
+  }
+}
 // Enhance the native details cards with a modal dialog when supported.
 const skillDialog = document.querySelector("#skill-dialog");
 if (skillDialog && typeof skillDialog.showModal === "function") {
@@ -43,6 +73,13 @@ if (skillDialog && typeof skillDialog.showModal === "function") {
     summary.addEventListener("click", event => {
       event.preventDefault();
       skillTrigger = summary;
+      // The active module retains its charge, even after the details dialog closes.
+      skillCards.forEach(other => {
+        const active = other === card;
+        other.classList.toggle("is-charged", active);
+        if (active) other.querySelector("summary").setAttribute("aria-current", "true");
+        else other.querySelector("summary").removeAttribute("aria-current");
+      });
       skillDialog.querySelector("#skill-dialog-code").textContent = card.querySelector(".skill-icon").textContent;
       skillDialog.querySelector("#skill-dialog-category").textContent = card.querySelector(".status-label").textContent;
       skillDialog.querySelector("#skill-dialog-title").textContent = card.querySelector(".skill-name").textContent;
@@ -54,3 +91,4 @@ if (skillDialog && typeof skillDialog.showModal === "function") {
     });
   });
 }
+

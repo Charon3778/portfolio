@@ -1,0 +1,14 @@
+/* Shared disclosure shell. Page color comes from the existing theme. */
+.portfolio-section { margin:0 0 24px; border:1px solid var(--border); border-radius:8px; background:var(--panel); scroll-margin-top:100px; }
+.portfolio-section-summary { display:flex; align-items:center; justify-content:space-between; gap:18px; padding:22px clamp(16px,3vw,32px); cursor:pointer; list-style:none; border-radius:8px; }
+.portfolio-section-summary > div { display:grid; gap:6px; min-width:0; }
+.portfolio-section-summary h2 { font-size:clamp(1.45rem,3vw,2.2rem); }
+.portfolio-section-summary::-webkit-details-marker { display:none; }
+.portfolio-section-summary::marker { content:""; }
+.portfolio-section-summary::after { content:"+"; display:grid; place-items:center; width:34px; height:34px; flex:none; border:1px solid var(--accent-border); border-radius:5px; color:var(--accent); font:1.4rem var(--mono); }
+.portfolio-section[open] > .portfolio-section-summary { border-bottom:1px solid var(--accent-border); border-radius:8px 8px 0 0; }
+.portfolio-section[open] > .portfolio-section-summary::after { content:"−"; }
+.portfolio-section-summary:focus-visible { outline:2px solid var(--accent); outline-offset:-4px; }
+@media(hover:hover) { .portfolio-section-summary:hover { background:var(--tag-bg); } }
+.portfolio-section-body { padding:clamp(16px,3vw,32px); }
+.progressive-actions { margin-bottom:18px; display:flex; justify-content:flex-end; }

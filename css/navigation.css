@@ -12,3 +12,7 @@
   .js .menu-toggle { display: block; }
   .js .site-nav:not(.open) { display: none; }
 }
+
+/* The shield wordmark is the Home link across the portfolio. */
+.logo[aria-current="page"] { text-shadow:0 0 10px var(--accent); }
+.logo:focus-visible { outline:2px solid var(--accent); outline-offset:5px; border-radius:4px; }

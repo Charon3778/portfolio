@@ -58,3 +58,37 @@
 .cipher-map div span{font:.75rem var(--mono);color:var(--muted)}
 .cipher-map code{font:clamp(.65rem,2.5vw,1rem) var(--mono);letter-spacing:.06em;color:var(--accent);overflow-wrap:anywhere}
 @media(max-width:560px){.adder-diagram{gap:8px;padding:12px}.adder-signals,.adder-core{font-size:.7rem}.adder-signals span,.adder-core{padding:7px}.lab-table td,.lab-table th{padding:5px;font-size:.75rem}}
+
+/* Overview-only experiment directory: compact, meaningful technical illustrations. */
+.lab-directory { gap:16px; }
+.lab-directory .lab-directory-card { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:12px 10px; padding:14px; align-items:center; }
+.lab-card-visual { grid-column:1/-1; position:relative; display:grid; place-items:center; padding:18px 12px 12px; min-width:0; border:1px solid var(--border); border-radius:5px; background:radial-gradient(ellipse at center,var(--art-glow),transparent 80%),var(--background); }
+.lab-card-visual svg { display:block; width:min(100%,220px); height:auto; color:var(--accent); fill:none; stroke:currentColor; stroke-width:1.65; stroke-linejoin:round; stroke-linecap:round; }
+.lab-card-visual svg text { fill:currentColor; stroke:none; font:700 16px var(--mono); }
+.lab-card-visual svg .diagram-small { font-size:11px; }
+.lab-card-visual svg .diagram-tiny { font-size:9px; }
+.lab-card-visual svg .diagram-lit { fill:var(--accent); fill-opacity:.4; }
+.lab-card-number { position:absolute; top:6px; left:9px; color:var(--muted); font:.68rem var(--mono); }
+.lab-card-copy { display:grid; gap:5px; min-width:0; }
+.lab-card-copy h3 { font-size:clamp(1rem,1.7vw,1.3rem); line-height:1.22; }
+.lab-directory .lab-card-copy p { font:.73rem/1.5 var(--mono); }
+.lab-card-arrow { color:var(--accent); font:1.15rem var(--mono); }
+@media(max-width:560px) {
+  .lab-directory { gap:12px; }
+  .lab-directory .lab-directory-card { grid-template-columns:110px minmax(0,1fr) auto; gap:12px; padding:12px; }
+  .lab-card-visual { grid-column:auto; padding:17px 5px 8px; }
+  .lab-card-copy h3 { font-size:1rem; }
+  .lab-directory .lab-card-copy p { font-size:.68rem; }
+}
+/* Keep one title and one compact navigation footer. */
+.lab-directory .lab-directory-card { grid-template-columns:1fr; gap:12px; }
+.lab-card-copy h3 { font-size:clamp(1rem,1.6vw,1.25rem); }
+.lab-card-footer { display:flex; align-items:center; justify-content:space-between; gap:8px; border-top:1px solid var(--border); padding-top:10px; color:var(--accent); font:.68rem/1.45 var(--mono); }
+.lab-card-footer span:last-child { white-space:nowrap; }
+@media(max-width:560px) {
+  .lab-directory .lab-directory-card { grid-template-columns:104px minmax(0,1fr); gap:8px 12px; }
+  .lab-card-visual { grid-row:1/3; }
+  .lab-card-copy { align-self:end; }
+  .lab-card-footer { align-self:start; flex-wrap:wrap; font-size:.65rem; padding-top:7px; }
+}
+.lab-card-visual svg .diagram-complexity { font-size:20px; letter-spacing:.02em; }

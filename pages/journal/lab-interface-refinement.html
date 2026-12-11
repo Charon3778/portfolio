@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="lab">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Joshua Shollenberger — computer science, IT support and technical projects.">
+  <title>Refining the Technical Lab Interface | Joshua Shollenberger</title>
+  <link rel="stylesheet" href="../../css/global.css">
+  <link rel="stylesheet" href="../../css/themes.css">
+  <link rel="stylesheet" href="../../css/navigation.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <script defer src="../../js/navigation.js"></script>
+  <link rel="stylesheet" href="../../css/animations.css">
+  <script defer src="../../js/animations.js"></script>
+  <link rel="icon" type="image/svg+xml" href="../../assets/branding/favicon.svg">
+  <link rel="stylesheet" href="../../css/branding.css">
+  <link rel="stylesheet" href="../../css/lab.css">
+<link rel="stylesheet" href="../../css/journal.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><div class="container nav-inner">
+    <a class="logo" href="../../index.html" aria-label="Joshua Shollenberger home"><svg class="logo-mark" viewBox="0 0 96 96" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><g stroke="currentColor" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M48 5 88 18V49C88 70 73 83 48 93 23 83 8 70 8 49V18Z"/><path d="M39 28V44Q39 53 30 53Q23 53 23 46M65 28H52Q46 28 46 35Q46 41 54 41H59Q66 41 66 48Q66 54 58 54H46"/><path d="M28 66 34 60 40 66M28 73 34 67 40 73"/><path d="M48 75C42 71 44 65 49 60 48 66 57 67 53 73 52 75 50 76 48 75Z" stroke-width="2.5"/><path d="M60 62 66 67 60 72M69 73H74" stroke-width="2.7"/></g></svg><span>&lt;JS /&gt;</span></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main navigation"><a href="../../pages/about.html" data-page="about">About</a><a href="../../pages/experience.html" data-page="experience">Experience</a><a href="../../pages/projects.html" data-page="projects">Projects</a><a href="../../pages/lab.html" aria-current="page" data-page="lab">Technical Lab</a><a href="../../pages/resume.html" data-page="resume">Résumé</a><a href="../../pages/contact.html" data-page="contact">Contact</a></nav>
+  </div></header>
+  <main id="main" class="container">
+<div class="page-header"><a class="lab-back" href="../journal.html">← Engineering Journal</a><span class="eyebrow">ENGINEERING JOURNAL // Front-end engineering</span><h1>Refining the Technical Lab Interface<span class="accent">.</span></h1><p>Reducing visual clutter while preserving technical depth and making the experiments easier to discover.</p></div>
+<article class="journal-article">
+<div class="journal-meta"><span>Joshua Shollenberger</span><span>December 11, 2026</span><span>Front-end engineering / User experience</span></div>
+<section><h2>Problem</h2><p>The original Technical Lab overview was functional, but each card contained a symbol, a repeated lab label, a title, a paragraph, and a footer. When viewing all six experiments together, I found it difficult to decide where to begin. The information was useful once an experiment was selected, but too much of it competed for attention on the overview.</p></section>
+<section><h2>Design Decisions</h2><p>I wanted each card to communicate the purpose of its experiment through a meaningful visual, not decoration alone. Networking uses a topology, digital logic uses an AND gate, computer architecture uses a CPU and memory diagram, algorithms uses a sorting sequence and Big O notation, systems engineering uses a load balancer and server cluster, and cybersecurity uses a Caesar shift and hashing example.</p><p>Each card now has one title, a compact topic footer, and an obvious launch link. Detailed explanations and interactive controls remain on the individual experiment pages. I replaced the original sorting bars with a comparison-and-swap schematic because the bars alone looked like a generic chart.</p></section>
+<section><h2>Implementation</h2><p>The six illustrations are inline SVG drawings styled with the existing Technical Lab color variables. The overview uses a responsive grid, switching to compact rows on narrow screens. The diagrams are decorative because each card already has a readable title and topic keywords. Every card is a native link with keyboard focus styling. No additional animation loop or external image download is required.</p><p>Sequential section numbering and shared progressive disclosure organize supplementary history and exploration sections. The main experiment directory stays available without requiring a disclosure, and active experiments are not automatically collapsed during interaction.</p></section>
+<section><h2>Testing and Validation</h2><div class="journal-table-wrap"><table class="journal-table"><thead><tr><th>Test</th><th>Observed result</th></tr></thead><tbody><tr><td>Desktop overview</td><td>All six illustrations rendered with the intended theme, compact titles, and footers.</td></tr><tr><td>Navigation</td><td>The Networking card opened its existing experiment; all six local destinations were checked for existence.</td></tr><tr><td>User acceptance</td><td>I found the revised page cleaner and easier to navigate. During my review of the individual experiments, I observed no functionality issues.</td></tr><tr><td>Local reference audit</td><td>No unresolved internal links or asset references were found in the portfolio HTML audit.</td></tr></tbody></table></div></section>
+<section><h2>Lessons Learned</h2><p>More information is not always better information. A well-designed overview should help a visitor recognize a subject, choose an experiment, and explore deeper when ready. Using a technical metaphor for each illustration strengthens the association between the interface and its content without adding unnecessary effects.</p><p>Build. Learn. Repeat. means refining the way knowledge is presented as well as the code behind it.</p></section>
+<section><h2>Development Note</h2><p>This redesign was developed through AI-assisted programming, my design feedback, and collaborative testing. The recorded findings are observations, not formal performance or accessibility certifications.</p><a class="text-link" href="../lab.html">Explore the Technical Lab →</a></section>
+</article><div class="lab-bottom"><a class="button" href="../journal.html">← All journal entries</a></div>
+  </main>
+  <footer><div class="container footer-inner"><span>© 2026 Joshua Shollenberger</span><span>BUILD. LEARN. REPEAT.</span></div></footer>
+</body>
+</html>
