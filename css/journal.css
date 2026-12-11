@@ -1,0 +1,15 @@
+.journal-list{display:grid;gap:16px;padding:0 0 30px}
+.journal-entry{display:grid;gap:12px;padding:clamp(18px,3vw,28px);border:1px solid var(--border);border-radius:8px;background:var(--panel);color:var(--text)}
+.journal-entry:hover,.journal-entry:focus-visible{border-color:var(--accent);text-decoration:none}
+.journal-entry h2{font-size:clamp(1.25rem,2.5vw,1.75rem)}.journal-read{color:var(--accent);font:.82rem var(--mono)}
+.journal-article,.journal-diagnostics{max-width:880px;display:grid;gap:24px;margin-bottom:32px}
+.journal-meta{display:flex;flex-wrap:wrap;gap:10px 20px;color:var(--muted);font:.8rem var(--mono);padding:12px 0;border-block:1px solid var(--border)}
+.journal-article section{display:grid;gap:12px;min-width:0}
+.journal-article h2{font-size:1.45rem}
+.journal-table-wrap{overflow-x:auto}
+.journal-table{border-collapse:collapse;width:100%;font-size:.88rem;min-width:320px;text-align:left}
+.journal-table th,.journal-table td{padding:12px;border-bottom:1px solid var(--border);vertical-align:top}
+.journal-table th{color:var(--accent);background:var(--panel)}.journal-table td{color:var(--muted)}
+.diag-list{display:grid;gap:10px}.diag-list>div{display:grid;grid-template-columns:1fr auto;gap:8px 16px;padding:17px;background:var(--panel);border:1px solid var(--border);border-radius:6px}
+.diag-list p{grid-column:1/-1;font-size:.9rem}.diag-pass,.diag-pending{font:.72rem var(--mono);align-self:center}.diag-pass{color:#6cdda5}.diag-pending{color:#f3c477}
+@media(max-width:550px){.diag-list>div{grid-template-columns:1fr}.journal-table th,.journal-table td{padding:8px}.journal-meta{gap:7px}}

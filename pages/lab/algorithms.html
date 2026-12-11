@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="lab">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Joshua Shollenberger — computer science, IT support and technical projects.">
+  <title>Algorithms | Technical Lab | Joshua Shollenberger</title>
+  <link rel="stylesheet" href="../../css/global.css">
+  <link rel="stylesheet" href="../../css/themes.css">
+  <link rel="stylesheet" href="../../css/navigation.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <script defer src="../../js/navigation.js"></script>
+  <link rel="stylesheet" href="../../css/animations.css">
+  <script defer src="../../js/animations.js"></script>
+  <link rel="icon" type="image/svg+xml" href="../../assets/branding/favicon.svg">
+  <link rel="stylesheet" href="../../css/branding.css">
+  <link rel="stylesheet" href="../../css/lab.css">
+  <script defer src="../../js/lab/algorithms.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><div class="container nav-inner">
+    <a class="logo" href="../../index.html" aria-label="Joshua Shollenberger home"><svg class="logo-mark" viewBox="0 0 96 96" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><g stroke="currentColor" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M48 5 88 18V49C88 70 73 83 48 93 23 83 8 70 8 49V18Z"/><path d="M39 28V44Q39 53 30 53Q23 53 23 46M65 28H52Q46 28 46 35Q46 41 54 41H59Q66 41 66 48Q66 54 58 54H46"/><path d="M28 66 34 60 40 66M28 73 34 67 40 73"/><path d="M48 75C42 71 44 65 49 60 48 66 57 67 53 73 52 75 50 76 48 75Z" stroke-width="2.5"/><path d="M60 62 66 67 60 72M69 73H74" stroke-width="2.7"/></g></svg><span>&lt;JS /&gt;</span></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main navigation"><a href="../../index.html" data-page="home">Home</a><a href="../../pages/about.html" data-page="about">About</a><a href="../../pages/experience.html" data-page="experience">Experience</a><a href="../../pages/resume.html" data-page="resume">Résumé</a><a href="../../pages/projects.html" data-page="projects">Projects</a><a href="../../pages/lab.html" aria-current="page" data-page="lab">Technical Lab</a><a href="../../pages/contact.html" data-page="contact">Contact</a></nav>
+  </div></header>
+  <main id="main" class="container">
+<div class="page-header lab-heading"><a class="lab-back" href="../lab.html">← All experiments</a><span class="eyebrow">LAB 04 // SORT / SEARCH</span><h1>Algorithms<span class="accent">.</span></h1><p>Watch sorting and searching, step by step, with operation counts.</p></div>
+<noscript><p class="lab-safe">Enable JavaScript to use the interactive experiment.</p></noscript>
+<section class="lab-panel"><header><span class="eyebrow">01 / Sorting</span><h2>Sorting visualizer</h2><p>Compare bubble sort and insertion sort on the same eight values. Step through each comparison or move.</p></header><div class="lab-controls"><label>Algorithm<select id="sort-algorithm"><option value="bubble">Bubble sort</option><option value="insertion">Insertion sort</option></select></label><button class="button" id="randomize">New values</button><button class="button" id="sort-reset">Reset</button><button class="button primary" id="sort-step">Step</button><button class="button" id="sort-run">Run</button></div><div class="sort-bars" id="sort-bars" role="img" aria-label="Array values"></div><dl class="lab-metrics" id="sort-metrics" aria-live="polite"></dl><div class="lab-console" id="sort-log" role="status">[READY] Choose an algorithm.</div></section><section class="lab-panel"><header><span class="eyebrow">02 / Searching</span><h2>Binary search</h2><p>Search a sorted array by repeatedly halving the remaining range.</p></header><div class="lab-controls"><label>Target<input id="target" type="number" value="42" min="0" max="100"></label><button id="search-reset" class="button">Start search</button><button id="search-step" class="button primary">Step search</button></div><div id="search-cells" class="search-cells"></div><div class="lab-console" id="search-log" role="status">[READY] Choose a target and start.</div></section>
+<p class="lab-safe">Educational simulation · Browser-only · No external systems affected</p><div class="lab-bottom"><a class="button" href="../lab.html">← Back to Technical Lab</a></div>
+  </main>
+  <footer><div class="container footer-inner"><span>© 2026 Joshua Shollenberger</span><span>BUILD. LEARN. REPEAT.</span></div></footer>
+</body>
+</html>

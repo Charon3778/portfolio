@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="lab">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Joshua Shollenberger — computer science, IT support and technical projects.">
+  <title>Converting Beyond the Hearth to WebGL | Joshua Shollenberger</title>
+  <link rel="stylesheet" href="../../css/global.css">
+  <link rel="stylesheet" href="../../css/themes.css">
+  <link rel="stylesheet" href="../../css/navigation.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <script defer src="../../js/navigation.js"></script>
+  <link rel="stylesheet" href="../../css/animations.css">
+  <script defer src="../../js/animations.js"></script>
+  <link rel="icon" type="image/svg+xml" href="../../assets/branding/favicon.svg">
+  <link rel="stylesheet" href="../../css/branding.css">
+  <link rel="stylesheet" href="../../css/lab.css">
+<link rel="stylesheet" href="../../css/journal.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><div class="container nav-inner">
+    <a class="logo" href="../../index.html" aria-label="Joshua Shollenberger home"><svg class="logo-mark" viewBox="0 0 96 96" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><g stroke="currentColor" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M48 5 88 18V49C88 70 73 83 48 93 23 83 8 70 8 49V18Z"/><path d="M39 28V44Q39 53 30 53Q23 53 23 46M65 28H52Q46 28 46 35Q46 41 54 41H59Q66 41 66 48Q66 54 58 54H46"/><path d="M28 66 34 60 40 66M28 73 34 67 40 73"/><path d="M48 75C42 71 44 65 49 60 48 66 57 67 53 73 52 75 50 76 48 75Z" stroke-width="2.5"/><path d="M60 62 66 67 60 72M69 73H74" stroke-width="2.7"/></g></svg><span>&lt;JS /&gt;</span></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main navigation"><a href="../../index.html" data-page="home">Home</a><a href="../../pages/about.html" data-page="about">About</a><a href="../../pages/experience.html" data-page="experience">Experience</a><a href="../../pages/resume.html" data-page="resume">Résumé</a><a href="../../pages/projects.html" data-page="projects">Projects</a><a href="../../pages/lab.html" aria-current="page" data-page="lab">Technical Lab</a><a href="../../pages/contact.html" data-page="contact">Contact</a></nav>
+  </div></header>
+  <main id="main" class="container">
+<div class="page-header"><a class="lab-back" href="../journal.html">← Engineering Journal</a><span class="eyebrow">ENGINEERING JOURNAL // Game development / Deployment</span><h1>Converting Beyond the Hearth to WebGL<span class="accent">.</span></h1><p>Converting a large Unity project into a playable browser build.</p></div>
+<article class="journal-article"><div class="journal-meta"><span>Joshua Shollenberger</span><span>December 10, 2026</span><span>Initial development record</span></div><section><h2>Problem</h2><p>The original Unity project was approximately 14 GB, too large and unsuitable for direct web deployment. The goal was to create a separate playable edition while preserving the graded project.</p></section><section><h2>Implementation</h2><p>A separate Unity copy used the installed WebGL build target. Initial package errors were encountered; the build eventually completed. Compressed browser files were approximately 326 MB.</p></section><section><h2>Performance refinement</h2><p>The first browser gameplay test was successful but mouse sensitivity and a slight delay were reported. A second build introduced adjustable 25–200% mouse sensitivity, frame-based mouse input, and a browser pixel-ratio cap. The revised build compiled successfully.</p></section><section><h2>Lessons learned and pending work</h2><p>A development project and its deployment build are different artifacts. Browser performance depends on rendering and input handling. The second build still needs gameplay re-testing; hosting limits, asset permissions and further optimization remain open.</p></section><section><h2>Testing and validation</h2><div class="journal-table-wrap"><table class="journal-table"><thead><tr><th>Test</th><th>Observed result</th></tr></thead><tbody><tr><td>WebGL build</td><td>Succeeded; compressed browser files generated.</td></tr><tr><td>Baseline browser gameplay</td><td>User reported gameplay worked well, with sensitive mouse input and slight delay.</td></tr><tr><td>Web edition v2</td><td>Compiled and served locally; responsiveness not yet independently verified.</td></tr></tbody></table></div></section><section><h2>Development note</h2><p>This work was developed through AI-assisted programming, collaborative troubleshooting and iterative testing. This journal documents the implementation and observed results, rather than claiming independent authorship of every line of code.</p></section></article><div class="lab-bottom"><a class="button" href="../journal.html">← All journal entries</a></div>
+  </main>
+  <footer><div class="container footer-inner"><span>© 2026 Joshua Shollenberger</span><span>BUILD. LEARN. REPEAT.</span></div></footer>
+</body>
+</html>
