@@ -1,0 +1,20 @@
+.crypto-timeline{display:grid;gap:18px;padding-left:20px;border-left:1px solid var(--accent-border);margin:32px 0}
+.crypto-era{grid-template-columns:130px minmax(0,1fr);position:relative;margin:0;align-items:start}
+.crypto-era::before{content:"";position:absolute;left:-26px;top:32px;width:10px;height:10px;border-radius:50%;background:var(--accent);border:2px solid var(--background)}
+.crypto-era-number{font:700 2rem var(--mono);color:var(--accent);display:grid;gap:8px}
+.crypto-era-number span{font: .8rem var(--mono);color:var(--muted)}
+.crypto-era>div:last-child{display:grid;gap:12px;min-width:0}
+.crypto-example{display:grid;gap:8px;background:var(--background);border:1px solid var(--border);border-radius:6px;padding:15px;overflow-wrap:anywhere}
+.crypto-example code{font:.85rem/1.7 var(--mono);color:var(--accent)}
+.crypto-example small{color:var(--muted)}
+.wheel-example{display:flex;flex-wrap:wrap;gap:4px}
+.wheel-example span{border:1px solid var(--accent-border);border-radius:6px;padding:10px;font:.85rem var(--mono);color:var(--accent)}
+.crypto-clue{border-style:dashed;color:var(--muted)}
+.crypto-transmission strong,.crypto-challenge output{display:block;font:700 clamp(1rem,3vw,1.6rem)/1.5 var(--mono);margin-top:10px;overflow-wrap:anywhere}
+.crypto-challenge label output{display:inline;font:inherit;margin:0}
+.crypto-challenge details p{margin-top:12px}
+.crypto-status{font:.9rem var(--mono);color:var(--muted)}
+.crypto-status.decoded{color:var(--accent);font-weight:700}
+#signal-reward{background:var(--tag-bg);border:1px solid var(--accent-border);padding:20px;border-radius:6px;display:grid;gap:14px}
+#signal-reward .button{justify-self:start}
+@media(max-width:560px){.crypto-era{grid-template-columns:1fr}.crypto-era-number{font-size:1.5rem}.crypto-timeline{padding-left:14px}.crypto-era::before{left:-20px}}

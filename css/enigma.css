@@ -1,0 +1,12 @@
+.enigma-machine{background:#131b19;border:1px solid #53695d;border-radius:8px;padding:clamp(12px,4vw,28px);box-shadow:inset 0 0 0 4px #222c27;color:#e3e9df;display:grid;gap:18px}
+.enigma-machine-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font:.7rem var(--mono);color:#aab9ab;letter-spacing:.08em}
+.enigma-rotors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.enigma-rotors>div{display:grid;gap:8px;text-align:center;justify-items:center;background:#29342e;border:1px solid #64746a;border-radius:6px;padding:12px 4px;font:.74rem var(--mono)}
+.enigma-rotors strong{background:#eee9d8;color:#20231f;font:700 2rem var(--mono);padding:8px 18px;border-radius:3px;box-shadow:inset 0 0 0 2px #a6a18e}
+.enigma-rotors small{color:#c1cbbf;font-size:.65rem}
+.enigma-lamps{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px;max-width:580px;width:100%;margin:auto}
+.enigma-lamp{display:grid;place-items:center;aspect-ratio:1;max-height:48px;border:1px solid #718076;border-radius:50%;background:#29332d;color:#e4e8df;font:700 .85rem var(--mono)}
+.enigma-lamp.lit{background:#f4d88b;color:#211b0b;border-color:#fff0b5;box-shadow:0 0 9px #c6a86680}
+.enigma-signal{display:flex;justify-content:center;align-items:center;gap:18px;font:.85rem var(--mono);color:#c8d1c4}
+.enigma-signal strong{font-size:1.4rem;color:#f4d88b}
+@media(max-width:560px){.enigma-lamps{gap:5px}.enigma-rotors{gap:6px}.enigma-rotors strong{padding:6px 12px}.enigma-rotors>div{font-size:.65rem}}

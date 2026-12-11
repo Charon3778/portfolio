@@ -1,7 +1,7 @@
 // Edit this list to add or remove skills displayed on the homepage.
 const lines = [
   ["cmd", "josh@portfolio:~$ initialize"],
-  ["dim", "Configuring Skills Display..."],
+  ["dim", "Configuring Skills Display…"],
   ["ok", "Joshua Shollenberger"],
   ["ok", "Computer Science Student"],
   ["cmd", "josh@portfolio:~$ list_skills"],
@@ -11,7 +11,7 @@ const lines = [
   ["ok", "HTML / CSS — Web Development"],
   ["ok", "C# / Unity — Game Development"],
   ["ok", "Blender — 3D Modeling"],
-  ["ok", "Swift / Xcode — Exploring"],
+  ["ok", "Swift / Xcode — Currently Learning"],
   ["ok", "Debugging & Problem-Solving"],
   ["cmd", "josh@portfolio:~$ projects"],
   ["ok", "Beyond the Hearth — 100% Grade"],
@@ -42,8 +42,8 @@ const portfolioCommands = Object.freeze({
   projects: {text: "01 Beyond the Hearth — Unity, 100% course grade\n02 Torque Theory — Web development\n03 PrivateBrowser — Experimental", links:[["All projects","pages/projects.html"],["Beyond the Hearth","pages/projects/beyond-the-hearth.html"],["Torque Theory","pages/projects/torque-theory.html"],["PrivateBrowser","pages/projects/privatebrowser.html"]]},
   resume: {text: "Professional résumé available.", links:[["View résumé","pages/resume.html"],["Download PDF","assets/documents/Joshua_Shollenberger_Resume.pdf"]]},
   experience: {text: "University IT support, logistics, emergency response and operations.", links:[["Career timeline","pages/experience.html"]]},
-  education: {text: "Montana State University — BS Computer Science, expected Dec 2028\nSt. Ambrose University — BA Human Performance & Fitness, Dec 2015", links:[["Education details","pages/about.html#education"]]},
-  certifications: {text: "Cisco Linux Unhatched, Microsoft Office certifications, NREMT and CDL listed in résumé. TryHackMe self-directed coursework.", links:[["Certifications and training","pages/about.html#certifications"]]},
+  education: {text: "Montana State University — B.S. in Computer Science, expected December 2028\nSt. Ambrose University — B.A. in Human Performance and Fitness, December 2015", links:[["Education details","pages/about.html#education"]]},
+  certifications: {text: "Cisco Linux Unhatched, Microsoft Office certifications, NREMT, and CDL are listed in my résumé. TryHackMe coursework is self-directed.", links:[["Certifications and training","pages/about.html#certifications"]]},
   contact: {text: "Connect with me via my professional profiles or email.", links:[["Contact page","pages/contact.html"]]},
   github: {text: "GitHub profile", links:[["Open GitHub","https://github.com/Charon3778"]]},
   linkedin: {text: "LinkedIn profile", links:[["Open LinkedIn","https://www.linkedin.com/in/josh-s-a29ab360/"]]},
