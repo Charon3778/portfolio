@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 245" fill="none">
+  <title>Brain formed from neural pathways and circuit traces</title>
+  <defs>
+    <linearGradient id="surface" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#382a15"/><stop offset="1" stop-color="#19160f"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe6ad"/><stop offset=".55" stop-color="#e9b957"/><stop offset="1" stop-color="#98743e"/></linearGradient>
+    <g id="hemisphere" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M176 52C165 29 141 21 122 32C106 21 80 35 76 55C53 57 40 75 45 96C24 108 28 136 45 150C42 172 63 192 85 188C99 209 129 210 148 191C165 190 176 178 176 157Z" fill="url(#surface)" stroke="url(#gold)" stroke-width="2.6"/>
+      <g stroke="#b18b46" stroke-width="2">
+        <path d="M122 32C107 45 109 58 118 68S144 80 147 99"/>
+        <path d="M76 55C90 65 86 81 73 89S59 110 70 123"/>
+        <path d="M45 96C59 97 66 104 70 123S90 140 103 134"/>
+        <path d="M85 188C86 171 98 161 114 165S141 177 148 191"/>
+        <path d="M45 150C64 151 79 147 90 155"/>
+        <path d="M176 82C156 76 142 62 141 48"/>
+        <path d="M176 152C159 142 146 143 134 153"/>
+      </g>
+      <g stroke="#f5c66e" stroke-width="1.7">
+        <path d="M168 119H148L132 103H109L96 90V72"/>
+        <path d="M168 135H145L128 118H109"/>
+        <path d="M168 166H151L126 141H117"/>
+        <path d="M168 62H155L144 70"/>
+        <path d="M96 143V128L83 115V102"/>
+        <path d="M121 188V178L108 178"/>
+      </g>
+      <g fill="#16120c" stroke="#f5c66e" stroke-width="1.8">
+        <circle cx="96" cy="72" r="4"/><circle cx="109" cy="118" r="4"/><circle cx="117" cy="141" r="4"/><circle cx="144" cy="70" r="4"/><circle cx="83" cy="102" r="4"/><circle cx="108" cy="178" r="4"/><circle cx="147" cy="99" r="3"/><circle cx="70" cy="123" r="3"/>
+      </g>
+      <g stroke="#98743e" stroke-width="1.2"><path d="M45 96H24L13 85H4M45 150H25L14 160H4M76 55L64 43H49"/><circle cx="4" cy="85" r="3"/><circle cx="4" cy="160" r="3"/><circle cx="49" cy="43" r="3"/></g>
+    </g>
+  </defs>
+  <use href="#hemisphere"/><use href="#hemisphere" transform="translate(360 0) scale(-1 1)"/>
+  <path d="M176 159C176 178 166 193 166 202L170 217H190L194 202C194 193 184 178 184 159" fill="#302416" stroke="#e9b957" stroke-width="2"/>
+  <path d="M175 203V245M185 203V245" stroke="#e9b957" stroke-width="1.6"/>
+  <path d="M180 52V183" stroke="#f5c66e" stroke-opacity=".55" stroke-dasharray="3 5"/>
+  <circle cx="180" cy="201" r="5" fill="#100d08" stroke="#f5c66e" stroke-width="2"/>
+</svg>

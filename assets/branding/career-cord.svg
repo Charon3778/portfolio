@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 192" fill="none">
+ <defs>
+  <linearGradient id="core" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#69502a"/><stop offset=".45" stop-color="#eec47a"/><stop offset=".65" stop-color="#a97d3b"/><stop offset="1" stop-color="#69502a"/></linearGradient>
+ </defs>
+ <!-- Continuous nerve fibres, with identical tangent directions at tile boundaries. -->
+ <path d="M24 0C19 32 19 64 24 96S29 160 24 192" stroke="#f5c66e" stroke-opacity=".12" stroke-width="15" stroke-linecap="round"/>
+ <path d="M24 0C19 32 19 64 24 96S29 160 24 192" stroke="url(#core)" stroke-width="7" stroke-linecap="round"/>
+ <path d="M20 0C15 32 15 64 20 96S25 160 20 192" stroke="#c69a53" stroke-width="1.15"/>
+ <path d="M28 0C23 32 23 64 28 96S33 160 28 192" stroke="#e5b96b" stroke-width="1.15"/>
+ <path d="M17 0C13 25 14 53 17 76S23 120 21 145S19 179 17 192M31 0C27 25 28 53 31 76S37 120 35 145S33 179 31 192" stroke="#98743e" stroke-width=".7" stroke-opacity=".7"/>
+ <path d="M23 0C18 32 18 64 23 96S28 160 23 192" stroke="#ffe4ae" stroke-opacity=".7" stroke-width="1.2"/>
+</svg>

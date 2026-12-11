@@ -25,7 +25,7 @@
   links.forEach((link, i) => {
     // The whole stationary milestone row is the hover target; spacer gaps are not.
     const activateHover = event => {
-      if (event.pointerType === "mouse" || event.pointerType === "pen") select(i);
+      if (!matchMedia("(max-width: 640px), (hover: none) and (pointer: coarse)").matches && (event.pointerType === "mouse" || event.pointerType === "pen")) select(i);
     };
     items[i].addEventListener("pointerenter", activateHover);
     items[i].addEventListener("pointermove", activateHover);
@@ -43,4 +43,29 @@
   });
   const initial = panels.findIndex(panel => "#" + panel.id === location.hash);
   select(initial < 0 ? 0 : initial);
+
+  // Touch devices follow the milestone crossing the viewport's reading line.
+  // Selection changes only opacity and color; row geometry stays fixed.
+  const mobile = matchMedia("(max-width: 640px), (hover: none) and (pointer: coarse)");
+  let scrollFrame = 0;
+  function followScroll() {
+    scrollFrame = 0;
+    if (!mobile.matches) return;
+    const line = window.innerHeight * 0.42;
+    let best = -1, distance = Infinity;
+    items.forEach((item, index) => {
+      const rect = item.getBoundingClientRect();
+      if (rect.bottom <= 0 || rect.top >= window.innerHeight) return;
+      const d = Math.max(rect.top - line, line - rect.bottom, 0);
+      if (d < distance) { best = index; distance = d; }
+    });
+    if (best >= 0) select(best);
+  }
+  function scheduleScrollHighlight() {
+    if (mobile.matches && !scrollFrame) scrollFrame = requestAnimationFrame(followScroll);
+  }
+  window.addEventListener("scroll", scheduleScrollHighlight, { passive: true });
+  window.addEventListener("resize", scheduleScrollHighlight, { passive: true });
+  mobile.addEventListener("change", scheduleScrollHighlight);
+  scheduleScrollHighlight();
 })();
