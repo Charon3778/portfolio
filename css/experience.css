@@ -140,3 +140,21 @@ html[data-theme="experience"] { scroll-behavior: auto; }
 @media(max-width:640px) {
  .dock-item:nth-child(even) .dock-marker::after { left:39px; right:auto; }
 }
+
+/* Compact academic coursework inside the current neural milestone. */
+.milestone-course-list { display:grid; gap:7px; padding:0; margin:0; list-style:none; }
+.milestone-course-list li { display:grid; gap:2px; padding:8px 10px; background:var(--background); border:1px solid var(--border); border-radius:4px; min-width:0; }
+.milestone-course-list strong { font:.73rem var(--mono); color:var(--accent); }
+.milestone-course-list span { font-size:.82rem; line-height:1.35; overflow-wrap:anywhere; }
+.milestone-course-links { display:grid; gap:5px; font:.78rem/1.5 var(--mono); }
+.milestone-course-list small { color:var(--muted); font:.69rem/1.45 var(--mono); }
+/* Coursework opens on demand; the semester summary remains compact. */
+.milestone-course-disclosure > summary { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 12px; cursor:pointer; list-style:none; background:var(--background); border:1px solid var(--accent-border); border-radius:5px; }
+.milestone-course-disclosure > summary::-webkit-details-marker { display:none; }
+.milestone-course-disclosure > summary::marker { content:""; }
+.milestone-course-disclosure > summary > span { display:grid; gap:4px; min-width:0; }
+.milestone-course-disclosure > summary strong { color:var(--accent); font-size:.85rem; }
+.milestone-course-disclosure > summary small { color:var(--muted); font:.7rem/1.4 var(--mono); }
+.milestone-course-disclosure > summary::after { content:"+"; color:var(--accent); font:1.2rem var(--mono); flex:none; }
+.milestone-course-disclosure[open] > summary::after { content:"−"; }
+.milestone-course-body { display:grid; gap:12px; padding-top:12px; }
