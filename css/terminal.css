@@ -78,6 +78,8 @@
 }
 
 .feed-seasonal-art[data-month="02"] { color: #ff8eac; }
+.feed-seasonal-art[data-month="03"] { color: #5df6a1; }
+.feed-seasonal-art[data-month="03"] span { color: inherit; }
 .feed-seasonal-art[data-month="11"] { color: #f5c66e; }
 
 .feed-seasonal-art[data-month="01"],

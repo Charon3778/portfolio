@@ -1,3 +1,4 @@
+import easterArt from "./seasonal/easter/art.js";
 import januaryArt from "./seasonal/01-january/art.js";
 import februaryArt from "./seasonal/02-february/art.js";
 import marchArt from "./seasonal/03-march/art.js";
@@ -92,14 +93,37 @@ const monthCommands = new Map(
     return [name.toLowerCase(), month];
   })
 );
-const monthInMontana = new Intl.DateTimeFormat("en-US", {
+const dateInMontana = new Intl.DateTimeFormat("en-US", {
+  year: "numeric",
+  day: "2-digit",
   month: "2-digit",
   timeZone: "America/Denver"
 });
 
-function currentSeason() {
-  const month = monthInMontana.format(Date.now());
-  return seasonalArt[month] ? month : null;
+// Gregorian Easter calculation (Oudin algorithm).
+function easterSunday(year) {
+  const century = Math.floor(year / 100);
+  const goldenNumber = year % 19;
+  const paschalMoon = (century - Math.floor(century / 4) -
+    Math.floor((century - Math.floor((century - 17) / 25)) / 3) +
+    19 * goldenNumber + 15) % 30;
+  const correction = Math.floor(paschalMoon / 28);
+  const moonOffset = paschalMoon - correction *
+    (1 - correction * Math.floor(29 / (paschalMoon + 1)) *
+    Math.floor((21 - goldenNumber) / 11));
+  const weekday = (year + Math.floor(year / 4) + moonOffset + 2 - century +
+    Math.floor(century / 4)) % 7;
+  const offset = moonOffset - weekday;
+  const month = 3 + Math.floor((offset + 40) / 44);
+  return Date.UTC(year, month - 1, offset + 28 - 31 * Math.floor(month / 4));
+}
+
+function currentSeason(now = Date.now()) {
+  const parts = Object.fromEntries(dateInMontana.formatToParts(now).map(part => [part.type, part.value]));
+  const year = Number(parts.year);
+  const today = Date.UTC(year, Number(parts.month) - 1, Number(parts.day));
+  const daysUntilEaster = (easterSunday(year) - today) / 86_400_000;
+  return daysUntilEaster >= 0 && daysUntilEaster < 7 ? "easter" : parts.month;
 }
 
 function createSeasonalArt(month) {
@@ -107,7 +131,7 @@ function createSeasonalArt(month) {
   art.className = "feed-seasonal-art";
   art.dataset.month = month;
   let light = 0;
-  const rows = seasonalArt[month];
+  const rows = month === "easter" ? easterArt : seasonalArt[month];
   const columns = Math.max(15, ...rows.map(row => row.length));
   art.style.setProperty("--art-columns", columns);
   for (const character of rows.map(row => row.padEnd(columns)).join("\n")) {
@@ -305,7 +329,7 @@ if (feed && pause && terminal) {
       if (!command) return;
       const month = monthCommands.get(command);
       const allowed = /^[a-z]{1,20}$/.test(command) &&
-        (command === "clear" || command === "feed" || command === "month" || month ||
+        (command === "clear" || command === "feed" || command === "month" || command === "easter" || month ||
           Object.prototype.hasOwnProperty.call(portfolioCommands, command));
       if (!allowed) {
         appendOutput("", {text:"Command not recognized. Type help for available portfolio commands."});
@@ -320,6 +344,10 @@ if (feed && pause && terminal) {
         appendOutput(command, { text: "Choose a month or type its name.", showMonths: true });
         return;
       }
+      if (command === "easter") {
+        appendOutput(command, { text: "Easter rabbit", month: "easter" });
+        return;
+      }
       if (month) {
         const title = command[0].toUpperCase() + command.slice(1);
         appendOutput(command, { text: title, month });
@@ -327,8 +355,8 @@ if (feed && pause && terminal) {
       }
       if (command === "help") {
         appendOutput(command, {
-          text: portfolioCommands.help.text + "\n\nSeasonal art: type a month name.\n" +
-            [...monthCommands.keys()].join(", ")
+          text: portfolioCommands.help.text + "\n\nSeasonal art: type a month name or easter.\n" +
+            [...monthCommands.keys(), "easter"].join(", ")
         });
         return;
       }
