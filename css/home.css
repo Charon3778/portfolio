@@ -10,5 +10,3 @@
 .profile-links a:hover { color: var(--accent); }
 
 /* Optional, unobtrusive portfolio easter egg. */
-.footer-signal{font:.75rem var(--mono);color:var(--muted);letter-spacing:.1em;padding:8px}
-.footer-signal:hover,.footer-signal:focus-visible{color:var(--accent)}

@@ -1,9 +1,9 @@
-.terminal { aspect-ratio: 1; background: #050a07; border: 1px solid #31583f; border-radius: 9px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 0 40px #5df6a10b; min-width: 0; }
+.terminal { container-type: inline-size; aspect-ratio: 1; background: #050a07; border: 1px solid #31583f; border-radius: 9px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 0 40px #5df6a10b; min-width: 0; }
 .terminal-bar { display: flex; align-items: center; gap: 7px; background: #142019; padding: 15px; border-bottom: 1px solid var(--border); }
 .dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
 .red { background: #ff665d; } .yellow { background: #edbd50; } .green { background: #47ce77; }
 .terminal-title { margin-inline: auto; color: var(--muted); font: .75rem var(--mono); }
-.feed { flex: 1; min-height: 0; overflow: hidden; padding: 20px; font: clamp(.72rem,1.25vw,.91rem)/1.8 var(--mono); display: flex; flex-direction: column; justify-content: flex-start; overflow-wrap: anywhere; }
+.feed { flex: 1; min-height: 0; overflow: hidden; padding: 20px; font: clamp(.72rem,3.25cqi,.91rem)/1.8 var(--mono); display: flex; flex-direction: column; justify-content: flex-start; overflow-wrap: anywhere; }
 .feed-line { margin-bottom: 5px; flex: none; }
 .feed-line.cmd,.ok { color: var(--accent); }
 .feed-line.dim { color: var(--muted); }
@@ -37,3 +37,58 @@
   .terminal-console { flex: 1 0 335px; font-size: .74rem; }
   .terminal-status { padding: 10px 8px; gap: 5px; font-size: .63rem; }
 }
+
+/* Fill and center the seasonal finale within the terminal display. */
+.feed { container-type: size; }
+.feed-seasonal-art {
+  flex: 1;
+  align-self: center;
+  align-content: center;
+  margin: 0;
+  color: var(--accent);
+  font: min(10.5cqh, calc(150cqw / var(--art-columns, 15)))/1.05 var(--mono);
+  white-space: pre;
+  animation: tree-arrive .7s ease-out both;
+}
+.feed-seasonal-exit > * {
+  animation: terminal-scroll-away .65s ease-in both;
+}
+@keyframes terminal-scroll-away { to { transform: translateY(-110cqh); } }
+@keyframes tree-arrive { from { transform: translateY(110cqh); } }
+.feed-seasonal-art .tree-star,
+.feed-seasonal-art .tree-light-0 { color: #ffdb73; }
+.feed-seasonal-art .tree-light-1 { color: #ff8286; }
+.feed-seasonal-art .tree-light-2 { color: #8bd5ff; }
+.feed-seasonal-art .tree-light-3 { color: #bca8ff; }
+.feed-seasonal-art .tree-star { display: inline-block; transform: scale(1.45); }
+.feed-seasonal-art span { animation: tree-lights 1.8s ease-in-out infinite alternate; }
+.feed-seasonal-art .tree-light-1,
+.feed-seasonal-art .tree-light-3 { animation-direction: alternate-reverse; }
+@keyframes tree-lights {
+  from { opacity: .55; text-shadow: none; }
+  to { opacity: 1; text-shadow: 0 0 .26em currentColor; }
+}
+.terminal.paused .feed-seasonal-exit > *,
+.terminal.paused .feed-seasonal-art,
+.terminal.paused .feed-seasonal-art span { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .feed-seasonal-exit > *,
+  .feed-seasonal-art,
+  .feed-seasonal-art span { animation: none; }
+}
+
+.feed-seasonal-art[data-month="02"] { color: #ff8eac; }
+.feed-seasonal-art[data-month="11"] { color: #f5c66e; }
+
+.feed-seasonal-art[data-month="01"],
+.feed-seasonal-art[data-month="04"] { color: #8bd5ff; }
+.feed-seasonal-art[data-month="06"],
+.feed-seasonal-art[data-month="08"],
+.feed-seasonal-art[data-month="10"] { color: #ffb570; }
+.terminal-entry-output .feed-seasonal-art {
+  width: max-content;
+  margin: .5rem auto;
+  font-size: clamp(.8rem, 4cqi, 1.15rem);
+  animation: none;
+}
+.terminal-month-shortcuts { margin-top: .5rem; }

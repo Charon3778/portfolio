@@ -1,29 +1,50 @@
+import januaryArt from "./seasonal/01-january/art.js";
+import februaryArt from "./seasonal/02-february/art.js";
+import marchArt from "./seasonal/03-march/art.js";
+import aprilArt from "./seasonal/04-april/art.js";
+import mayArt from "./seasonal/05-may/art.js";
+import juneArt from "./seasonal/06-june/art.js";
+import julyArt from "./seasonal/07-july/art.js";
+import augustArt from "./seasonal/08-august/art.js";
+import septemberArt from "./seasonal/09-september/art.js";
+import octoberArt from "./seasonal/10-october/art.js";
+import novemberArt from "./seasonal/11-november/art.js";
+import decemberArt from "./seasonal/12-december/art.js";
+
 // Edit this list to add or remove skills displayed on the homepage.
 const lines = [
   ["cmd", "josh@portfolio:~$ initialize"],
   ["dim", "Configuring Skills Display…"],
-  ["ok", "Joshua Shollenberger"],
-  ["ok", "Computer Science Student"],
+  ["init", "Joshua Shollenberger"],
+  ["init", "Computer Science Student"],
   ["cmd", "josh@portfolio:~$ list_skills"],
-  ["ok", "IT Support & Troubleshooting"],
-  ["ok", "Hardware / Software Maintenance"],
-  ["ok", "Networking & Linux Environments"],
-  ["ok", "HTML / CSS — Web Development"],
-  ["ok", "C# / Unity — Game Development"],
-  ["ok", "Blender — 3D Modeling"],
-  ["ok", "Swift / Xcode — Currently Learning"],
-  ["ok", "Debugging & Problem-Solving"],
+  ["skill", "IT Support & Troubleshooting"],
+  ["skill", "Hardware / Software Maintenance"],
+  ["skill", "Networking & Linux Environments"],
+  ["skill", "HTML / CSS — Web Development"],
+  ["skill", "C# / Unity — Game Development"],
+  ["skill", "Blender — 3D Modeling"],
+  ["learning", "Swift / Xcode"],
+  ["skill", "Debugging & Problem-Solving"],
   ["cmd", "josh@portfolio:~$ projects"],
-  ["ok", "Beyond the Hearth — 100% Grade"],
-  ["ok", "Torque Theory — Web Design"],
-  ["ok", "PrivateBrowser — Experimental"],
+  ["complete", "Beyond the Hearth — 100% Grade"],
+  ["complete", "Torque Theory — Web Design"],
+  ["development", "PrivateBrowser — Experimental"],
   ["cmd", "josh@portfolio:~$ load_resume"],
-  ["ok", "Professional Experience"],
-  ["ok", "Education & Certifications"],
-  ["ok", "Résumé Available for Download"],
+  ["ready", "Professional Experience"],
+  ["ready", "Education & Certifications"],
+  ["ready", "Resume Available for Download"],
   ["cmd", "josh@portfolio:~$ status"],
-  ["ok", "Always Learning. Always Building."]
+  ["closing", "Always Learning. Always Building."]
 ];
+const feedPrefixes = {
+  init: "[INIT] ",
+  ready: "[READY] ",
+  skill: "✓ ",
+  learning: "[LEARNING] ",
+  complete: "[COMPLETE] ",
+  development: "[IN DEVELOPMENT] "
+};
 const feed = document.querySelector(".feed");
 const pause = document.querySelector("#terminal-pause");
 const terminal = document.querySelector(".terminal");
@@ -36,24 +57,110 @@ const input = document.querySelector("#terminal-input");
 
 // A fixed allowlist of simulated portfolio commands. Never executes system commands.
 const portfolioCommands = Object.freeze({
-  help: {text: "Available commands:\nwhoami, skills, projects, resume, experience, education, certifications, contact, github, linkedin, lab, clear, feed\n\nUse ↑ / ↓ to recall commands, or choose a shortcut."},
+  help: {text: "Available commands:\nwhoami, skills, projects, resume, experience, education, certifications, contact, linkedin, lab, clear, feed, month\n\nUse ↑ / ↓ to recall commands, or choose a shortcut."},
   whoami: {text: "Joshua Shollenberger\nComputer Science Student | IT Support & Operations", links:[["About me", "pages/about.html"]]},
   skills: {text: "Professional: IT support, Linux, networking, documentation.\nProjects: HTML/CSS, Unity/C#, Blender.\nLearning: cybersecurity, Swift, AI.", links:[["Explore skills directory","pages/about.html#skills"]]},
-  projects: {text: "01 Beyond the Hearth — Unity, 100% course grade\n02 Torque Theory — Web development\n03 PrivateBrowser — Experimental", links:[["All projects","pages/projects.html"],["Beyond the Hearth","pages/projects/beyond-the-hearth.html"],["Torque Theory","pages/projects/torque-theory.html"],["PrivateBrowser","pages/projects/privatebrowser.html"]]},
-  resume: {text: "Professional résumé available.", links:[["View résumé","pages/resume.html"],["Download PDF","assets/documents/Joshua_Shollenberger_Resume.pdf"]]},
+  projects: {text: "[COMPLETE] Beyond the Hearth — Unity, 100% course grade\n[COMPLETE] Torque Theory — Web development\n[IN DEVELOPMENT] PrivateBrowser — Experimental", links:[["All projects","pages/projects.html"],["Beyond the Hearth","pages/projects/beyond-the-hearth.html"],["Torque Theory","pages/projects/torque-theory.html"],["PrivateBrowser","pages/projects/privatebrowser.html"]]},
+  resume: {text: "Professional resume available.", links:[["View resume","pages/resume.html"],["Download PDF","assets/documents/Joshua_Shollenberger_Resume.pdf"]]},
   experience: {text: "University IT support, logistics, emergency response and operations.", links:[["Career timeline","pages/experience.html"]]},
   education: {text: "Montana State University — B.S. in Computer Science, expected December 2028\nSt. Ambrose University — B.A. in Human Performance and Fitness, December 2015", links:[["Education details","pages/about.html#education"]]},
-  certifications: {text: "Cisco Linux Unhatched, Microsoft Office certifications, NREMT, and CDL are listed in my résumé. TryHackMe coursework is self-directed.", links:[["Certifications and training","pages/about.html#certifications"]]},
+  certifications: {text: "Cisco Linux Unhatched, Microsoft Office certifications, NREMT, and CDL are listed in my resume. TryHackMe coursework is self-directed.", links:[["Certifications and training","pages/about.html#certifications"]]},
   contact: {text: "Connect with me via my professional profiles or email.", links:[["Contact page","pages/contact.html"]]},
-  github: {text: "GitHub profile", links:[["Open GitHub","https://github.com/Charon3778"]]},
   linkedin: {text: "LinkedIn profile", links:[["Open LinkedIn","https://www.linkedin.com/in/josh-s-a29ab360/"]]},
   lab: {text: "Technical experiments and learning notes.", links:[["Technical Lab","pages/lab.html"]]}
 });
+const seasonalHoldTicks = Math.ceil(30_000 / 65);
+const seasonalExitTicks = Math.ceil(650 / 65);
+const seasonalArt = {
+  "01": januaryArt,
+  "02": februaryArt,
+  "03": marchArt,
+  "04": aprilArt,
+  "05": mayArt,
+  "06": juneArt,
+  "07": julyArt,
+  "08": augustArt,
+  "09": septemberArt,
+  "10": octoberArt,
+  "11": novemberArt,
+  "12": decemberArt,
+};
+const monthNames = new Intl.DateTimeFormat("en-US", { month: "long", timeZone: "UTC" });
+const monthCommands = new Map(
+  Object.keys(seasonalArt).sort().map(month => {
+    const name = monthNames.format(new Date(Date.UTC(2026, Number(month) - 1, 1)));
+    return [name.toLowerCase(), month];
+  })
+);
+const monthInMontana = new Intl.DateTimeFormat("en-US", {
+  month: "2-digit",
+  timeZone: "America/Denver"
+});
+
+function currentSeason() {
+  const month = monthInMontana.format(Date.now());
+  return seasonalArt[month] ? month : null;
+}
+
+function createSeasonalArt(month) {
+  const art = document.createElement("pre");
+  art.className = "feed-seasonal-art";
+  art.dataset.month = month;
+  let light = 0;
+  const rows = seasonalArt[month];
+  const columns = Math.max(15, ...rows.map(row => row.length));
+  art.style.setProperty("--art-columns", columns);
+  for (const character of rows.map(row => row.padEnd(columns)).join("\n")) {
+    if (character === "o" || character === "★") {
+      const ornament = document.createElement("span");
+      ornament.className = character === "★" ? "tree-star" : "tree-light-" + (light++ % 4);
+      ornament.textContent = character === "★" ? character : "●";
+      art.append(ornament);
+    } else {
+      art.append(character);
+    }
+  }
+  return art;
+}
+
 if (feed && pause && terminal) {
   let index = 0, chars = 0, hold = 0, current = null;
   const cursor = document.createElement("span");
   cursor.className = "cursor";
   let interactive = false;
+  let seasonalMonth = null;
+
+  function showSeasonalArt(month) {
+    seasonalMonth = month;
+    feed.classList.remove("feed-seasonal-exit");
+    feed.replaceChildren(createSeasonalArt(month));
+    hold = seasonalHoldTicks;
+  }
+
+  function trimFeed() {
+    while (feed.scrollHeight > feed.clientHeight && feed.children.length > 2) {
+      feed.firstElementChild.remove();
+    }
+  }
+
+  function showStaticFeed() {
+    feed.replaceChildren();
+    for (const [kind, line] of lines.slice(4, 12)) {
+      const div = document.createElement("div");
+      div.className = "feed-line " + kind;
+      div.textContent = (feedPrefixes[kind] ?? "") + line;
+      feed.append(div);
+    }
+  }
+
+  function expireSeasonalArt() {
+    if (seasonalMonth && currentSeason() !== seasonalMonth) {
+      feed.replaceChildren();
+      seasonalMonth = null;
+      hold = 0;
+      if (paused) showStaticFeed();
+    }
+  }
   let paused = matchMedia("(prefers-reduced-motion: reduce)").matches;
   function updatePause() {
     pause.textContent = paused ? "Play" : "Pause";
@@ -61,11 +168,19 @@ if (feed && pause && terminal) {
     terminal.classList.toggle("paused", paused);
   }
   function tick() {
+    expireSeasonalArt();
     if (paused || interactive || document.hidden) return;
     if (hold > 0) { hold--; return; }
     if (index >= lines.length) {
+      const month = currentSeason();
+      if (feed.classList.contains("feed-seasonal-exit") && month) {
+        showSeasonalArt(month);
+        return;
+      }
+      feed.classList.remove("feed-seasonal-exit");
       index = 0; chars = 0; current = null;
       feed.replaceChildren(cursor);
+      seasonalMonth = null;
     }
     const [kind, line] = lines[index];
     if (!current) {
@@ -75,27 +190,36 @@ if (feed && pause && terminal) {
     }
     chars += 2;
     current.replaceChildren();
-    if (kind === "ok") {
+    if (feedPrefixes[kind]) {
       const tag = document.createElement("span");
       tag.className = "ok";
-      tag.textContent = "[OK] ";
+      tag.textContent = feedPrefixes[kind];
       current.append(tag);
     }
     current.append(document.createTextNode(line.slice(0,chars)));
-    while (feed.scrollHeight > feed.clientHeight && feed.children.length > 2) {
-      feed.firstElementChild.remove();
-    }
+    trimFeed();
     if (chars >= line.length) {
       index++; chars = 0; current = null;
       hold = index === lines.length ? 45 : 6;
+      if (index === lines.length && currentSeason()) {
+        feed.classList.add("feed-seasonal-exit");
+        hold = seasonalExitTicks;
+      }
     }
   }
   pause.hidden = false;
   pause.addEventListener("click", () => { paused = !paused; updatePause(); });
   updatePause();
   if (!paused) feed.replaceChildren(cursor);
-  else { feed.replaceChildren(); for (const [kind,line] of lines.slice(4,12)) { const div = document.createElement("div"); div.className = "feed-line " + kind; div.textContent = (kind==="ok"?"[OK] ":"")+line; feed.append(div); } }
-  pause.addEventListener("click", () => { if (!feed.contains(cursor)) feed.replaceChildren(cursor); });
+  else {
+    const seasonal = currentSeason();
+    showStaticFeed();
+    if (seasonal) {
+      index = lines.length;
+      showSeasonalArt(seasonal);
+    }
+  }
+  pause.addEventListener("click", () => { if (!seasonalMonth && !feed.contains(cursor)) feed.replaceChildren(cursor); });
   setInterval(tick, 65);
 
   if (modeButton && terminalState && consolePanel && log && form && input) {
@@ -124,6 +248,24 @@ if (feed && pause && terminal) {
         }
         if (url.endsWith(".pdf")) link.download = "";
         output.append(link);
+      }
+      if (result.month) {
+        output.append(createSeasonalArt(result.month));
+      }
+      if (result.showMonths) {
+        const shortcuts = document.createElement("div");
+        shortcuts.className = "terminal-shortcuts terminal-month-shortcuts";
+        for (const name of monthCommands.keys()) {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.textContent = name;
+          button.addEventListener("click", () => {
+            runCommand(name);
+            input.focus();
+          });
+          shortcuts.append(button);
+        }
+        output.append(shortcuts);
       }
       entry.append(output);
       log.append(entry);
@@ -161,8 +303,9 @@ if (feed && pause && terminal) {
       }
       const command = raw.trim().toLowerCase();
       if (!command) return;
+      const month = monthCommands.get(command);
       const allowed = /^[a-z]{1,20}$/.test(command) &&
-        (command === "clear" || command === "feed" ||
+        (command === "clear" || command === "feed" || command === "month" || month ||
           Object.prototype.hasOwnProperty.call(portfolioCommands, command));
       if (!allowed) {
         appendOutput("", {text:"Command not recognized. Type help for available portfolio commands."});
@@ -173,6 +316,22 @@ if (feed && pause && terminal) {
       historyIndex = history.length;
       if (command === "clear") { log.replaceChildren(); return; }
       if (command === "feed") { setMode(false); return; }
+      if (command === "month") {
+        appendOutput(command, { text: "Choose a month or type its name.", showMonths: true });
+        return;
+      }
+      if (month) {
+        const title = command[0].toUpperCase() + command.slice(1);
+        appendOutput(command, { text: title, month });
+        return;
+      }
+      if (command === "help") {
+        appendOutput(command, {
+          text: portfolioCommands.help.text + "\n\nSeasonal art: type a month name.\n" +
+            [...monthCommands.keys()].join(", ")
+        });
+        return;
+      }
       appendOutput(command, portfolioCommands[command]);
     }
     modeButton.addEventListener("click", () => setMode(!interactive));
