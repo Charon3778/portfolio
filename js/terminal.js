@@ -1,6 +1,6 @@
 import easterArt from "./seasonal/easter/art.js";
 import januaryArt from "./seasonal/01-january/art.js";
-import februaryArt from "./seasonal/02-february/art.js";
+import februaryArt from "./seasonal/02-february/art.js?v=heart-1";
 import marchArt from "./seasonal/03-march/art.js";
 import aprilArt from "./seasonal/04-april/art.js";
 import mayArt from "./seasonal/05-may/art.js";
