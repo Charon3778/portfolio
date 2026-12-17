@@ -32,8 +32,8 @@
   <h2 id="audit-title">What changed after testing?</h2>
   <p>The first scan caught faint numbers in the sorting lab. It missed a second problem in the illustration on the lab index. Checking the text against the rendered background revealed a line crossing the caption.</p>
   <div class="diag-list">
-    <div><strong>Accessibility</strong><span class="diag-pending">PARTIAL</span>
-      <p>37 pages at two widths. The repeat axe scan found zero automatic violations. I reviewed the eight pages with uncertain contrast and retested the affected illustration. A screen reader walkthrough is still open.</p></div>
+    <div><strong>Accessibility</strong><span class="diag-pass">TESTED PATHS</span>
+      <p>The repeat axe scan found no automated violations across 37 pages at two widths. Windows Narrator announced all six local results on both runs and read the header count aloud. The menu and sorting controls still need a screen reader check.</p></div>
     <div><strong>Keyboard and motion</strong><span class="diag-pass">TESTED PATHS</span>
       <p>Tab reached both diagnostics buttons. Enter and Space ran them. Keyboard navigation reached Services inside the embedded demo. Its slideshow now has a pause control and stays still when reduced motion is on.</p></div>
     <div><strong>Performance</strong><span class="diag-pass">MEASURED LOCALLY</span>
@@ -42,11 +42,12 @@
       <p>On December 17, all seven public pages sampled returned HTTP 200 and all six expected headers. Before deployment, only Strict-Transport-Security was present across those pages. Use Check headers below to repeat the check on this page.</p></div>
   </div>
   <details class="audit-details"><summary>Review the test method and remaining work</summary>
-    <p><strong>Accessibility.</strong> Playwright drove Chromium at 390 × 850 and 1440 × 850 with reduced motion enabled. The 37 pages include five pages in the class demo. Tests covered keyboard access to the skip link and mobile menu on 32 portfolio pages. Both half and full adder tables were checked against their visible headings.</p>
+    <p><strong>Accessibility.</strong> Playwright drove Chromium at 390 × 850 and 1440 × 850 with reduced motion enabled. The scan covered 37 pages, including five in the class demo. It predates the three backdated journal entries. I reviewed eight pages flagged for contrast checks and retested the affected illustration. Tests covered keyboard access to the skip link and mobile menu on 32 portfolio pages. Both half and full adder tables were checked against their visible headings.</p>
     <p><strong>Contrast.</strong> I compared the text color with pixels behind the glyphs on gradients and diagrams. Dimming the highlighted box and shortening a connector raised the lowest sampled contrast in the Algorithms illustration from 2.8:1 to 5.59:1. The audit also covered the terminal ornaments, timeline, workbench, routing map and decorative arrows.</p>
     <p><strong>Performance.</strong> Each page was loaded in three fresh browser contexts at each width. I compared median encoded body bytes for the document and resources completed by 400 ms after load. WebP images and removing unnecessary slideshow downloads accounted for most of the savings. The portfolio homepage requested seasonal art only when needed, bringing its initial request count from 27 to 14.</p>
     <p><strong>Deployment.</strong> I compared HTTPS responses for Home, Diagnostics, Journal, Technical Lab, Beyond the Hearth, Torque Theory and the embedded demo homepage with the five settings in vercel.json. Each matched. I also checked the existing HTTPS policy. The sandboxed demo retained same-origin framing and keyboard navigation. This check covers the sampled documents on the www domain.</p>
-    <p><strong>Next test.</strong> Listen to the menu, both diagnostic results and the sorting controls with a screen reader. Check the reading order and whether results are announced after a repeat run. Record the browser, assistive technology and observed behavior. These checks cover selected workflows and do not establish site-wide conformance.</p>
+    <p><strong>Windows Narrator.</strong> On December 17, I pressed Enter on Run checks twice without refreshing. Narrator announced all six results each time. On the second run, it also read the values together at the end. Check headers automatically announced six of six headers and the site address.</p>
+    <p><strong>Next tests.</strong> Check the menu and sorting controls with Narrator, repeat the header check, and listen for each local result’s label and value together. These tests cover selected workflows and do not establish site-wide conformance.</p>
   </details>
   <details class="audit-details"><summary>Earlier engineering checks</summary>
     <p>The original dependency review covered 21 pages. All six lab experiments had basic workflow checks. The <a href="journal.html">Engineering Journal</a> records the cases and the recovery of Git branch tracking.</p>

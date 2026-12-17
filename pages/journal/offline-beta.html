@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="lab">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="I separated the Windows viewer from the macOS plan and decided what a tester could learn from sample data.">
+  <title>What Goes Into an Offline Beta? | Engineering Journal</title>
+  <link rel="stylesheet" href="../../css/global.css">
+  <link rel="stylesheet" href="../../css/themes.css">
+  <link rel="stylesheet" href="../../css/navigation.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <script defer src="../../js/navigation.js"></script>
+  <link rel="stylesheet" href="../../css/animations.css">
+  <script defer src="../../js/animations.js"></script>
+  <link rel="icon" type="image/svg+xml" href="../../assets/branding/favicon.svg">
+  <link rel="stylesheet" href="../../css/branding.css">
+  <link rel="stylesheet" href="../../css/lab.css">
+  <link rel="stylesheet" href="../../css/journal.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><div class="container nav-inner">
+    <a class="logo" href="../../index.html" aria-label="&lt;JS /&gt; Joshua Shollenberger home"><svg class="logo-mark" viewBox="0 0 96 96" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><g stroke="currentColor" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M48 5 88 18V49C88 70 73 83 48 93 23 83 8 70 8 49V18Z"/><path d="M39 28V44Q39 53 30 53Q23 53 23 46M65 28H52Q46 28 46 35Q46 41 54 41H59Q66 41 66 48Q66 54 58 54H46"/><path d="M28 66 34 60 40 66M28 73 34 67 40 73"/><path d="M48 75C42 71 44 65 49 60 48 66 57 67 53 73 52 75 50 76 48 75Z" stroke-width="2.5"/><path d="M60 62 66 67 60 72M69 73H74" stroke-width="2.7"/></g></svg><span>&lt;JS /&gt;</span></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main navigation"><a href="../../pages/about.html" data-page="about">About</a><a href="../../pages/experience.html" data-page="experience">Experience</a><a href="../../pages/projects.html" data-page="projects">Projects</a><a href="../../pages/lab.html" aria-current="page" data-page="lab">Technical Lab</a><a href="../../pages/resume.html" data-page="resume">Resume</a><a href="../../pages/contact.html" data-page="contact">Contact</a></nav>
+  </div></header>
+  <main id="main" class="container">
+    <div class="page-header">
+      <a class="lab-back" href="../journal.html">← Engineering Journal</a>
+      <span class="eyebrow">ENGINEERING JOURNAL // Software development</span>
+      <h1>What Goes Into an Offline Beta<span class="accent">?</span></h1>
+      <p>A tester should be able to explore Network Command Post without giving me a recording of their home network.</p>
+    </div>
+    <article class="journal-article">
+      <div class="journal-meta"><span>Joshua Shollenberger</span><time datetime="2026-12-13">December 13, 2026</time><span>Software development</span></div>
+      <section>
+        <h2>A smaller first release</h2>
+        <p>My <a href="field-reports.html">field report</a> walks through a simulated incident. The next question was how to let someone else explore that scenario. I prepared a private workspace for an offline Windows beta. I kept the viewer source and publishing checklist together and left installer binaries, account settings, and captured traffic out of the repository.</p>
+      </section>
+      <section>
+        <h2>What a tester could answer</h2>
+        <p>Could someone looking at a sample incident tell which connection attempts got a reply? That’s a useful question for the viewer. To find out whether a live monitor sees those same attempts, I’d need a separate test with a known traffic source. Live capture, blocking, and incident history stayed outside this beta.</p>
+      </section>
+      <section>
+        <h2>One project, two stages</h2>
+        <p>I kept the shared documentation in one place and separated the platform work. Windows had source code for the offline viewer. On the Mac side, I had a prototype plan. Writing down that difference made it clear what I could ask a tester to try.</p>
+      </section>
+    </article>
+    <div class="lab-bottom"><a class="button" href="../journal.html">← All journal entries</a></div>
+  </main>
+  <footer><div class="container footer-inner"><span>© 2026 Joshua Shollenberger</span><span class="footer-signal">[ SIG · 32 ]</span><span>BUILD. LEARN. REPEAT.</span></div></footer>
+</body>
+</html>
