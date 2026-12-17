@@ -10,7 +10,7 @@ if (pageSections.length) {
     const y = window.scrollY;
     const direction = Math.sign(y - lastScrollY);
     lastScrollY = y;
-    if (!direction) return;
+    if (!direction || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     if (direction > 0) {
       const line = window.innerHeight * .75;
       for (const section of pageSections) {
@@ -65,6 +65,7 @@ if (pageSections.length) {
   // A compact page can fit entirely inside a large viewport. Honor a downward
   // scroll attempt even when the browser has no remaining scroll distance.
   const revealAtBottom = () => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     if (window.scrollY + window.innerHeight < document.documentElement.scrollHeight - 2) return;
     const next = pageSections.find(section => !section.open && !manuallyCollapsed.has(section) &&
       section.firstElementChild.getBoundingClientRect().top >= 80 &&

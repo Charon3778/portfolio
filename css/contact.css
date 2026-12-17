@@ -1,2 +1,4 @@
 .contact-list { display: grid; gap: 16px; max-width: 680px; margin-bottom: 70px; }
 .contact-list a { display: block; overflow-wrap: anywhere; }
+
+.contact-list h2 { font-size: 1.2rem; }

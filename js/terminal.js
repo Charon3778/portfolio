@@ -1,16 +1,16 @@
-import easterArt from "./seasonal/easter/art.js";
-import januaryArt from "./seasonal/01-january/art.js";
-import februaryArt from "./seasonal/02-february/art.js?v=heart-1";
-import marchArt from "./seasonal/03-march/art.js";
-import aprilArt from "./seasonal/04-april/art.js";
-import mayArt from "./seasonal/05-may/art.js";
-import juneArt from "./seasonal/06-june/art.js";
-import julyArt from "./seasonal/07-july/art.js";
-import augustArt from "./seasonal/08-august/art.js";
-import septemberArt from "./seasonal/09-september/art.js";
-import octoberArt from "./seasonal/10-october/art.js";
-import novemberArt from "./seasonal/11-november/art.js";
-import decemberArt from "./seasonal/12-december/art.js";
+const easterArt = () => import("./seasonal/easter/art.js");
+const januaryArt = () => import("./seasonal/01-january/art.js");
+const februaryArt = () => import("./seasonal/02-february/art.js?v=heart-1");
+const marchArt = () => import("./seasonal/03-march/art.js");
+const aprilArt = () => import("./seasonal/04-april/art.js");
+const mayArt = () => import("./seasonal/05-may/art.js");
+const juneArt = () => import("./seasonal/06-june/art.js");
+const julyArt = () => import("./seasonal/07-july/art.js");
+const augustArt = () => import("./seasonal/08-august/art.js");
+const septemberArt = () => import("./seasonal/09-september/art.js");
+const octoberArt = () => import("./seasonal/10-october/art.js");
+const novemberArt = () => import("./seasonal/11-november/art.js");
+const decemberArt = () => import("./seasonal/12-december/art.js");
 
 // Edit this list to add or remove skills displayed on the homepage.
 const lines = [
@@ -130,20 +130,28 @@ function createSeasonalArt(month) {
   const art = document.createElement("pre");
   art.className = "feed-seasonal-art";
   art.dataset.month = month;
-  let light = 0;
-  const rows = month === "easter" ? easterArt : seasonalArt[month];
-  const columns = Math.max(15, ...rows.map(row => row.length));
-  art.style.setProperty("--art-columns", columns);
-  for (const character of rows.map(row => row.padEnd(columns)).join("\n")) {
-    if (character === "o" || character === "★") {
-      const ornament = document.createElement("span");
-      ornament.className = character === "★" ? "tree-star" : "tree-light-" + (light++ % 4);
-      ornament.textContent = character === "★" ? character : "●";
-      art.append(ornament);
-    } else {
-      art.append(character);
+  art.setAttribute("role", "img");
+  art.setAttribute("aria-label", month === "easter" ? "Easter terminal art" : "Seasonal terminal art for month " + month);
+  const load = month === "easter" ? easterArt : seasonalArt[month];
+  load().then(({ default: rows }) => {
+    let light = 0;
+    const columns = Math.max(15, ...rows.map(row => row.length));
+    art.style.setProperty("--art-columns", columns);
+    for (const character of rows.map(row => row.padEnd(columns)).join("\n")) {
+      if (character === "o" || character === "★") {
+        const ornament = document.createElement("span");
+        ornament.className = character === "★" ? "tree-star" : "tree-light-" + (light++ % 4);
+        ornament.textContent = character === "★" ? character : "●";
+        art.append(ornament);
+      } else {
+        art.append(character);
+      }
     }
-  }
+  }).catch(() => {
+    art.removeAttribute("role");
+    art.removeAttribute("aria-label");
+    art.textContent = "Seasonal art unavailable.";
+  });
   return art;
 }
 
@@ -185,7 +193,14 @@ if (feed && pause && terminal) {
       if (paused) showStaticFeed();
     }
   }
-  let paused = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  let paused = motion.matches;
+  motion.addEventListener("change", event => {
+    if (event.matches) {
+      paused = true;
+      updatePause();
+    }
+  });
   function updatePause() {
     pause.textContent = paused ? "Play" : "Pause";
     pause.setAttribute("aria-label", paused ? "Play terminal animation" : "Pause terminal animation");

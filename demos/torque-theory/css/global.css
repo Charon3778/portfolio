@@ -61,32 +61,33 @@ body {
 
 @keyframes imageFade {
     0%, 20%, 100% {
-        background-image: url('../images/american.png');
+        background-image: url('../images/american.webp');
     }
 
     25%, 45% {
-        background-image: url('../images/hotrod.jpeg');
+        background-image: url('../images/hotrod.webp');
     }
 
     50%, 70% {
-        background-image: url('../images/icon.jpeg');
+        background-image: url('../images/icon.webp');
     }
 
     75%, 95% {
-        background-image: url('../images/ganster.png');
+        background-image: url('../images/ganster.webp');
     }
 }
 
-body::after {
-    position: absolute;
-    width: 0;
-    height: 0;
-    overflow: hidden;
-    z-index: -1;
-    content: url('../images/american.png')
-             url('../images/hotrod.jpeg')
-             url('../images/icon.jpeg')
-             url('../images/ganster.png');
+html { scroll-padding-top: 10rem; }
+.skip-link { position: fixed; top: -12rem; left: 1rem; z-index: 1100; padding: 12px; background: #000; color: white; }
+.skip-link:focus { top: 8px; }
+:focus-visible { outline: 3px solid #fff; outline-offset: 3px; box-shadow: 0 0 0 6px #000; }
+.alt-content .btn { color: #ffbc78; text-decoration: underline; }
+.motion-control { position: absolute; bottom: 1rem; right: 1rem; background: #111; padding: .85rem; cursor: pointer; }
+.hero:has(input:checked) { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    .hero { background-image: url('../images/american.webp'); }
+    .motion-control { display: none; }
 }
 
 .bg-red {

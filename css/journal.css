@@ -13,3 +13,11 @@
 .diag-list{display:grid;gap:10px}.diag-list>div{display:grid;grid-template-columns:1fr auto;gap:8px 16px;padding:17px;background:var(--panel);border:1px solid var(--border);border-radius:6px}
 .diag-list p{grid-column:1/-1;font-size:.9rem}.diag-pass,.diag-pending{font:.72rem var(--mono);align-self:center}.diag-pass{color:#6cdda5}.diag-pending{color:#f3c477}
 @media(max-width:550px){.diag-list>div{grid-template-columns:1fr}.journal-table th,.journal-table td{padding:8px}.journal-meta{gap:7px}}
+
+/* Keep policy values readable on narrow screens. */
+.header-results { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.header-results dt { color: var(--accent); margin: 1rem 0 .4rem; font: .88rem var(--mono); }
+.header-results dd { margin: 0; color: var(--text); font: .83rem/1.6 var(--mono); }
+.audit-details { padding: 1rem; background: var(--panel); border: 1px solid var(--border); border-radius: 6px; }
+.audit-details summary { color: var(--accent); cursor: pointer; }
+.audit-details p { margin-top: 1em; }
