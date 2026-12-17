@@ -31,3 +31,7 @@ Local Chromium 158 with axe-core 4.14.1. The initial baseline was commit 0dee252
 ### Screen reader walkthrough still open
 
 On Windows, start Narrator with Ctrl+Windows+Enter. On the diagnostics page use Tab to reach Run checks. Confirm the name, button role, focus visibility and spoken result after Enter. Repeat with Check headers and Space. Verify the result can be read again without duplicate output. In the lab, check heading navigation, both adder tables and a single sorting step. Record date, browser, reader version, expected behavior and actual words heard. Stop Narrator with the same shortcut.
+
+## Response verification · December 17, 2026
+
+Before commit 626f1ff, only Strict-Transport-Security was present among the six sampled headers. After deployment, all seven paths in headers.mjs returned HTTP 200 over HTTPS with the five response values in vercel.json and an HSTS max-age of 63072000. Each HTML body matched the tested build byte for byte. The checks use public GET requests. No user credentials or private network details are part of this record.

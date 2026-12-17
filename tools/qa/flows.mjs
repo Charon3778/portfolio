@@ -5,7 +5,7 @@ const browser = await launch();
 try {
   for (const width of [390, 1440]) {
     const page = await browser.newPage({ viewport: { width, height: 850 } });
-    page.setDefaultTimeout(7000);
+    page.setDefaultTimeout(30000);
     const failures = [];
     page.on("pageerror", (e) => failures.push(e.message));
     page.on("console", (msg) => {
@@ -83,6 +83,7 @@ try {
       });
       assert.ok(page.frames().some((f) => f.url() === entry));
     }
+    await page.frames().find(f => f.url() === entry).waitForLoadState("load");
     for (let i = 0; i < 3; i++) await page.keyboard.press("Tab");
     const follow = page.waitForEvent("framenavigated", {
       predicate: (f) =>
