@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A quiet microphone and a muted one can sound identical. I needed a way to tell what Windows knew and when Duke should respond.">
-  <title>When Should Duke Start Listening? | Engineering Journal</title>
+  <meta name="description" content="A quiet microphone and a muted one can sound identical. I needed a way to tell what Windows knew and when the assistant should respond.">
+  <title>Implementing Wake-Phrase Recognition in Python | Engineering Journal</title>
   <link rel="stylesheet" href="../../css/global.css">
   <link rel="stylesheet" href="../../css/themes.css">
   <link rel="stylesheet" href="../../css/navigation.css">
@@ -30,8 +30,8 @@
     <div class="page-header">
       <a class="lab-back" href="../journal.html">← Engineering Journal</a>
       <span class="eyebrow">ENGINEERING JOURNAL // Python and audio</span>
-      <h1>When Should Duke Start Listening<span class="accent">?</span></h1>
-      <p>I wanted to raise my headset boom to mute the microphone and say “Hey, Duke” when I was ready to ask a question.</p>
+      <h1>Implementing Wake-Phrase Recognition in Python</h1>
+      <p>I wanted to mute the microphone by raising the headset boom and use a wake phrase after lowering it.</p>
     </div>
     <article class="journal-article">
       <div class="journal-meta"><span>Joshua Shollenberger</span><time datetime="2026-12-16">December 16, 2026</time><span>Python and audio</span></div>
@@ -40,8 +40,8 @@
         <p>The Python code checks the default Windows recording input and compares its name with the microphone exposed by the Windows audio controls. If the names match, it asks Windows for the mute state. If the lookup fails or the names differ, the state stays unknown. Silence alone can’t tell me whether the boom is up.</p>
       </section>
       <section>
-        <h2>Three ways to hear the same name</h2>
-        <p>The wake phrase check looks at the start of the transcript. “Hey, Duke” on its own leaves the question open. “Hey, Duke, what time is it?” gives the assistant a question immediately. “I said hey Duke” leaves it idle because the phrase comes later in the sentence.</p>
+        <h2>Where the wake phrase appears</h2>
+        <p>My Python code checks the beginning of the transcript. Take “Hey, Assistant” as an example. “Hey, Assistant” on its own leaves the question open. “Hey, Assistant, what time is it?” gives the assistant a question immediately. “I said hey Assistant” leaves it idle because the phrase comes later in the sentence.</p>
       </section>
       <section>
         <h2>Where the hardware test begins</h2>
