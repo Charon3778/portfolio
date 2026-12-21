@@ -82,3 +82,23 @@ a.footer-signal:hover, a.footer-signal:focus-visible { color: var(--accent); }
 @media print, (forced-colors: active), (prefers-reduced-motion: reduce), (hover: none) {
   .schematic-glow { display: none; }
 }
+
+/* Opening cards match the About and Projects panels. */
+[data-theme="home"] main > .hero,
+[data-theme="experience"] main > .page-header:first-child,
+[data-theme="lab"] main > .lab-heading:first-child {
+  max-width: none;
+  min-width: 0;
+  margin: clamp(24px, 4vw, 48px) 0 16px;
+  padding: clamp(16px, 3vw, 36px);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel);
+  overflow-wrap: anywhere;
+}
+[data-theme="home"] main > .hero > * { min-width: 0; }
+[data-theme="experience"] main > .page-header:first-child > * { max-width: 760px; }
+[data-theme="lab"] main > .lab-heading:first-child > * { max-width: min(100%, 920px); }
+@media (max-width: 960px) {
+  [data-theme="home"] main > .hero { grid-template-columns: minmax(0, 1fr); }
+}
