@@ -104,3 +104,16 @@
 .permanent-intro > .workbench-summary { cursor:default; border-bottom:1px solid var(--accent-border); border-radius:8px 8px 0 0; }
 .permanent-intro > .workbench-summary::after { content:none; }
 .permanent-intro > .workbench-summary:hover { background:transparent; }
+
+.workbench-schematic .project-preview {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #080b10;
+  border-radius: 4px;
+  filter: none;
+}
+.workbench-schematic:has(.project-preview) { grid-template-columns: minmax(0, 1fr); }
