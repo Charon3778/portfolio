@@ -49,3 +49,36 @@ a.footer-signal:hover, a.footer-signal:focus-visible { color: var(--accent); }
 .skip-link:focus { top: 12px; }
 @media (max-width: 600px) { .container { width: calc(100% - 32px); } .page-header { padding-top: 44px; } }
 @media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; } }
+
+/* Shared schematic background */
+@media screen and (forced-colors: none) {
+  body { isolation: isolate; }
+  body::before, .schematic-glow {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    color: var(--accent, #57ffa4);
+    background-image:
+      radial-gradient(circle at 2px 2px, currentColor 1.7px, transparent 2px),
+      linear-gradient(90deg, transparent 1px, currentColor 1px 2px, transparent 2px),
+      linear-gradient(transparent 1px, currentColor 1px 2px, transparent 2px);
+    background-size: 44px 44px;
+    opacity: .095;
+  }
+  .schematic-glow {
+    opacity: 0;
+    transition: opacity .25s;
+    filter: drop-shadow(0 0 4px currentColor) drop-shadow(0 0 9px currentColor);
+    --spot: radial-gradient(circle 195px at var(--grid-x) var(--grid-y), black, transparent);
+    -webkit-mask-image: var(--spot);
+    mask-image: var(--spot);
+  }
+  @supports (mask-image: radial-gradient(black, transparent)) or (-webkit-mask-image: radial-gradient(black, transparent)) {
+    .schematic-glow.is-lit { opacity: .84; }
+  }
+}
+@media print, (forced-colors: active), (prefers-reduced-motion: reduce), (hover: none) {
+  .schematic-glow { display: none; }
+}
