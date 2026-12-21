@@ -1,0 +1,19 @@
+
+.highlights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:1rem 0 3rem}
+.highlights a{align-content:start;border-top:2px solid var(--accent);padding:1.25rem}
+.highlights strong{font-size:1.15rem;line-height:1.35}
+.journal-tools,.months{display:flex;align-items:center;flex-wrap:wrap;gap:1rem;margin:1.5rem 0}
+.journal-tools{justify-content:space-between}
+.journal-tools a,.months a,.record time{color:var(--accent);font:.92rem var(--mono)}
+#filters>*{min-width:0;max-width:100%;color:var(--text);background:var(--panel);padding:.85rem;border:1px solid var(--border);border-radius:6px;font:inherit}
+#filters input{flex:1 1 18rem}
+#filters button{cursor:pointer;color:var(--accent)}
+.month{scroll-margin-top:7rem;margin:2rem 0}
+.month h2{margin-bottom:1rem}
+.record{display:grid;grid-template-columns:2rem 1fr auto;gap:.6rem;padding:1rem 0;border-top:1px solid var(--border);color:var(--text)}
+.record small{color:var(--muted)}
+.record:hover strong,.record:focus-visible strong{color:var(--accent)}
+#main [hidden]{display:none}
+@media(max-width:800px){.highlights{grid-template-columns:1fr}.record{grid-template-columns:2rem 1fr}.record small{grid-column:2}}
+
+.record:focus-visible,.journal-tools a:focus-visible,#filters :focus-visible,.months a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
