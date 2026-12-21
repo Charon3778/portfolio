@@ -90,7 +90,7 @@
 .workbench-projects .workbench-section::before { content:""; position:absolute; left:-25px; top:42px; width:11px; height:11px; border:2px solid var(--accent); border-radius:50%; background:var(--background); box-shadow:0 0 10px var(--accent-border); }
 .workbench-projects .workbench-section::after { content:""; position:absolute; left:-19px; width:18px; height:1px; top:48px; background:var(--accent-border); }
 .workbench-project-detail { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.4fr); gap:24px; align-items:center; }
-.workbench-schematic { display:grid; justify-items:center; gap:12px; text-align:center; padding:20px; border:1px solid var(--accent-border); border-radius:6px; color:var(--accent); background:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px),radial-gradient(ellipse,var(--art-glow),var(--background) 75%); background-size:24px 24px,24px 24px,100% 100%; }
+.workbench-schematic { display:grid; justify-items:center; gap:12px; text-align:center; padding:20px; border:1px solid var(--accent-border); border-radius:6px; color:var(--accent); background:transparent; box-shadow:0 0 0 200vmax var(--panel); }
 .workbench-schematic > span { font:.7rem var(--mono); }
 .workbench-schematic svg { width:min(150px,80%); height:auto; filter:drop-shadow(0 0 5px var(--accent-border)); }
 .workbench-process { display:grid; gap:12px; border-top:1px solid var(--border); padding-top:18px; }
@@ -104,3 +104,32 @@
 .permanent-intro > .workbench-summary { cursor:default; border-bottom:1px solid var(--accent-border); border-radius:8px 8px 0 0; }
 .permanent-intro > .workbench-summary::after { content:none; }
 .permanent-intro > .workbench-summary:hover { background:transparent; }
+
+.workbench-schematic .project-preview {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: transparent;
+  border-radius: 4px;
+  filter: none;
+}
+.workbench-schematic:has(.project-preview) { grid-template-columns: minmax(0, 1fr); }
+
+.torque-home { position: relative; overflow: hidden; pointer-events: none; }
+.torque-home iframe {
+  position: absolute;
+  top: 0; left: 0;
+  width: 400%; height: 400%;
+  border: 0;
+  transform: scale(.25);
+  transform-origin: top left;
+}
+
+/* Clip the panel fill around each preview so the shared grid shows through. */
+.workbench-projects .workbench-section[open] { background: transparent; }
+.workbench-projects .workbench-section[open] > .workbench-summary:not(:hover) { background: var(--panel); }
+.workbench-projects .workbench-body { overflow: hidden; isolation: isolate; border-radius: 0 0 7px 7px; }
+.workbench-project-detail .project-copy { position: relative; z-index: 1; }

@@ -14,3 +14,18 @@ if (toggle && nav) {
     }
   });
 }
+
+if (nav) {
+  const lab = nav.querySelector('a[data-page="lab"]');
+  if (lab && !nav.querySelector('a[data-page="journal"]')) {
+    const journal = document.createElement("a");
+    journal.href = new URL("journal.html", lab.href).href;
+    journal.dataset.page = "journal";
+    journal.textContent = "Journal";
+    if (/\/pages\/journal(?:\/|(?:-archive|-\d+)?(?:\.html)?$)/.test(location.pathname)) {
+      lab.removeAttribute("aria-current");
+      journal.setAttribute("aria-current", "page");
+    }
+    lab.after(journal);
+  }
+}
