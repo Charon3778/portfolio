@@ -11,8 +11,17 @@ document.addEventListener("click", function (event) {
 
     console.log("Analytics event:", eventName);
 
-    if (window.location.origin === "http://127.0.0.1:8000") {
-        fetch("http://127.0.0.1:8001/events", {
+    const origin = window.location.origin;
+    const isLocal = origin === "http://127.0.0.1:8000";
+    const isLive = origin === "https://joshuashollenberger.com" ||
+        origin === "https://www.joshuashollenberger.com";
+
+    if (isLocal || isLive) {
+        const endpoint = isLocal
+            ? "http://127.0.0.1:8001/events"
+            : "https://portfolio-backend-two-puce-79.vercel.app/events";
+
+        fetch(endpoint, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
@@ -22,13 +31,13 @@ document.addEventListener("click", function (event) {
             }),
             keepalive: true
         })
-        .then(response => {
-            if (!response.ok) {
-                throw new Error(`HTTP ${response.status}`);
-            }
-        })
-        .catch(error => {
-            console.error("Analytics failed:", error);
-        });
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+            })
+            .catch(error => {
+                console.error("Analytics failed:", error);
+            });
     }
 });

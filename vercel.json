@@ -5,7 +5,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'self'; frame-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; form-action 'self'"
+          "value": "default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'self'; frame-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; form-action 'self'; connect-src 'self' https://portfolio-backend-two-puce-79.vercel.app"
         },
         {
           "key": "X-Content-Type-Options",
