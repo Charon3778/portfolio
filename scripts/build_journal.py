@@ -26,8 +26,27 @@ def filename(n):
     return "journal.html" if n == 1 else f"journal-{n}.html"
 
 def save(name, title, body):
-    start = head.replace("<title>Engineering Journal", "<title>"+title)
-    (pages/name).write_text(start+"<!-- journal:start -->\n"+body+"\n<!-- journal:end -->\n"+tail, encoding="utf8")
+    target = pages / name
+    # Keep each existing index page's distinct SEO metadata when regenerating its listing.
+    if target.exists():
+        previous = target.read_text(encoding="utf8")
+        start = previous.split("<!-- journal:start -->")[0]
+    else:
+        start = head.replace("<title>Engineering Journal", "<title>"+title)
+        url = "https://www.joshuashollenberger.com/pages/" + name
+        page_title = title + " | Joshua Shollenberger"
+        description = "Browse earlier engineering journal entries by Joshua Shollenberger."
+        start = start.replace("https://www.joshuashollenberger.com/pages/journal.html", url)
+        start = re.sub(r'(<meta (?:name="description"|property="og:description") content=")[^"]*(">)',
+                       lambda m: m[1] + escape(description) + m[2], start)
+        start = re.sub(r'(<meta property="og:title" content=")[^"]*(">)',
+                       lambda m: m[1] + escape(page_title) + m[2], start)
+        def update_schema(match):
+            data = json.loads(match[1])
+            data.update(url=url, name=page_title, description=description)
+            return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False) + '</script>'
+        start = re.sub(r'<script type="application/ld\+json">(.*?)</script>', update_schema, start)
+    target.write_text(start+"<!-- journal:start -->\n"+body+"\n<!-- journal:end -->\n"+tail, encoding="utf8")
 
 def card(entry, compact=False):
     e = {k: escape(v) for k,v in entry.items()}

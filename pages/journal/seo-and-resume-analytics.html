@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="lab">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="I separated test clicks from visitor activity, added safeguards to my analytics backend, and improved the search metadata across my portfolio.">
+  <link rel="canonical" href="https://www.joshuashollenberger.com/pages/journal/seo-and-resume-analytics.html">
+  <meta property="og:title" content="Measuring Résumé Clicks and Improving Search Visibility | Engineering Journal">
+  <meta property="og:description" content="I separated test clicks from visitor activity, added safeguards to my analytics backend, and improved the search metadata across my portfolio.">
+  <meta property="og:url" content="https://www.joshuashollenberger.com/pages/journal/seo-and-resume-analytics.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Joshua Shollenberger">
+  <meta property="og:image" content="https://www.joshuashollenberger.com/assets/images/profile/joshua-graduation.webp">
+  <meta property="og:image:alt" content="Joshua Shollenberger in his graduation cap and gown">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","url":"https://www.joshuashollenberger.com/pages/journal/seo-and-resume-analytics.html","name":"Measuring Résumé Clicks and Improving Search Visibility | Engineering Journal","description":"I separated test clicks from visitor activity, added safeguards to my analytics backend, and improved the search metadata across my portfolio.","author":{"@type":"Person","@id":"https://www.joshuashollenberger.com/#person","name":"Joshua Shollenberger","url":"https://www.joshuashollenberger.com/pages/about.html","sameAs":["https://www.linkedin.com/in/josh-s-a29ab360/"]},"headline":"Measuring Résumé Clicks and Improving Search Visibility","datePublished":"2026-12-21"}</script>
+  <title>Measuring Résumé Clicks and Improving Search Visibility | Engineering Journal</title>
+  <link rel="stylesheet" href="../../css/global.css">
+  <link rel="stylesheet" href="../../css/themes.css">
+  <link rel="stylesheet" href="../../css/navigation.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <script defer src="../../js/navigation.js"></script>
+  <link rel="stylesheet" href="../../css/animations.css">
+  <script defer src="../../js/animations.js"></script>
+  <link rel="icon" type="image/svg+xml" href="../../assets/branding/favicon.svg">
+  <link rel="stylesheet" href="../../css/branding.css">
+  <link rel="stylesheet" href="../../css/lab.css">
+  <link rel="stylesheet" href="../../css/journal.css">
+  <!-- Vercel Web Analytics -->
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><div class="container nav-inner">
+    <a class="logo" href="../../index.html" aria-label="&lt;JS /&gt; Joshua Shollenberger home"><svg class="logo-mark" viewBox="0 0 96 96" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><g stroke="currentColor" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M48 5 88 18V49C88 70 73 83 48 93 23 83 8 70 8 49V18Z"/><path d="M39 28V44Q39 53 30 53Q23 53 23 46M65 28H52Q46 28 46 35Q46 41 54 41H59Q66 41 66 48Q66 54 58 54H46"/><path d="M28 66 34 60 40 66M28 73 34 67 40 73"/><path d="M48 75C42 71 44 65 49 60 48 66 57 67 53 73 52 75 50 76 48 75Z" stroke-width="2.5"/><path d="M60 62 66 67 60 72M69 73H74" stroke-width="2.7"/></g></svg><span>&lt;JS /&gt;</span></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main navigation"><a href="../../pages/about.html" data-page="about">About</a><a href="../../pages/experience.html" data-page="experience">Experience</a><a href="../../pages/projects.html" data-page="projects">Projects</a><a href="../../pages/lab.html" aria-current="page" data-page="lab">Technical Lab</a><a href="../../pages/resume.html" data-page="resume">Resume</a><a href="../../pages/contact.html" data-page="contact">Contact</a></nav>
+  </div></header>
+  <main id="main" class="container">
+    <div class="page-header">
+      <a class="lab-back" href="../journal.html">← Engineering Journal</a>
+      <span class="eyebrow">ENGINEERING JOURNAL // Web analytics &amp; Technical SEO</span>
+      <h1>Measuring Résumé Clicks and Improving Search Visibility<span class="accent">.</span></h1>
+      <p>A page view, a résumé button click, and a search result impression each tell me something different. Today I worked on measuring them without confusing one for another.</p>
+    </div>
+    <article class="journal-article">
+      <div class="journal-meta"><span>Joshua Shollenberger</span><time datetime="2026-12-21">December 21, 2026</time><span>JavaScript / Python / PostgreSQL / SEO</span></div>
+      <section>
+        <h2>From a local experiment to a deployed backend</h2>
+        <p>In my <a href="portfolio-analytics.html">earlier analytics journal</a>, I learned that visiting a résumé page is not the same as clicking Download PDF. I moved that experiment toward production with a JavaScript event listener, a Python backend deployed through Vercel, and a Neon PostgreSQL database. SQLite remains useful for local development.</p>
+        <p>The two résumé buttons have distinct event names. Clicking Download PDF or Print / Save as PDF records the intent to use that control, not proof that a document was successfully downloaded or printed. Vercel Web Analytics continues to provide a separate view of general site traffic.</p>
+      </section>
+      <section>
+        <h2>Keeping the measurements useful</h2>
+        <p>Testing my own portfolio should not inflate the numbers I use to understand visitor activity. I separated local test events from ordinary click events in the database report and added a browser-specific preference to exclude résumé clicks when testing the public site. That preference does not exclude general website page views.</p>
+        <p>The backend also validates event names and request sizes and uses a shared rate limiter to reduce repeated submissions. Its rate-limit keys are derived without retaining raw IP addresses in the rate-limit table. The public résumé intentionally omits my street address and phone number.</p>
+        <p>The updated frontend and backend were deployed. I still need to validate the rate limit end to end in production and confirm the exclusion preference on my own browser if I ever use it for testing. I chose not to generate more real résumé clicks just to demonstrate that the deployment works.</p>
+      </section>
+      <section>
+        <h2>Giving search engines clearer information</h2>
+        <p>After <a href="sitemap-redirects.html">resolving the sitemap redirects</a>, I worked through the metadata for the 40 URLs listed at that point. Each page now has its own description, a preferred canonical URL, Open Graph information for sharing, and JSON-LD structured data. The sitemap and robots.txt continue to point to the preferred www domain.</p>
+        <p>The purpose is to make the content easier for a search engine to understand and discover, not to guarantee a higher ranking. Useful content, descriptive titles, accessible headings and images, good internal navigation, and mobile performance are still important.</p>
+      </section>
+      <section>
+        <h2>What comes next</h2>
+        <p>I have a pre-change analytics baseline, but it includes my own testing and cannot establish organic traffic growth. I will use Google Search Console to check sitemap processing, indexing and search impressions and clicks, then compare consistent reporting periods. I will also continue checking mobile performance and accessibility.</p>
+        <p>My biggest takeaway is that a metric is only meaningful when I understand exactly what it measures, what it leaves out, and whether the system collecting it has been verified.</p>
+      </section>
+    </article>
+    <div class="lab-bottom"><a class="button" href="../journal.html">← All journal entries</a></div>
+  </main>
+  <footer><div class="container footer-inner"><span>© 2026 Joshua Shollenberger</span><span class="footer-signal">[ SIG · 34 ]</span><span>BUILD. LEARN. REPEAT.</span></div></footer>
+</body>
+</html>
