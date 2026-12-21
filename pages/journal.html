@@ -18,6 +18,24 @@
 <link rel="stylesheet" href="../css/journal.css">
   <!-- Vercel Web Analytics -->
   <script defer src="/_vercel/insights/script.js"></script>
+<style>
+.highlights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:1rem 0 3rem}
+.highlights a{align-content:start;border-top:2px solid var(--accent);padding:1.25rem}
+.highlights strong{font-size:1.15rem;line-height:1.35}
+.journal-tools,.months{display:flex;align-items:center;flex-wrap:wrap;gap:1rem;margin:1.5rem 0}
+.journal-tools{justify-content:space-between}
+.journal-tools a,.months a,.record time{color:var(--accent);font:.92rem var(--mono)}
+#filters>*{min-width:0;max-width:100%;color:var(--text);background:var(--panel);padding:.85rem;border:1px solid var(--border);border-radius:6px;font:inherit}
+#filters input{flex:1 1 18rem}
+#filters button{cursor:pointer;color:var(--accent)}
+.month{scroll-margin-top:7rem;margin:2rem 0}
+.month h2{margin-bottom:1rem}
+.record{display:grid;grid-template-columns:2rem 1fr auto;gap:.6rem;padding:1rem 0;border-top:1px solid var(--border);color:var(--text)}
+.record small{color:var(--muted)}
+.record:hover strong,.record:focus-visible strong{color:var(--accent)}
+#main [hidden]{display:none}
+@media(max-width:800px){.highlights{grid-template-columns:1fr}.record{grid-template-columns:2rem 1fr}.record small{grid-column:2}}
+</style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -28,52 +46,62 @@
   </div></header>
   <main id="main" class="container">
 <div class="page-header"><a class="lab-back" href="lab.html">← Technical Lab</a><span class="eyebrow">01 // Development Journal</span><h1>Engineering Journal<span class="accent">.</span></h1><p>A record of technical decisions, challenges, experiments, and lessons learned along the way.</p></div>
-<div class="section-heading"><div><span class="eyebrow">02 // Journal Entries</span><h2>Development Records</h2></div></div><section class="journal-list">
-  <a href="journal/infrastructure-and-recovery.html" class="journal-entry">
+<!-- journal:start -->
+<h2 class="eyebrow">02 // Featured entries</h2><div class="highlights">
+<a class="journal-entry" href="journal/infrastructure-and-recovery.html"><span class="eyebrow">Systems engineering</span><strong>Infrastructure and Systems Engineering ↗</strong></a>
+<a class="journal-entry" href="journal/ethernet-link-speed.html"><span class="eyebrow">Network troubleshooting</span><strong>Why Was My Ethernet Link at 1 Gbps? ↗</strong></a>
+<a class="journal-entry" href="journal/technical-lab.html"><span class="eyebrow">Computer science / Software development</span><strong>Building an Interactive Computer Science Technical Lab ↗</strong></a>
+</div>
+<div class="journal-tools"><h2>Recent entries</h2><a href="journal-archive.html">Search &amp; browse archive →</a></div>
+<section class="journal-list" aria-label="Journal entries">
+<a class="journal-entry" href="journal/infrastructure-and-recovery.html">
     <span class="eyebrow">DEC 20, 2026 // Systems engineering</span>
-    <h2>Infrastructure and Systems Engineering</h2>
-    <p>I formatted an external drive for backups and tested recovery by restoring a virtual machine.</p>
-    <span class="journal-read">Read entry →</span>
+    <h2>Infrastructure and Systems Engineering</h2><p>I formatted an external drive for backups and tested recovery by restoring a virtual machine.</p><span class="journal-read">Read entry →</span>
   </a>
-  <a href="journal/cybersecurity-research-and-planning.html" class="journal-entry">
+<a class="journal-entry" href="journal/cybersecurity-research-and-planning.html">
     <span class="eyebrow">DEC 19, 2026 // Cybersecurity</span>
-    <h2>Cybersecurity Research and Systems Planning</h2>
-    <p>I compared cybersecurity solutions with cost, privacy, accessibility, and everyday use in mind.</p>
-    <span class="journal-read">Read entry →</span>
+    <h2>Cybersecurity Research and Systems Planning</h2><p>I compared cybersecurity solutions with cost, privacy, accessibility, and everyday use in mind.</p><span class="journal-read">Read entry →</span>
   </a>
-  <a href="journal/portfolio-analytics.html" class="journal-entry">
+<a class="journal-entry" href="journal/portfolio-analytics.html">
     <span class="eyebrow">DEC 18, 2026 // Web analytics</span>
-    <h2>What Counts as a Résumé Download?</h2>
-    <p>Page views rose from 6 to 14. I still couldn’t tell whether anyone had clicked Download PDF.</p>
-    <span class="journal-read">Read entry →</span>
+    <h2>What Counts as a Résumé Download?</h2><p>Page views rose from 6 to 14. I still couldn’t tell whether anyone had clicked Download PDF.</p><span class="journal-read">Read entry →</span>
   </a>
-  <a href="journal/inventory-security.html" class="journal-entry">
+<a class="journal-entry" href="journal/inventory-security.html">
     <span class="eyebrow">DEC 17, 2026 // Data privacy</span>
-    <h2>What Belongs in a Public Inventory?</h2>
-    <p>I split my home lab inventory into two workbooks and learned why the same device name in two cells can reveal different information.</p>
-    <span class="journal-read">Read entry →</span>
+    <h2>What Belongs in a Public Inventory?</h2><p>I split my home lab inventory into two workbooks and learned why the same device name in two cells can reveal different information.</p><span class="journal-read">Read entry →</span>
   </a>
-  <a href="journal/wake-phrase.html" class="journal-entry">
+<a class="journal-entry" href="journal/wake-phrase.html">
     <span class="eyebrow">DEC 16, 2026 // Python and audio</span>
-    <h2>Implementing Wake-Phrase Recognition in Python</h2>
-    <p>A quiet microphone and a muted one can sound identical. I needed a way to tell what Windows knew and when the assistant should respond.</p>
-    <span class="journal-read">Read entry →</span>
+    <h2>Implementing Wake-Phrase Recognition in Python</h2><p>A quiet microphone and a muted one can sound identical. I needed a way to tell what Windows knew and when the assistant should respond.</p><span class="journal-read">Read entry →</span>
   </a>
-  <a href="journal/ethernet-link-speed.html" class="journal-entry">
+<a class="journal-entry" href="journal/ethernet-link-speed.html">
     <span class="eyebrow">DEC 15, 2026 // Network troubleshooting</span>
-    <h2>Why Was My Ethernet Link at 1 Gbps?</h2>
-    <p>I moved one cable and checked the result in PowerShell. The new link rate answered only part of the speed question.</p>
-    <span class="journal-read">Read entry →</span>
+    <h2>Why Was My Ethernet Link at 1 Gbps?</h2><p>I moved one cable and checked the result in PowerShell. The new link rate answered only part of the speed question.</p><span class="journal-read">Read entry →</span>
   </a>
-  <a href="journal/when-access-expires.html" class="journal-entry"><span class="eyebrow">DEC 14, 2026 // Systems testing</span><h2>When Access Expires</h2><p>A lost Ubuntu desktop and a Firefox download marked complete too soon taught me to check both ends of a test.</p><span class="journal-read">Read entry →</span></a>
-  <a href="journal/offline-beta.html" class="journal-entry">
+<a class="journal-entry" href="journal/when-access-expires.html">
+    <span class="eyebrow">DEC 14, 2026 // Systems testing</span>
+    <h2>When Access Expires</h2><p>A lost Ubuntu desktop and a Firefox download marked complete too soon taught me to check both ends of a test.</p><span class="journal-read">Read entry →</span>
+  </a>
+<a class="journal-entry" href="journal/offline-beta.html">
     <span class="eyebrow">DEC 13, 2026 // Software development</span>
-    <h2>What Goes Into an Offline Beta?</h2>
-    <p>I separated the Windows viewer from the macOS plan and decided what a tester could learn from sample data.</p>
-    <span class="journal-read">Read entry →</span>
+    <h2>What Goes Into an Offline Beta?</h2><p>I separated the Windows viewer from the macOS plan and decided what a tester could learn from sample data.</p><span class="journal-read">Read entry →</span>
   </a>
-  <a href="journal/field-reports.html" class="journal-entry"><span class="eyebrow">DEC 12, 2026 // Home network defense</span><h2>Field Reports</h2><p>The story behind Network Command Post and a simulated incident from size-up through response.</p><span class="journal-read">Read Field Reports</span></a><a href="journal/seasons-greetings.html" class="journal-entry"><span class="eyebrow">DEC 12, 2026 // Front-end engineering</span><h2>Season’s Greetings</h2><p>Holiday artwork that changes with the month in the home-page terminal.</p><span class="journal-read">Read entry →</span></a><a href="journal/lab-interface-refinement.html" class="journal-entry"><span class="eyebrow">DEC 11, 2026 // Front-end engineering / User experience</span><h2>Refining the Technical Lab Interface</h2><p>Meaningful technical illustrations, clearer visual hierarchy, and progressive disclosure.</p><span class="journal-read">Read entry →</span></a><a href="journal/knowledge-architecture.html" class="journal-entry"><span class="eyebrow">DEC 11, 2026 // Front-end engineering / User experience</span><h2>Designing an Interactive Knowledge Architecture</h2><p>Circuit-inspired design, scroll-aware disclosure, animation optimization, and real-device validation.</p><span class="journal-read">Read entry →</span></a><a href="journal/technical-lab.html" class="journal-entry"><span class="eyebrow">DEC 10, 2026 // Computer science / Software development</span><h2>Building an Interactive Computer Science Technical Lab</h2><p>Six browser-only experiments, modular design, and functional validation.</p><span class="journal-read">Read entry →</span></a><a href="journal/timeline-optimization.html" class="journal-entry"><span class="eyebrow">DEC 10, 2026 // Front-end engineering</span><h2>Optimizing the Career Timeline</h2><p>Why changing card heights caused scroll jumps and how stable layouts resolved the issue.</p><span class="journal-read">Read entry →</span></a><a href="journal/webgl-conversion.html" class="journal-entry"><span class="eyebrow">DEC 10, 2026 // Game development / Deployment</span><h2>Converting Beyond the Hearth to WebGL</h2><p>Converting a large Unity project into a playable browser build.</p><span class="journal-read">Read entry →</span></a><a href="journal/git-recovery.html" class="journal-entry"><span class="eyebrow">DEC 10, 2026 // Version control / Troubleshooting</span><h2>Recovering a Git Repository</h2><p>Restoring missing files, resolving a failed revert, and reconnecting branch tracking.</p><span class="journal-read">Read entry →</span></a></section><div class="lab-bottom"><a class="button" href="diagnostics.html">Website Diagnostics →</a></div>
+<a class="journal-entry" href="journal/field-reports.html">
+    <span class="eyebrow">DEC 12, 2026 // Home network defense</span>
+    <h2>Field Reports</h2><p>The story behind Network Command Post and a simulated incident from size-up through response.</p><span class="journal-read">Read Field Reports</span>
+  </a>
+<a class="journal-entry" href="journal/seasons-greetings.html">
+    <span class="eyebrow">DEC 12, 2026 // Front-end engineering</span>
+    <h2>Season’s Greetings</h2><p>Holiday artwork that changes with the month in the home-page terminal.</p><span class="journal-read">Read entry →</span>
+  </a>
+</section><nav class="journal-tools" aria-label="Journal pagination">
+<span>Page 1 of 2</span>
+<a href="journal-2.html" rel="next">Older entries →</a>
+</nav>
+<!-- journal:end -->
+<div class="lab-bottom"><a class="button" href="diagnostics.html">Website Diagnostics →</a></div>
   </main>
   <footer><div class="container footer-inner"><span>© 2026 Joshua Shollenberger</span><span class="footer-signal">[ SIG · 20 ]</span><span>BUILD. LEARN. REPEAT.</span></div></footer>
 </body>
 </html>
+
