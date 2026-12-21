@@ -117,3 +117,13 @@
   filter: none;
 }
 .workbench-schematic:has(.project-preview) { grid-template-columns: minmax(0, 1fr); }
+
+.torque-home { position: relative; overflow: hidden; pointer-events: none; }
+.torque-home iframe {
+  position: absolute;
+  top: 0; left: 0;
+  width: 400%; height: 400%;
+  border: 0;
+  transform: scale(.25);
+  transform-origin: top left;
+}
