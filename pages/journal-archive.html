@@ -18,24 +18,7 @@
 <link rel="stylesheet" href="../css/journal.css">
   <!-- Vercel Web Analytics -->
   <script defer src="/_vercel/insights/script.js"></script>
-<style>
-.highlights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:1rem 0 3rem}
-.highlights a{align-content:start;border-top:2px solid var(--accent);padding:1.25rem}
-.highlights strong{font-size:1.15rem;line-height:1.35}
-.journal-tools,.months{display:flex;align-items:center;flex-wrap:wrap;gap:1rem;margin:1.5rem 0}
-.journal-tools{justify-content:space-between}
-.journal-tools a,.months a,.record time{color:var(--accent);font:.92rem var(--mono)}
-#filters>*{min-width:0;max-width:100%;color:var(--text);background:var(--panel);padding:.85rem;border:1px solid var(--border);border-radius:6px;font:inherit}
-#filters input{flex:1 1 18rem}
-#filters button{cursor:pointer;color:var(--accent)}
-.month{scroll-margin-top:7rem;margin:2rem 0}
-.month h2{margin-bottom:1rem}
-.record{display:grid;grid-template-columns:2rem 1fr auto;gap:.6rem;padding:1rem 0;border-top:1px solid var(--border);color:var(--text)}
-.record small{color:var(--muted)}
-.record:hover strong,.record:focus-visible strong{color:var(--accent)}
-#main [hidden]{display:none}
-@media(max-width:800px){.highlights{grid-template-columns:1fr}.record{grid-template-columns:2rem 1fr}.record small{grid-column:2}}
-</style>
+<link rel="stylesheet" href="../css/journal-index.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -48,7 +31,7 @@
 <div class="page-header"><a class="lab-back" href="lab.html">← Technical Lab</a><span class="eyebrow">01 // Development Journal</span><h1>Engineering Journal<span class="accent">.</span></h1><p>A record of technical decisions, challenges, experiments, and lessons learned along the way.</p></div>
 <!-- journal:start -->
 <div class="journal-tools"><h2>Journal archive</h2><a href="journal.html">← Recent entries</a></div>
-<form class="journal-tools" id="filters" hidden>
+<form role="search" aria-label="Journal archive" class="journal-tools" id="filters" hidden>
 <input type="search" aria-label="Search journal" placeholder="Search titles and summaries">
 <select aria-label="Filter by topic"><option value="">All topics</option>
 <option>Computer science / Software development</option>
@@ -71,70 +54,39 @@
 </nav>
 <section class="month" id="m2026-12"><h2>December 2026</h2>
 <a class="record" href="journal/infrastructure-and-recovery.html" data-summary="I formatted an external drive for backups and tested recovery by restoring a virtual machine.">
-        <time datetime="2026-12-20">20</time><strong>Infrastructure and Systems Engineering</strong><small>Systems engineering</small></a>
+        <time datetime="2026-12-20">20</time> <strong>Infrastructure and Systems Engineering</strong> <small>Systems engineering</small></a>
 <a class="record" href="journal/cybersecurity-research-and-planning.html" data-summary="I compared cybersecurity solutions with cost, privacy, accessibility, and everyday use in mind.">
-        <time datetime="2026-12-19">19</time><strong>Cybersecurity Research and Systems Planning</strong><small>Cybersecurity</small></a>
+        <time datetime="2026-12-19">19</time> <strong>Cybersecurity Research and Systems Planning</strong> <small>Cybersecurity</small></a>
 <a class="record" href="journal/portfolio-analytics.html" data-summary="Page views rose from 6 to 14. I still couldn’t tell whether anyone had clicked Download PDF.">
-        <time datetime="2026-12-18">18</time><strong>What Counts as a Résumé Download?</strong><small>Web analytics</small></a>
+        <time datetime="2026-12-18">18</time> <strong>What Counts as a Résumé Download?</strong> <small>Web analytics</small></a>
 <a class="record" href="journal/inventory-security.html" data-summary="I split my home lab inventory into two workbooks and learned why the same device name in two cells can reveal different information.">
-        <time datetime="2026-12-17">17</time><strong>What Belongs in a Public Inventory?</strong><small>Data privacy</small></a>
+        <time datetime="2026-12-17">17</time> <strong>What Belongs in a Public Inventory?</strong> <small>Data privacy</small></a>
 <a class="record" href="journal/wake-phrase.html" data-summary="A quiet microphone and a muted one can sound identical. I needed a way to tell what Windows knew and when the assistant should respond.">
-        <time datetime="2026-12-16">16</time><strong>Implementing Wake-Phrase Recognition in Python</strong><small>Python and audio</small></a>
+        <time datetime="2026-12-16">16</time> <strong>Implementing Wake-Phrase Recognition in Python</strong> <small>Python and audio</small></a>
 <a class="record" href="journal/ethernet-link-speed.html" data-summary="I moved one cable and checked the result in PowerShell. The new link rate answered only part of the speed question.">
-        <time datetime="2026-12-15">15</time><strong>Why Was My Ethernet Link at 1 Gbps?</strong><small>Network troubleshooting</small></a>
+        <time datetime="2026-12-15">15</time> <strong>Why Was My Ethernet Link at 1 Gbps?</strong> <small>Network troubleshooting</small></a>
 <a class="record" href="journal/when-access-expires.html" data-summary="A lost Ubuntu desktop and a Firefox download marked complete too soon taught me to check both ends of a test.">
-        <time datetime="2026-12-14">14</time><strong>When Access Expires</strong><small>Systems testing</small></a>
+        <time datetime="2026-12-14">14</time> <strong>When Access Expires</strong> <small>Systems testing</small></a>
 <a class="record" href="journal/offline-beta.html" data-summary="I separated the Windows viewer from the macOS plan and decided what a tester could learn from sample data.">
-        <time datetime="2026-12-13">13</time><strong>What Goes Into an Offline Beta?</strong><small>Software development</small></a>
+        <time datetime="2026-12-13">13</time> <strong>What Goes Into an Offline Beta?</strong> <small>Software development</small></a>
 <a class="record" href="journal/field-reports.html" data-summary="The story behind Network Command Post and a simulated incident from size-up through response.">
-        <time datetime="2026-12-12">12</time><strong>Field Reports</strong><small>Home network defense</small></a>
+        <time datetime="2026-12-12">12</time> <strong>Field Reports</strong> <small>Home network defense</small></a>
 <a class="record" href="journal/seasons-greetings.html" data-summary="Holiday artwork that changes with the month in the home-page terminal.">
-        <time datetime="2026-12-12">12</time><strong>Season’s Greetings</strong><small>Front-end engineering</small></a>
+        <time datetime="2026-12-12">12</time> <strong>Season’s Greetings</strong> <small>Front-end engineering</small></a>
 <a class="record" href="journal/lab-interface-refinement.html" data-summary="Meaningful technical illustrations, clearer visual hierarchy, and progressive disclosure.">
-        <time datetime="2026-12-11">11</time><strong>Refining the Technical Lab Interface</strong><small>Front-end engineering / User experience</small></a>
+        <time datetime="2026-12-11">11</time> <strong>Refining the Technical Lab Interface</strong> <small>Front-end engineering / User experience</small></a>
 <a class="record" href="journal/knowledge-architecture.html" data-summary="Circuit-inspired design, scroll-aware disclosure, animation optimization, and real-device validation.">
-        <time datetime="2026-12-11">11</time><strong>Designing an Interactive Knowledge Architecture</strong><small>Front-end engineering / User experience</small></a>
+        <time datetime="2026-12-11">11</time> <strong>Designing an Interactive Knowledge Architecture</strong> <small>Front-end engineering / User experience</small></a>
 <a class="record" href="journal/technical-lab.html" data-summary="Six browser-only experiments, modular design, and functional validation.">
-        <time datetime="2026-12-10">10</time><strong>Building an Interactive Computer Science Technical Lab</strong><small>Computer science / Software development</small></a>
+        <time datetime="2026-12-10">10</time> <strong>Building an Interactive Computer Science Technical Lab</strong> <small>Computer science / Software development</small></a>
 <a class="record" href="journal/timeline-optimization.html" data-summary="Why changing card heights caused scroll jumps and how stable layouts resolved the issue.">
-        <time datetime="2026-12-10">10</time><strong>Optimizing the Career Timeline</strong><small>Front-end engineering</small></a>
+        <time datetime="2026-12-10">10</time> <strong>Optimizing the Career Timeline</strong> <small>Front-end engineering</small></a>
 <a class="record" href="journal/webgl-conversion.html" data-summary="Converting a large Unity project into a playable browser build.">
-        <time datetime="2026-12-10">10</time><strong>Converting Beyond the Hearth to WebGL</strong><small>Game development / Deployment</small></a>
+        <time datetime="2026-12-10">10</time> <strong>Converting Beyond the Hearth to WebGL</strong> <small>Game development / Deployment</small></a>
 <a class="record" href="journal/git-recovery.html" data-summary="Restoring missing files, resolving a failed revert, and reconnecting branch tracking.">
-        <time datetime="2026-12-10">10</time><strong>Recovering a Git Repository</strong><small>Version control / Troubleshooting</small></a>
+        <time datetime="2026-12-10">10</time> <strong>Recovering a Git Repository</strong> <small>Version control / Troubleshooting</small></a>
 </section>
-<script>
-(() => {
-  const form = document.querySelector('#filters');
-  const [search, topic] = form.elements;
-  const groups = document.querySelectorAll('.month');
-  const links = document.querySelectorAll('.months a');
-  function filter() {
-    const term = search.value.trim().toLowerCase();
-    let matches = 0;
-    groups.forEach((group, i) => {
-      let total = 0;
-      for (const row of group.querySelectorAll('.record')) {
-        const tag = row.querySelector('small').textContent;
-        const text = row.textContent + ' ' + row.dataset.summary;
-        row.hidden = (topic.value && tag !== topic.value) || !text.toLowerCase().includes(term);
-        if (!row.hidden) total++;
-      }
-      group.hidden = links[i].hidden = !total;
-      links[i].textContent = group.querySelector('h2').textContent + ' (' + total + ')';
-      matches += total;
-    });
-    document.querySelector('[role=status]').textContent = matches ?
-      matches + (matches === 1 ? ' entry' : ' entries') : 'No matches. Clear filters to see all entries.';
-  }
-  form.hidden = false;
-  form.oninput = filter;
-  form.onsubmit = event => event.preventDefault();
-  form.onreset = () => requestAnimationFrame(filter);
-  window.addEventListener('pageshow', filter);
-  filter();
-})();
-</script>
+<script defer src="../js/journal-archive.js"></script>
 <!-- journal:end -->
 <div class="lab-bottom"><a class="button" href="diagnostics.html">Website Diagnostics →</a></div>
   </main>
