@@ -1,0 +1,130 @@
+[
+  {
+    "file": "infrastructure-and-recovery.html",
+    "date": "2026-12-20",
+    "topic": "Systems engineering",
+    "title": "Infrastructure and Systems Engineering",
+    "summary": "I formatted an external drive for backups and tested recovery by restoring a virtual machine.",
+    "label": "Read entry →"
+  },
+  {
+    "file": "cybersecurity-research-and-planning.html",
+    "date": "2026-12-19",
+    "topic": "Cybersecurity",
+    "title": "Cybersecurity Research and Systems Planning",
+    "summary": "I compared cybersecurity solutions with cost, privacy, accessibility, and everyday use in mind.",
+    "label": "Read entry →"
+  },
+  {
+    "file": "portfolio-analytics.html",
+    "date": "2026-12-18",
+    "topic": "Web analytics",
+    "title": "What Counts as a Résumé Download?",
+    "summary": "Page views rose from 6 to 14. I still couldn’t tell whether anyone had clicked Download PDF.",
+    "label": "Read entry →"
+  },
+  {
+    "file": "inventory-security.html",
+    "date": "2026-12-17",
+    "topic": "Data privacy",
+    "title": "What Belongs in a Public Inventory?",
+    "summary": "I split my home lab inventory into two workbooks and learned why the same device name in two cells can reveal different information.",
+    "label": "Read entry →"
+  },
+  {
+    "file": "wake-phrase.html",
+    "date": "2026-12-16",
+    "topic": "Python and audio",
+    "title": "Implementing Wake-Phrase Recognition in Python",
+    "summary": "A quiet microphone and a muted one can sound identical. I needed a way to tell what Windows knew and when the assistant should respond.",
+    "label": "Read entry →"
+  },
+  {
+    "file": "ethernet-link-speed.html",
+    "date": "2026-12-15",
+    "topic": "Network troubleshooting",
+    "title": "Why Was My Ethernet Link at 1 Gbps?",
+    "summary": "I moved one cable and checked the result in PowerShell. The new link rate answered only part of the speed question.",
+    "label": "Read entry →"
+  },
+  {
+    "file": "when-access-expires.html",
+    "date": "2026-12-14",
+    "topic": "Systems testing",
+    "title": "When Access Expires",
+    "summary": "A lost Ubuntu desktop and a Firefox download marked complete too soon taught me to check both ends of a test.",
+    "label": "Read entry →"
+  },
+  {
+    "file": "offline-beta.html",
+    "date": "2026-12-13",
+    "topic": "Software development",
+    "title": "What Goes Into an Offline Beta?",
+    "summary": "I separated the Windows viewer from the macOS plan and decided what a tester could learn from sample data.",
+    "label": "Read entry →"
+  },
+  {
+    "file": "field-reports.html",
+    "date": "2026-12-12",
+    "topic": "Home network defense",
+    "title": "Field Reports",
+    "summary": "The story behind Network Command Post and a simulated incident from size-up through response.",
+    "label": "Read Field Reports"
+  },
+  {
+    "file": "seasons-greetings.html",
+    "date": "2026-12-12",
+    "topic": "Front-end engineering",
+    "title": "Season’s Greetings",
+    "summary": "Holiday artwork that changes with the month in the home-page terminal.",
+    "label": "Read entry →"
+  },
+  {
+    "file": "lab-interface-refinement.html",
+    "date": "2026-12-11",
+    "topic": "Front-end engineering / User experience",
+    "title": "Refining the Technical Lab Interface",
+    "summary": "Meaningful technical illustrations, clearer visual hierarchy, and progressive disclosure.",
+    "label": "Read entry →"
+  },
+  {
+    "file": "knowledge-architecture.html",
+    "date": "2026-12-11",
+    "topic": "Front-end engineering / User experience",
+    "title": "Designing an Interactive Knowledge Architecture",
+    "summary": "Circuit-inspired design, scroll-aware disclosure, animation optimization, and real-device validation.",
+    "label": "Read entry →"
+  },
+  {
+    "file": "technical-lab.html",
+    "date": "2026-12-10",
+    "topic": "Computer science / Software development",
+    "title": "Building an Interactive Computer Science Technical Lab",
+    "summary": "Six browser-only experiments, modular design, and functional validation.",
+    "label": "Read entry →"
+  },
+  {
+    "file": "timeline-optimization.html",
+    "date": "2026-12-10",
+    "topic": "Front-end engineering",
+    "title": "Optimizing the Career Timeline",
+    "summary": "Why changing card heights caused scroll jumps and how stable layouts resolved the issue.",
+    "label": "Read entry →"
+  },
+  {
+    "file": "webgl-conversion.html",
+    "date": "2026-12-10",
+    "topic": "Game development / Deployment",
+    "title": "Converting Beyond the Hearth to WebGL",
+    "summary": "Converting a large Unity project into a playable browser build.",
+    "label": "Read entry →"
+  },
+  {
+    "file": "git-recovery.html",
+    "date": "2026-12-10",
+    "topic": "Version control / Troubleshooting",
+    "title": "Recovering a Git Repository",
+    "summary": "Restoring missing files, resolving a failed revert, and reconnecting branch tracking.",
+    "label": "Read entry →"
+  }
+]
