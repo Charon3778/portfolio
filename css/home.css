@@ -1,26 +1,38 @@
+/* Shared homepage heading scale and content columns. */
 #main > .hero.panel-section {
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  align-items: center;
-  gap: var(--section-pad);
+  display: block;
   padding: 0;
   background: transparent;
 }
-.hero-title, .hero > .panel-foot { grid-column: 1 / -1; }
+.hero-title, #featured-projects > summary {
+  padding: 22px var(--section-pad);
+  background: var(--panel);
+  border-radius: 6px 6px 0 0;
+}
 .hero-title {
   display: grid;
   gap: 6px;
-  padding: 22px var(--section-pad);
-  background: var(--panel);
   border-bottom: 1px solid var(--accent-border);
-  border-radius: 6px 6px 0 0;
 }
-.intro { display: grid; gap: 22px; padding-left: var(--section-pad); }
+#main :is(.hero-title h1, .portfolio-section-summary h2) {
+  font-size: clamp(1.45rem, 3vw, 2.2rem);
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -.025em;
+  overflow-wrap: anywhere;
+}
+#main :is(.hero-body, .showcase-stage article) {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+  align-items: center;
+  gap: var(--section-pad);
+}
+.hero-body, #main .showcase-stage { padding: var(--section-pad); }
+.intro { display: grid; gap: 22px; }
 .role { color: var(--accent); font: clamp(1.05rem, 1.65vw, 1.35rem)/1.55 var(--mono); }
 .intro p { max-width: 510px; color: var(--text); }
-.hero > .terminal { margin-right: var(--section-pad); }
-@media (max-width: 960px) {
-  #main > .hero.panel-section { grid-template-columns: minmax(0, 1fr); }
-  .hero-title h1 { font-size: clamp(1.6rem, 7.5vw, 3.6rem); }
-  .intro, .hero > .terminal { padding-left: 0; margin-inline: var(--section-pad); }
+#main .showcase-copy h3 { font-size: clamp(1.3rem, 2.5vw, 1.95rem); }
+@media (max-width: 820px) {
+  #main :is(.hero-body, .showcase-stage article) { grid-template-columns: minmax(0, 1fr); }
+  .showcase-art { grid-row: 1; }
 }
