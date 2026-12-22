@@ -203,3 +203,64 @@
     #main .panel-foot > .lab-safe { flex-basis: 100%; text-align: left; }
   }
 }
+
+/* Match text by its role across portfolio pages, independent of heading level.
+   Keep the résumé paper, terminal, demos and printed documents independent. */
+@media screen {
+  #main {
+    --section-type: clamp(1.45rem, 3vw, 2rem);
+    --card-type: 1.2rem;
+    --card-copy: 1rem;
+    --card-label: .85rem;
+  }
+
+  #main .panel-section h1,
+  #main .hero .hero-title h1,
+  #main :is(.page-header, .case-header, .workbench-summary, .about-section-title) h1,
+  #main .panel-section :is(.section-heading, .portfolio-section-summary, .about-section-title, .workbench-summary) h2:not(.eyebrow),
+  #main #featured-projects summary h2,
+  #main :is(.lab-panel, .journal-tools, .journal-diagnostics, .month, .section, .section-heading) > h2:not(.eyebrow),
+  #main .workbench-next h2 {
+    font-size: var(--section-type);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -.025em;
+    overflow-wrap: anywhere;
+  }
+
+  #main .panel-card .panel-title > :is(h2, h3, strong),
+  #main :is(.career-summary, .career-current-status, .lane-head, .cycle-intro) h3,
+  #main .lane-title, #main .crypto-era h3 {
+    font-size: var(--card-type);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -.015em;
+    overflow-wrap: anywhere;
+  }
+
+  #main .hero-body .intro .role { font-size: var(--card-type); }
+
+  /* Featured content inside a full-width section. */
+  #main .showcase-stage .showcase-copy h3,
+  #main .workbench-intro h2 {
+    font-size: clamp(1.2rem, 2vw, 1.5rem);
+    line-height: 1.3;
+  }
+
+  #main .panel-card > .panel-content > :is(p, ul, ol),
+  #main :is(.intro, .showcase-copy, .lane-head, .career-skill-detail, .skill-details) > p {
+    font-size: var(--card-copy);
+    line-height: 1.65;
+  }
+
+  #main .panel-title > span:not(.lab-tile-top),
+  #main .panel-title .eyebrow,
+  #main .career-summary > .eyebrow,
+  #main .panel-section .eyebrow,
+  #main .panel-foot .panel-links > :is(a, button),
+  #main .panel-foot > span:first-child,
+  #main #featured-projects :is(.project-position, .showcase-links a, .showcase-count) {
+    font-size: var(--card-label);
+    line-height: 1.5;
+  }
+}
