@@ -126,6 +126,21 @@ if (nav) {
     });
   }
 
+  // The journal generator emits a heading and grid as siblings. Group them
+  // before counting page sections so regenerating entries keeps the layout.
+  const featuredHeading = main.querySelector(":scope > h2.eyebrow");
+  const highlights = featuredHeading?.nextElementSibling;
+  if (highlights?.matches(".highlights")) {
+    const section = document.createElement("section");
+    section.className = "section journal-featured";
+    section.setAttribute("aria-labelledby", "featured-entries");
+    featuredHeading.setAttribute("id", "featured-entries");
+    const header = make("section-heading");
+    featuredHeading.replaceWith(section);
+    header.append(featuredHeading);
+    section.append(header, highlights);
+  }
+
   // Number the larger sections as a page sequence. Preserve native disclosure
   // summaries, the skill tree, timeline controls and embedded lab interactions.
   const blocks = [...main.querySelectorAll([
