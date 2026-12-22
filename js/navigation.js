@@ -140,13 +140,6 @@ if (nav) {
       ":scope > a", ":scope > .actions > *", ":scope > .section-heading > a",
       ".career-current-copy > .actions > *", ".project-copy > a.button"
     ].join(", "))];
-    if (block.nextElementSibling?.matches(".resume-actions")) {
-      const buttons = block.nextElementSibling;
-      links.push(...buttons.children);
-      const note = buttons.nextElementSibling;
-      if (note?.matches(".resume-note")) block.append(note);
-      buttons.remove();
-    }
     footer(block, i, blocks.length, links);
 
     for (const a of block.querySelectorAll(".actions")) {
