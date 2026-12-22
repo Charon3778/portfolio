@@ -264,7 +264,7 @@
     line-height: 1.5;
   }
 
-  #main > .panel-section:is(.page-header, .case-header) > h1 {
+  #main > .panel-section:is(.page-header, .case-header) > .eyebrow + h1 {
     padding-bottom: 22px;
   }
   #main .workbench-summary > div { gap: 6px; }
