@@ -102,3 +102,157 @@ a.footer-signal:hover, a.footer-signal:focus-visible { color: var(--accent); }
 @media (max-width: 960px) {
   [data-theme="home"] main > .hero { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Shared screen panels. Keep the résumé print layout and demo assets independent. */
+@media screen {
+  :where([data-theme="lab"], [data-theme="projects"], [data-theme="contact"], [data-theme="about"]) #main {
+    --panel-gap: 24px;
+    --panel-inset: clamp(16px, 3vw, 32px);
+    --panel-card: var(--panel);
+    --panel-radius: 8px;
+  }
+  @supports (background: color-mix(in srgb, black 88%, transparent)) {
+    :where([data-theme="lab"], [data-theme="projects"], [data-theme="contact"], [data-theme="about"]) #main { --panel-card: color-mix(in srgb, var(--panel) 88%, transparent); }
+  }
+  @media (max-width: 820px) {
+    :where([data-theme="lab"], [data-theme="projects"], [data-theme="contact"], [data-theme="about"]) #main { --panel-gap: 16px; --panel-inset: 16px; }
+  }
+
+  /* The top of each page is one solid title band followed by a grid-backed introduction. */
+  #main > :is(.case-header, [data-theme="lab"] .page-header, [data-theme="contact"] .page-header) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    max-width: none;
+    padding: 0;
+    margin: clamp(24px, 4vw, 48px) 0 var(--panel-gap);
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: var(--panel-radius);
+    overflow-wrap: anywhere;
+  }
+  #main > :is(.case-header, [data-theme="lab"] .page-header, [data-theme="contact"] .page-header) > * {
+    min-width: 0;
+    max-width: none;
+    margin: 0;
+    padding: 16px var(--panel-inset) 0;
+  }
+  #main > :is(.case-header, [data-theme="lab"] .page-header, [data-theme="contact"] .page-header) > :is(a, .eyebrow, h1) {
+    background: var(--panel);
+    padding-block: 6px 0;
+  }
+  #main > :is(.case-header, [data-theme="lab"] .page-header, [data-theme="contact"] .page-header) > a {
+    justify-self: stretch;
+    padding-bottom: 8px;
+    outline-offset: -4px;
+  }
+  #main > :is(.case-header, [data-theme="lab"] .page-header, [data-theme="contact"] .page-header) > :first-child {
+    padding-top: 22px;
+    border-radius: 7px 7px 0 0;
+  }
+  #main > :is(.case-header, [data-theme="lab"] .page-header, [data-theme="contact"] .page-header) > h1 {
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--accent-border);
+  }
+  #main > :is(.case-header, [data-theme="lab"] .page-header, [data-theme="contact"] .page-header) > p {
+    max-width: min(100%, 82ch);
+    padding-top: var(--panel-inset);
+  }
+  #main > :is(.case-header, [data-theme="lab"] .page-header, [data-theme="contact"] .page-header) > :last-child { padding-bottom: var(--panel-inset); }
+
+  /* Project modules and lab directory. Keep artwork and controls opaque. */
+  #main :is(.workbench-section, [data-theme="lab"] .portfolio-section),
+  [data-theme="lab"] #main > .section {
+    background: transparent;
+    margin-bottom: var(--panel-gap);
+  }
+  #main :is(.workbench-summary, [data-theme="lab"] .portfolio-section-summary),
+  [data-theme="lab"] #main > .section > .section-heading {
+    background: var(--panel);
+    padding: 22px var(--panel-inset);
+  }
+  @media (hover:hover) {
+    #main details > :is(.workbench-summary, [data-theme="lab"] .portfolio-section-summary):hover { background: var(--tag-bg); }
+  }
+  #main :is(.workbench-body, [data-theme="lab"] .portfolio-section-body) { padding: var(--panel-inset); }
+  #main .workbench-schematic { box-shadow: none; border-radius: var(--panel-radius); }
+  #main > .case-content { margin-bottom: var(--panel-inset); }
+  #main .workbench-next { padding-block: 0 var(--panel-inset); }
+  [data-theme="lab"] #main > .section {
+    border: 1px solid var(--border);
+    border-radius: var(--panel-radius);
+    padding: 0;
+  }
+  [data-theme="lab"] #main > .section > .section-heading {
+    border-radius: 7px 7px 0 0;
+    margin: 0;
+    border-bottom: 1px solid var(--accent-border);
+  }
+  #main .crypto-timeline { gap: var(--panel-gap); margin-block: var(--panel-inset); }
+  #main .crypto-era { background: var(--panel-card); }
+  #main .lab-directory { padding: var(--panel-inset); }
+  #main > .lab-panel {
+    padding: var(--panel-inset);
+    margin-bottom: var(--panel-gap);
+    grid-template-columns: minmax(0, 1fr);
+    background: var(--panel-card);
+  }
+  #main > .lab-panel > header:first-child {
+    margin: calc(-1 * var(--panel-inset)) calc(-1 * var(--panel-inset)) 0;
+    padding: 22px var(--panel-inset);
+    background: var(--panel);
+    border-radius: 7px 7px 0 0;
+    border-bottom: 1px solid var(--accent-border);
+    overflow-wrap: anywhere;
+  }
+
+  /* Cards stay readable over the shared, pointer-responsive grid. */
+  #main :is(.case-content, .case-sidebar) > section,
+  #main :is(.contact-list, [data-theme="lab"] .portfolio-section-body) .card,
+  #main :is(.workbench-flow > div, .workbench-index a, .workbench-process li,
+            .lab-tile, .journal-entry, .diag-list > div, .audit-details) {
+    background: var(--panel-card);
+    border-radius: var(--panel-radius);
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  #main :is(.lab-tile, .journal-entry, .workbench-index a):is(:hover, :focus-visible) {
+    background: var(--tag-bg);
+    border-color: var(--accent);
+  }
+  #main :is(.case-grid, .case-content, .case-sidebar, .contact-list, .workbench-body,
+            .workbench-index > div, .workbench-project-detail, .workbench-process ol,
+            .lab-grid, [data-theme="lab"] .portfolio-section-body .cards, .highlights, .journal-list,
+            .journal-article, .journal-diagnostics, .diag-list) { gap: var(--panel-gap); }
+  #main :is(.case-content, .case-sidebar) > section,
+  #main :is(.contact-list .card, .journal-entry) { padding: var(--panel-gap); }
+  #main .contact-list { max-width: none; margin-bottom: var(--panel-inset); }
+  #main .contact-list .card { gap: 8px; }
+  #main .contact-list a { align-self: flex-start; max-width: 100%; }
+
+  /* Keep a comfortable reading width for long-form articles. */
+  #main :is(.journal-article, .journal-diagnostics) { max-width: 100%; }
+  #main .journal-article > section > :is(p, ul, ol) { max-width: 76ch; }
+  #main .journal-article > section, #main .month {
+    background: var(--panel-card);
+    border: 1px solid var(--border);
+    border-radius: var(--panel-radius);
+    padding: var(--panel-gap);
+    overflow-wrap: anywhere;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #main :is(.journal-article > section, .month) > h2:first-child {
+    margin: calc(-1 * var(--panel-gap)) calc(-1 * var(--panel-gap)) 0;
+    padding: 18px var(--panel-gap);
+    background: var(--panel);
+    border-radius: 7px 7px 0 0;
+    border-bottom: 1px solid var(--accent-border);
+  }
+  #main .month { margin-block: var(--panel-gap); padding-bottom: 0; }
+  #main .month h2 + .record { border-top: none; }
+  #main :is(.highlights, .journal-tools) { margin-block: var(--panel-gap); }
+  #main .journal-list { padding-bottom: var(--panel-gap); }
+  @media (min-width: 821px) {
+    #main .contact-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+}

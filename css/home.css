@@ -1,12 +1,26 @@
-.hero { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: clamp(28px,6vw,84px); padding: clamp(50px,9vw,116px) 0; }
-.intro { display: grid; gap: 22px; }
-.intro h1 { overflow-wrap: anywhere; }
-.role { color: var(--accent); font: 1.05rem/1.65 var(--mono); }
-.intro p { max-width: 510px; }
-@media(max-width: 800px) { .hero { grid-template-columns: 1fr; } }
-
-.profile-links { display: flex; flex-wrap: wrap; gap: 20px; font: .85rem/1.5 var(--mono); }
-.profile-links a { color: var(--muted); }
-.profile-links a:hover { color: var(--accent); }
-
-/* Optional, unobtrusive portfolio easter egg. */
+#main > .hero.panel-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--section-pad);
+  padding: 0;
+  background: transparent;
+}
+.hero-title, .hero > .panel-foot { grid-column: 1 / -1; }
+.hero-title {
+  display: grid;
+  gap: 6px;
+  padding: 22px var(--section-pad);
+  background: var(--panel);
+  border-bottom: 1px solid var(--accent-border);
+  border-radius: 6px 6px 0 0;
+}
+.intro { display: grid; gap: 22px; padding-left: var(--section-pad); }
+.role { color: var(--accent); font: clamp(1.05rem, 1.65vw, 1.35rem)/1.55 var(--mono); }
+.intro p { max-width: 510px; color: var(--text); }
+.hero > .terminal { margin-right: var(--section-pad); }
+@media (max-width: 960px) {
+  #main > .hero.panel-section { grid-template-columns: minmax(0, 1fr); }
+  .hero-title h1 { font-size: clamp(1.6rem, 7.5vw, 3.6rem); }
+  .intro, .hero > .terminal { padding-left: 0; margin-inline: var(--section-pad); }
+}

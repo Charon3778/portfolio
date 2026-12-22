@@ -32,7 +32,20 @@
     }
   }
 
+  // Use a single, stable footer link so it stays in sync with the active slide.
+  const destinations = copies.map(copy => copy.querySelector("a.button"));
+  const controls = root.querySelector(".showcase-controls");
+  const all = section.querySelector("summary a");
+  const study = destinations[0].cloneNode(true);
+  const links = document.createElement("div");
+  links.className = "showcase-links";
+  links.append(all, study);
+  controls.append(links);
+  destinations.forEach(link => link.remove());
+
   function show(index) {
+    study.href = destinations[index].href;
+    study.setAttribute("aria-label", "View case study for " + slides[index].querySelector("h3").textContent);
     current = index;
     slides.forEach((slide, i) => {
       slide.classList.toggle("active", i === index);
