@@ -20,7 +20,16 @@
 .brand-values { grid-area: values; display: grid; gap: 16px; min-width: 0; }
 .brand-values strong { color: var(--accent); font-size: 1rem; }
 .brand-values p { font-size: .9rem; }
-.brand-copy > p { grid-area: note; text-align: center; }
+.brand-copy > p { grid-area: note; }
+#personal-identity .skills-heading > p,
+#personal-identity .brand-copy > p {
+  margin: 0;
+  max-width: none;
+  text-align: left;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--muted);
+}
 .brand-emblem {
   grid-area: shield;
   display: grid;
@@ -51,7 +60,7 @@
     grid-template-areas: "shield" "values" "note";
     gap: 20px;
   }
-  .brand-emblem { width: min(78%, 310px); justify-self: center; gap: 12px; }
+  .brand-emblem { width: min(70%, 264px); justify-self: center; gap: 12px; }
 }
 @media (forced-colors: active), print {
   .brand-emblem .logo-mark { color: currentColor; filter: none; }
