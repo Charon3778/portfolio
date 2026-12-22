@@ -102,7 +102,8 @@ if (nav) {
       const title = card.querySelector(":scope > h2, :scope > h3, :scope > strong, .lab-card-copy h3, :scope > .demo-header");
       const label = card.querySelector(":scope > .eyebrow, :scope > .status-label, :scope > .lab-tile-top, :scope > span:first-child");
       if (label && title) head.append(label);
-      if (title) head.append(title);
+      // Featured links have no excerpt. Their title fills the transparent body.
+      if (title && !card.closest(".highlights")) head.append(title);
       card.querySelector(".lab-card-copy")?.remove();
       body.append(...card.childNodes);
       card.classList.add("panel-card");
@@ -137,7 +138,14 @@ if (nav) {
     featuredHeading.setAttribute("id", "featured-entries");
     const header = make("section-heading");
     featuredHeading.replaceWith(section);
-    header.append(featuredHeading);
+    const titles = document.createElement("div");
+    const label = document.createElement("span");
+    label.className = "eyebrow";
+    label.textContent = "02 // Selected writing";
+    featuredHeading.classList.remove("eyebrow");
+    featuredHeading.textContent = "Featured Entries";
+    titles.append(label, featuredHeading);
+    header.append(titles);
     section.append(header, highlights);
   }
 
