@@ -29,6 +29,8 @@
   <link rel="stylesheet" href="css/branding.css">
   <link rel="stylesheet" href="css/progressive-sections.css">
   <script defer src="js/progressive-sections.js"></script>
+  <link rel="stylesheet" href="css/featured.css">
+  <script defer src="js/featured.js"></script>
 
     <!-- Vercel Web Analytics -->
   <script defer src="/_vercel/insights/script.js"></script>
@@ -67,7 +69,58 @@
   <div class="terminal-status"><span class="accent">●</span><span id="terminal-state">PROFILE ACTIVE</span><button id="terminal-pause" type="button" hidden>Pause</button><button id="terminal-mode" type="button" aria-pressed="false" hidden>Interactive CLI</button></div>
 </div>
 </section>
-<details class="progressive-section portfolio-section" id="featured-projects"><summary class="portfolio-section-summary"><div><span class="eyebrow">02 // Selected Work</span><h2>Featured Projects</h2></div></summary><div class="progressive-body portfolio-section-body"><div class="progressive-actions"><a href="pages/projects.html">All Projects →</a></div><div class="cards"><article class="card"><span class="eyebrow">01 / GAME</span><h3>Beyond the Hearth</h3><p>A two-level medieval adventure developed as a Unity course final project.</p><span class="status-label">Completed · Course grade: 100%</span><div class="tags"><span class="tag">Unity</span><span class="tag">C#</span><span class="tag">Blender</span><span class="tag">Cinemachine</span></div><a class="text-link" href="pages/projects/beyond-the-hearth.html">View Project →</a></article><article class="card"><span class="eyebrow">02 / WEB</span><h3>Torque Theory</h3><p>An automotive-themed website with a dark visual identity and structured stylesheets.</p><span class="status-label">Web development project</span><div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Responsive design</span></div><a class="text-link" href="pages/projects/torque-theory.html">View Project →</a></article><article class="card"><span class="eyebrow">03 / EXPERIMENT</span><h3>PrivateBrowser</h3><p>An early-stage exploration of privacy-focused browser development on macOS.</p><span class="status-label">Exploratory · In development</span><div class="tags"><span class="tag">Swift</span><span class="tag">SwiftUI</span><span class="tag">Xcode</span></div><a class="text-link" href="pages/projects/privatebrowser.html">View Project →</a></article></div></div></details>
+<details class="progressive-section portfolio-section" id="featured-projects" open>
+  <summary class="portfolio-section-summary">
+    <div><span class="eyebrow">02 // Selected Work</span><h2>Featured Projects</h2></div>
+    <a href="pages/projects.html">All Projects →</a>
+  </summary>
+  <div class="progressive-body showcase" role="region" aria-label="Featured projects">
+    <div class="showcase-stage">
+      <article>
+        <div class="showcase-copy">
+          <span class="eyebrow">01 // Game development</span>
+          <h3>Beyond the Hearth</h3>
+          <span class="status-label">Completed · Course grade: 100%</span>
+          <p>A two-level medieval adventure developed as a Unity course final project.</p>
+          <div class="tags"><span class="tag">Unity</span><span class="tag">C#</span><span class="tag">Blender</span><span class="tag">Cinemachine</span></div>
+          <a class="button primary" href="pages/projects/beyond-the-hearth.html">View case study →</a>
+        </div>
+        <div class="showcase-art"><img src="assets/images/featured/hearth.webp" width="640" height="360" alt="Snowy mountain cabin" decoding="async" fetchpriority="low"></div>
+      </article>
+      <article>
+        <div class="showcase-copy">
+          <span class="eyebrow">02 // Web development</span>
+          <h3>Torque Theory</h3>
+          <span class="status-label">Web development project</span>
+          <p>An automotive-themed website with a dark visual identity and structured stylesheets.</p>
+          <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Responsive design</span></div>
+          <a class="button primary" href="pages/projects/torque-theory.html">View case study →</a>
+        </div>
+        <div class="showcase-art"><img src="assets/images/featured/torque.webp" width="640" height="360" alt="Torque Theory hot rod homepage" decoding="async" fetchpriority="low"></div>
+      </article>
+      <article>
+        <div class="showcase-copy">
+          <span class="eyebrow">03 // Application exploration</span>
+          <h3>PrivateBrowser</h3>
+          <span class="status-label">Exploratory · In development</span>
+          <p>An early-stage exploration of privacy-focused browser development on macOS.</p>
+          <div class="tags"><span class="tag">Swift</span><span class="tag">SwiftUI</span><span class="tag">Xcode</span></div>
+          <a class="button primary" href="pages/projects/privatebrowser.html">View case study →</a>
+        </div>
+        <div class="showcase-art"><img src="assets/images/featured/browser.webp" width="640" height="360" alt="Browser and shield concept art" decoding="async" fetchpriority="low"></div>
+      </article>
+    </div>
+    <div class="showcase-controls" hidden>
+      <span class="showcase-count"></span>
+      <div class="showcase-thumbs"></div>
+      <div class="showcase-actions">
+        <button type="button" aria-label="Previous project" data-prev>←</button>
+        <button type="button" data-play aria-label="Pause slideshow">Ⅱ</button>
+        <button type="button" aria-label="Next project" data-next>→</button>
+      </div>
+    </div>
+  </div>
+</details>
   </main>
   <footer><div class="container footer-inner"><span>© 2026 Joshua Shollenberger</span><a class="footer-signal" href="pages/lab/signal.html" aria-label="[ SIG · 01 ] — optional hidden cipher challenge">[ SIG · 01 ]</a><span>BUILD. LEARN. REPEAT.</span></div></footer>
 </body>
