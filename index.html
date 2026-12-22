@@ -47,6 +47,7 @@
   <span class="eyebrow">01 // Introduction</span>
   <h1 id="intro-title">Joshua Shollenberger<span class="accent">.</span></h1>
 </header>
+<div class="hero-body">
 <div class="intro">
   <div class="role">Computer Science Student<br>IT Support &amp; Technology</div>
   <p>Exploring software development, computer systems, and the possibilities of technology through hands-on projects, technical problem-solving, and continuous learning.</p>
@@ -67,20 +68,21 @@
   </div>
   <div class="terminal-status"><span class="accent">●</span><span id="terminal-state">PROFILE ACTIVE</span><button id="terminal-pause" type="button" hidden>Pause</button><button id="terminal-mode" type="button" aria-pressed="false" hidden>Interactive CLI</button></div>
 </div>
+</div>
 <div class="panel-foot">
   <span>01 / 02</span>
   <div class="panel-links">
     <a class="button primary" href="pages/projects.html">Explore My Work →</a>
     <a class="button" href="pages/experience.html">Experience</a>
     <a class="button" href="pages/resume.html">View Resume</a>
-    <a href="https://www.linkedin.com/in/josh-s-a29ab360/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+    <a class="button" href="https://www.linkedin.com/in/josh-s-a29ab360/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
   </div>
 </div>
 </section>
 <details class="progressive-section portfolio-section" id="featured-projects" open>
   <summary class="portfolio-section-summary">
     <div><span class="eyebrow">02 // Selected Work</span><h2>Featured Projects</h2></div>
-    <a href="pages/projects.html">All Projects →</a>
+    <a class="button" href="pages/projects.html">All Projects →</a>
   </summary>
   <div class="progressive-body showcase" role="region" aria-label="Featured projects">
     <div class="showcase-stage">
@@ -119,13 +121,16 @@
       </article>
     </div>
     <div class="showcase-controls" hidden>
-      <span class="showcase-count"></span>
+      <div class="project-picker">
+      <span class="project-position">Project <span class="showcase-count"></span></span>
       <div class="showcase-thumbs"></div>
       <div class="showcase-actions">
         <button type="button" aria-label="Previous project" data-prev>←</button>
         <button type="button" data-play aria-label="Pause slideshow">Ⅱ</button>
         <button type="button" aria-label="Next project" data-next>→</button>
       </div>
+      </div>
+      <span class="section-position">02 / 02</span>
     </div>
   </div>
 </details>
