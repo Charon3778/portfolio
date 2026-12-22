@@ -50,6 +50,8 @@ if (nav) {
       actions.append(...links);
       bar.append(actions);
     }
+    const note = card.querySelector(":scope > .lab-safe");
+    if (note) bar.append(note);
     card.append(bar);
   }
 
