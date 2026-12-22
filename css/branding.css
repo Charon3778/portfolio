@@ -4,7 +4,7 @@
 .logo-mark path { stroke: currentColor; }
 
 /* Personal Identity: the three values define the height of the shield row. */
-#main .card.brand-story {
+#main #personal-identity .card.brand-story {
   display: grid;
   grid-template-columns: minmax(0, 44fr) minmax(0, 56fr);
   grid-template-areas: "shield values" "note note";
@@ -34,10 +34,10 @@
   height: auto;
   aspect-ratio: 1;
   overflow: visible;
-  color: #cdeaff;
-  filter: drop-shadow(0 0 2px #68c6ff)
-          drop-shadow(0 0 7px #298bffb8)
-          drop-shadow(0 0 20px #176aff75);
+  /* Keep the larger mark quieter than the section title. */
+  color: #bdd2eb;
+  color: color-mix(in srgb, var(--text) 70%, var(--accent));
+  filter: drop-shadow(0 0 3px #78b8ff30);
 }
 .brand-emblem figcaption {
   font: .75rem/1.5 var(--mono);
@@ -46,7 +46,7 @@
   text-align: center;
 }
 @media (max-width: 820px) {
-  #main .card.brand-story {
+  #main #personal-identity .card.brand-story {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "shield" "values" "note";
     gap: 20px;
