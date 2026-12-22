@@ -1,4 +1,4 @@
-.terminal { container-type: inline-size; aspect-ratio: 1; background: #050a07; border: 1px solid #31583f; border-radius: 9px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 0 40px #5df6a10b; min-width: 0; }
+.terminal { container-type: inline-size; width: 100%; aspect-ratio: 16 / 10; min-height: 360px; background: #050a07; border: 1px solid #31583f; border-radius: 9px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 0 40px #5df6a10b; min-width: 0; }
 .terminal-bar { display: flex; align-items: center; gap: 7px; background: #142019; padding: 15px; border-bottom: 1px solid var(--border); }
 .dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
 .red { background: #ff665d; } .yellow { background: #edbd50; } .green { background: #47ce77; }
@@ -9,12 +9,12 @@
 .feed-line.dim { color: var(--muted); }
 .cursor { display: inline-block; width: 8px; height: 1em; background: var(--accent); animation: blink 1s step-end infinite; vertical-align: middle; flex: none; }
 @keyframes blink { 50% { opacity: 0; } }
-.terminal-status { display: flex; align-items: center; gap: 8px; padding: 13px 16px; border-top: 1px solid var(--border); color: var(--muted); font: .7rem var(--mono); }
+.terminal-status { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 13px 16px; border-top: 1px solid var(--border); color: var(--muted); font: .7rem var(--mono); }
 .terminal-status button { margin-left: auto; color: var(--accent); background: transparent; border: 1px solid #31583f; border-radius: 4px; padding: 5px 10px; font: inherit; }
 .terminal.paused .cursor { animation: none; }
 @media(max-width: 450px) { .feed { padding: 12px; font-size: .7rem; } .terminal { aspect-ratio: auto; min-height: 350px; } .feed { height: 265px; flex: 1 0 265px; } }
 
-/* The live feed and simulated command console occupy the same square. */
+/* The live feed and simulated command console occupy the same responsive frame. */
 .terminal [hidden] { display: none !important; }
 .terminal-console { display: flex; flex: 1; flex-direction: column; min-height: 0; padding: 12px; gap: 10px; font: .8rem/1.6 var(--mono); }
 .terminal-log { flex: 1; min-height: 0; overflow: auto; overflow-wrap: anywhere; padding: 3px 4px 8px; color: var(--text); scrollbar-color: #31583f transparent; }
@@ -36,6 +36,11 @@
   .terminal.interactive { min-height: 420px; }
   .terminal-console { flex: 1 0 335px; font-size: .74rem; }
   .terminal-status { padding: 10px 8px; gap: 5px; font-size: .63rem; }
+}
+
+@container (max-width: 310px) {
+  .terminal-status { padding: 10px 8px; gap: 5px; font-size: .63rem; }
+  .terminal-status button { padding-inline: 6px; }
 }
 
 /* Fill and center the seasonal finale within the terminal display. */
