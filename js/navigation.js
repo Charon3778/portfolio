@@ -128,7 +128,7 @@ if (nav) {
   // summaries, the skill tree, timeline controls and embedded lab interactions.
   const blocks = [...main.querySelectorAll([
     ":scope > .page-header", ":scope > .case-header", ":scope > .about-section-disclosure",
-    ":scope > .career-dock-section", ":scope > .career-resume", ":scope > .portfolio-section",
+    ":scope > .career-dock-section", ":scope > .career-resume", ":scope > .portfolio-section:not(#featured-projects)",
     ".workbench-section", ":scope > .workbench-next", ":scope > .lab-panel",
     ":scope > .section", ":scope > .journal-diagnostics"
   ].join(", "))];
