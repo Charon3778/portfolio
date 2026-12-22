@@ -17,3 +17,21 @@
 @media(max-width:800px){.highlights{grid-template-columns:1fr}.record{grid-template-columns:2rem 1fr}.record small{grid-column:2}}
 
 .record:focus-visible,.journal-tools a:focus-visible,#filters :focus-visible,.months a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+/* Keep the feature group inside the same frame as the Journal introduction. */
+#main .journal-featured > .section-heading h2 { margin: 0; }
+#main .journal-featured > .highlights {
+  margin: 0;
+  padding: var(--section-pad);
+}
+#main .journal-featured .panel-links a { border-top: 0; }
+@media (max-width: 960px) {
+  #main .journal-featured > .highlights { grid-template-columns: minmax(0, 1fr); }
+  #main .journal-featured .highlights > .panel-card {
+    display: flex;
+    grid-row: auto;
+  }
+  #main .journal-featured .highlights > .panel-card > .panel-title {
+    grid-template-rows: auto;
+  }
+}
