@@ -238,20 +238,65 @@
 /* The introductory section is permanently open. */
 .permanent-intro > .about-section-summary { cursor:default; border-bottom:1px solid var(--accent-border); border-radius:8px 8px 0 0; }
 .permanent-intro > .about-section-summary::after { content:none; }
-.permanent-intro > .about-section-summary:hover { background:transparent; }
+.permanent-intro > .about-section-summary:hover { background:var(--panel); }
 
-/* Reveal the shared grid around the core and all three pathways. */
-#skills[open] { background: transparent; }
-#skills[open] > .about-section-summary:not(:hover) { background: var(--panel); }
-#skills[open] > .about-section-body { overflow: hidden; isolation: isolate; border-radius: 0 0 8px 8px; }
-#skills .skills-heading { position: relative; z-index: 1; }
+/* Keep the shared blue grid visible between panels and behind the cards. */
+.about-section-disclosure {
+  --card-gap: 24px;
+  --row-gap: 32px;
+  background: transparent;
+}
+.about-section-disclosure:not(:last-child) { margin-bottom: var(--card-gap); }
+.about-section-summary { background: var(--panel); }
+.about-section-disclosure :is(.credential-list, .education-grid, .knowledge-lanes, .cycle-stages) {
+  gap: var(--card-gap);
+}
+.about-section-disclosure :is(.credential, .card, .cycle-stages a),
+#skills :is(.knowledge-core, .core-chip, .lane-head, .skill-card) {
+  background: var(--panel);
+  background: color-mix(in srgb, var(--panel) 88%, transparent);
+  overflow-wrap: anywhere;
+}
 #skills .knowledge-map {
   background: transparent;
-  box-shadow: 0 0 0 200vmax var(--panel);
+  border: 0;
+  padding: 16px 0 0;
+  overflow: visible;
 }
-#skills .knowledge-core,
-#skills .core-chip,
-#skills .lane-head,
-#skills .skill-card {
-  background: color-mix(in srgb, var(--panel) 72%, transparent);
+#skills .knowledge-cycle {
+  padding: 0;
+  margin-top: var(--row-gap);
+  background: transparent;
+  border: 0;
+}
+#skills :is(.lane-head, .cycle-stages a) { border-radius: 8px; }
+/* Retain the introduction for assistive technology without reserving a row. */
+.cycle-intro {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.cycle-stages a:not(:last-child)::after {
+  left: calc(100% + 1px);
+  width: var(--card-gap);
+  top: 50%;
+  transform: translateY(-50%);
+  text-align: center;
+}
+@media (max-width: 820px) {
+  .about-section-disclosure { --card-gap: 16px; --row-gap: 20px; }
+  .about-section-body { padding: 16px; }
+  .knowledge-lane:not(:first-child)::before { height: var(--card-gap); top: calc(-1 * var(--card-gap)); }
+  .cycle-stages { grid-template-columns: minmax(0, 1fr); }
+  .cycle-stages a:not(:last-child)::after {
+    content: "↓";
+    left: 50%;
+    top: calc(100% + 1px);
+    bottom: auto;
+    transform: translateX(-50%);
+    line-height: var(--card-gap);
+  }
 }
