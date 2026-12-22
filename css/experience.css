@@ -35,7 +35,7 @@ html[data-theme="experience"] { scroll-behavior: auto; }
 .neural-origin-label > span:last-child { font: .72rem var(--mono); color: var(--muted); }
 .career-dock { list-style: none; padding: 0; margin: 0; position: relative; isolation: isolate; }
 .career-dock::before { content: ""; position: absolute; inset: 0 auto 0 50%; transform: translateX(-50%); width: var(--spine-width); background: url("../assets/branding/career-cord.svg") center top / var(--spine-width) auto repeat-y; opacity: 1; z-index: -1; pointer-events: none; }
-.dock-item { display: grid; grid-template-columns: minmax(0,1fr) var(--spine-width) minmax(0,1fr); column-gap: var(--branch-gap); align-items: start; position: relative; padding: 28px 0 36px; min-height: 325px; }
+.dock-item { display: grid; grid-template-columns: minmax(0,1fr) var(--spine-width) minmax(0,1fr); column-gap: var(--branch-gap); align-items: start; position: relative; padding: 16px 0; }
 .neural-branch { grid-column: 3; display: grid; grid-template-columns: 80px minmax(0,1fr); gap: 12px; align-items: start; position: relative; min-width: 0; }
 .dock-item:nth-child(even) .neural-branch { grid-column: 1; grid-template-columns: minmax(0,1fr) 80px; }
 .dock-item:nth-child(even) .dock-marker { grid-column: 2; grid-row: 1; }
@@ -51,7 +51,7 @@ html[data-theme="experience"] { scroll-behavior: auto; }
 .dock-item.is-active .dock-marker::after { background: var(--accent); box-shadow: 0 0 7px #f5c66e66; }
 .dock-year[aria-current="true"],.dock-year:focus-visible { border-color: var(--accent); box-shadow: inset 0 0 0 5px var(--background),0 0 16px #f5c66e44; transform: scale(1.07); }
 .career-spotlight-panel { min-width: 0; display: grid; gap: 0; scroll-margin-top: 100px; }
-.career-summary,.career-skill-detail { display: grid; gap: 8px; padding: 17px; border: 1px solid var(--border); background: var(--panel); border-radius: 3px 16px 3px 16px; }
+.career-summary,.career-skill-detail { display: grid; gap: 8px; padding: 17px; border: 1px solid var(--border); background: var(--panel); border-radius: 8px; }
 .career-summary { position: relative; transition: border-color .15s; }
 .career-summary::before { content: ""; position: absolute; left: -5px; top: 35px; width: 8px; height: 8px; border-radius: 50%; background: var(--background); border: 1px solid var(--accent-border); }
 .dock-item:nth-child(even) .career-summary::before { left: auto; right: -5px; }
@@ -82,7 +82,7 @@ html[data-theme="experience"] { scroll-behavior: auto; }
  .dock-item:nth-child(even) .dock-marker { justify-items: end; }
  .dock-marker::after,.dock-item:nth-child(even) .dock-marker::after { display: none; }
  .career-summary::before,.dock-item:nth-child(even) .career-summary::before { display:none; }
- .dock-item { min-height: 300px; }
+
 }
 @media(max-width: 640px) {
  .career-dock-layout { --spine-width: 42px; --branch-gap: 15px; }
@@ -90,7 +90,7 @@ html[data-theme="experience"] { scroll-behavior: auto; }
  .neural-origin-label { text-align:left; max-width: 100%; }
  .neural-origin img { width: 146px; margin-left: 0; }
  .career-dock::before { left: 21px; }
- .dock-item { grid-template-columns: var(--spine-width) minmax(0,1fr); column-gap: var(--branch-gap); min-height: 0; padding: 20px 0 27px; }
+ .dock-item { grid-template-columns: var(--spine-width) minmax(0,1fr); column-gap: var(--branch-gap); padding: 10px 0; }
  .neural-branch,.dock-item:nth-child(even) .neural-branch { grid-column: 2; grid-template-columns: 1fr; }
  .dock-marker,.dock-item:nth-child(even) .dock-marker { justify-items: start; }
   .career-summary,.career-skill-detail { padding: 14px; }
@@ -158,3 +158,75 @@ html[data-theme="experience"] { scroll-behavior: auto; }
 .milestone-course-disclosure > summary::after { content:"+"; color:var(--accent); font:1.2rem var(--mono); flex:none; }
 .milestone-course-disclosure[open] > summary::after { content:"−"; }
 .milestone-course-body { display:grid; gap:12px; padding-top:12px; }
+
+/* About and Experience share the same panel spacing and translucent card fill.
+   Keep this scoped to Experience so other page themes can be reviewed separately. */
+[data-theme="experience"] main {
+  --section-gap: 24px;
+  --section-inset: clamp(16px, 3vw, 32px);
+  --card-fill: var(--panel);
+}
+@supports (background: color-mix(in srgb, black 88%, transparent)) {
+  [data-theme="experience"] main { --card-fill: color-mix(in srgb, var(--panel) 88%, transparent); }
+}
+[data-theme="experience"] main > :is(.page-header:first-child, .section, .portfolio-section) {
+  margin-bottom: var(--section-gap);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0;
+  overflow-wrap: anywhere;
+}
+[data-theme="experience"] main > .page-header:first-child { gap: 0; }
+[data-theme="experience"] main > .page-header:first-child > :is(.eyebrow, h1) { max-width: none; }
+[data-theme="experience"] main > .page-header:first-child > p {
+  max-width: min(100%, 82ch);
+  padding: var(--section-inset);
+}
+[data-theme="experience"] .portfolio-section-summary,
+.career-dock-section .section-heading {
+  background: var(--panel);
+}
+@media (hover: hover) {
+  [data-theme="experience"] .portfolio-section-summary:hover { background: var(--tag-bg); }
+}
+.career-dock-section .section-heading {
+  padding: 22px var(--section-inset);
+  margin: 0;
+  border-bottom: 1px solid var(--accent-border);
+  border-radius: 8px 8px 0 0;
+}
+.career-dock-section .section-heading h2 { font-size: clamp(1.45rem, 3vw, 2.2rem); }
+.career-dock-section .timeline-intro { margin: var(--section-inset); }
+.career-dock-section .career-dock-layout { margin: 0 var(--section-inset) var(--section-inset); }
+.career-summary, .career-skill-detail, .career-pillar, .career-current-status {
+  background: var(--card-fill);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.career-pillars, .career-current { gap: var(--section-gap); }
+.career-current-status, .career-pillar { padding: var(--section-gap); }
+[data-theme="experience"] .portfolio-section-body { padding: var(--section-inset); }
+
+/* Keep the opening and closing panels aligned with the timeline header. */
+[data-theme="experience"] .page-header > .eyebrow,
+.career-resume .eyebrow {
+  padding: 22px var(--section-inset) 6px;
+  background: var(--panel);
+  border-radius: 8px 8px 0 0;
+}
+[data-theme="experience"] .page-header > h1,
+.career-resume h2 {
+  background: var(--panel);
+  padding: 0 var(--section-inset) 22px;
+  border-bottom: 1px solid var(--accent-border);
+}
+.section.career-resume { display: block; }
+.career-resume > div:first-child { gap: 0; }
+.career-resume p { padding: var(--section-inset) var(--section-inset) 0; max-width: 80ch; }
+.career-resume .actions { padding: var(--section-gap) var(--section-inset) var(--section-inset); }
+@media (max-width: 820px) {
+  [data-theme="experience"] main { --section-gap: 16px; --section-inset: 16px; }
+  .career-current, .career-pillars { grid-template-columns: minmax(0, 1fr); }
+  .dock-item { padding: 10px 0; }
+}
