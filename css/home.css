@@ -9,4 +9,25 @@
 .profile-links a { color: var(--muted); }
 .profile-links a:hover { color: var(--accent); }
 
-/* Optional, unobtrusive portfolio easter egg. */
+/* Use the Projects page's module palette within the existing featured grid. */
+#featured-projects .card {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  background: var(--tag-bg);
+  border-color: var(--accent-border);
+  border-radius: 5px;
+}
+#featured-projects .card:is(:hover, :focus-within) {
+  border-color: var(--accent);
+  box-shadow: none;
+  transform: none;
+}
+#featured-projects .card :is(.eyebrow, .status-label) {
+  color: var(--accent);
+  font: .74rem/1.5 var(--mono);
+}
+#featured-projects .card h3 {
+  font-size: clamp(1.45rem, 2vw, 1.7rem);
+  letter-spacing: -.025em;
+}
+#featured-projects .card .tag { background: var(--panel); }
