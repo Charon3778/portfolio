@@ -29,3 +29,126 @@ if (nav) {
     lab.after(journal);
   }
 }
+
+/* Shared card navigation. The original HTML remains usable without JavaScript. */
+(() => {
+  const main = document.querySelector("#main");
+  if (!main) return;
+  const make = name => {
+    const element = document.createElement("div");
+    element.className = name;
+    return element;
+  };
+  const number = n => String(n).padStart(2, "0");
+  function footer(card, index, total, links = []) {
+    const bar = make("panel-foot");
+    const count = document.createElement("span");
+    count.textContent = number(index + 1) + " / " + number(total);
+    bar.append(count);
+    if (links.length) {
+      const actions = make("panel-links");
+      actions.append(...links);
+      bar.append(actions);
+    }
+    card.append(bar);
+  }
+
+  // Keep the existing anchor, destination and analytics attributes, but restrict
+  // the link target to the action in the footer.
+  for (const link of main.querySelectorAll("a.journal-entry, a.lab-tile, .cycle-stages > a, .workbench-index > div > a")) {
+    const tile = make(link.className + " link-panel");
+    const label = link.querySelector(".journal-read, .lab-card-footer, .lab-tile-bottom, small");
+    const title = link.querySelector("h2, h3, strong")?.textContent.trim();
+    const copy = label?.lastElementChild?.textContent || label?.textContent ||
+      (link.matches(".journal-entry") ? "Read entry →" : "View project →");
+    if (link.matches(".journal-entry") && !label) {
+      const heading = link.querySelector("strong");
+      if (heading) heading.textContent = heading.textContent.replace(/\s*↗$/, "");
+    }
+    if (label?.firstElementChild) link.append(label.firstElementChild);
+    label?.remove();
+    link.querySelector(":scope > span[aria-hidden], .lab-card-number")?.remove();
+    link.replaceWith(tile);
+    tile.append(...link.childNodes);
+    link.className = "panel-link";
+    link.textContent = copy;
+    if (title) link.setAttribute("aria-label", copy + " " + title);
+    tile.append(link);
+  }
+
+  // Count peers in each collection independently, even when titles repeat.
+  const collections = [
+    ".credential", "article.card:not(.brand-story)", ".link-panel",
+    ".case-content > section:not(.interactive-demo)", ".case-sidebar > section", ".journal-article > section",
+    ".workbench-flow > div", ".diag-list > div", ".brand-values > div"
+  ];
+  for (const selector of collections) {
+    const groups = new Map();
+    for (const card of main.querySelectorAll(selector)) {
+      if (!groups.has(card.parentElement)) groups.set(card.parentElement, []);
+      groups.get(card.parentElement).push(card);
+    }
+    for (const cards of groups.values()) cards.forEach((card, i) => {
+      const head = make("panel-title");
+      const body = make("panel-content");
+      const links = [...card.querySelectorAll(":scope > a, :scope > p > a:only-child")].filter(a =>
+        a.parentElement === card || a.parentElement.textContent.trim() === a.textContent.trim());
+      for (const a of links) {
+        if (a.parentElement !== card) a.parentElement.remove();
+        a.remove();
+      }
+      const title = card.querySelector(":scope > h2, :scope > h3, :scope > strong, .lab-card-copy h3, :scope > .demo-header");
+      const label = card.querySelector(":scope > .eyebrow, :scope > .status-label, :scope > .lab-tile-top, :scope > span:first-child");
+      if (label && title) head.append(label);
+      if (title) head.append(title);
+      card.querySelector(".lab-card-copy")?.remove();
+      body.append(...card.childNodes);
+      card.classList.add("panel-card");
+      if (head.childElementCount) card.append(head);
+      if (body.textContent.trim() || body.childElementCount) card.append(body);
+      footer(card, i, cards.length, links);
+    });
+  }
+
+  // Keep the skill dialog content and history timeline structure intact.
+  for (const parent of main.querySelectorAll(".lane-modules, .crypto-timeline")) {
+    const items = parent.querySelectorAll(":scope > .skill-card, :scope > .crypto-era");
+    items.forEach((item, i) => {
+      const target = item.querySelector(".skill-details") || item;
+      const links = [...target.querySelectorAll(":scope > a, :scope > div > a")];
+      for (const link of links) {
+        const separator = link.nextSibling;
+        if (separator?.nodeType === 3 && separator.textContent.trim() === "·") separator.remove();
+      }
+      footer(target, i, items.length, links);
+    });
+  }
+
+  // Number the larger sections as a page sequence. Preserve native disclosure
+  // summaries, the skill tree, timeline controls and embedded lab interactions.
+  const blocks = [...main.querySelectorAll([
+    ":scope > .page-header", ":scope > .case-header", ":scope > .about-section-disclosure",
+    ":scope > .career-dock-section", ":scope > .career-resume", ":scope > .portfolio-section",
+    ".workbench-section", ":scope > .workbench-next", ":scope > .lab-panel",
+    ":scope > .section", ":scope > .journal-diagnostics"
+  ].join(", "))];
+  blocks.forEach((block, i) => {
+    block.classList.add("panel-section");
+    const links = [...block.querySelectorAll([
+      ":scope > a", ":scope > .actions > *", ":scope > .section-heading > a",
+      ".career-current-copy > .actions > *", ".project-copy > a.button"
+    ].join(", "))];
+    if (block.nextElementSibling?.matches(".resume-actions")) {
+      const buttons = block.nextElementSibling;
+      links.push(...buttons.children);
+      const note = buttons.nextElementSibling;
+      if (note?.matches(".resume-note")) block.append(note);
+      buttons.remove();
+    }
+    footer(block, i, blocks.length, links);
+
+    for (const a of block.querySelectorAll(".actions")) {
+      if (!a.childElementCount && !a.textContent.trim()) a.remove();
+    }
+  });
+})();
