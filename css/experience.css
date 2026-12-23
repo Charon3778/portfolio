@@ -143,9 +143,18 @@ html[data-theme="experience"] { scroll-behavior: auto; }
 
 /* Compact academic coursework inside the current neural milestone. */
 .milestone-course-list { display:grid; gap:7px; padding:0; margin:0; list-style:none; }
-.milestone-course-list li { display:grid; gap:2px; padding:8px 10px; background:var(--background); border:1px solid var(--border); border-radius:4px; min-width:0; }
+.milestone-course-list li { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:2px; padding:8px 10px; background:var(--background); border:1px solid var(--border); border-radius:4px; min-width:0; }
 .milestone-course-list strong { font:.73rem var(--mono); color:var(--accent); }
 .milestone-course-list span { font-size:.82rem; line-height:1.35; overflow-wrap:anywhere; }
+.milestone-course-list .final-grade {
+  grid-column: 2;
+  grid-row: 1 / 4;
+  align-self: center;
+  text-align: center;
+  color: var(--accent);
+  font: 700 1.05rem var(--mono);
+}
+.milestone-course-list .grade-label { display:block; color:var(--muted); font:.65rem var(--mono); }
 .milestone-course-links { display:grid; gap:5px; font:.78rem/1.5 var(--mono); }
 .milestone-course-list small { color:var(--muted); font:.69rem/1.45 var(--mono); }
 /* Coursework opens on demand; the semester summary remains compact. */

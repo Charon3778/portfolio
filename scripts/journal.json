@@ -1,5 +1,13 @@
 [
   {
+    "file": "quiet-network.html",
+    "date": "2026-12-23",
+    "topic": "Network troubleshooting",
+    "title": "What a Quiet Network Can Tell Me",
+    "summary": "When the pings stopped, I had to work out whether the device had gone quiet or the test itself had stopped.",
+    "label": "Read entry →"
+  },
+  {
     "file": "portfolio-design-standard.html",
     "date": "2026-12-22",
     "topic": "Front-end engineering / User experience",
