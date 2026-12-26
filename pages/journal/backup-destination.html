@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="lab">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="I had plenty of free space on the backup drive. The archive was going somewhere else.">
+  <link rel="canonical" href="https://www.joshuashollenberger.com/pages/journal/backup-destination.html">
+  <meta property="og:title" content="Why My Backup Stopped at 69% | Engineering Journal">
+  <meta property="og:description" content="I had plenty of free space on the backup drive. The archive was going somewhere else.">
+  <meta property="og:url" content="https://www.joshuashollenberger.com/pages/journal/backup-destination.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Joshua Shollenberger">
+  <meta property="og:image" content="https://www.joshuashollenberger.com/assets/images/profile/joshua-graduation.webp">
+  <meta property="og:image:alt" content="Joshua Shollenberger in his graduation cap and gown">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","url":"https://www.joshuashollenberger.com/pages/journal/backup-destination.html","name":"Why My Backup Stopped at 69% | Engineering Journal","description":"I had plenty of free space on the backup drive. The archive was going somewhere else.","author":{"@type":"Person","@id":"https://www.joshuashollenberger.com/#person","name":"Joshua Shollenberger","url":"https://www.joshuashollenberger.com/pages/about.html","sameAs":["https://www.linkedin.com/in/josh-s-a29ab360/"]},"headline":"Why My Backup Stopped at 69%","datePublished":"2026-12-25"}</script>
+  <title>Why My Backup Stopped at 69% | Engineering Journal</title>
+  <link rel="stylesheet" href="../../css/global.css">
+  <link rel="stylesheet" href="../../css/themes.css">
+  <link rel="stylesheet" href="../../css/navigation.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <script defer src="../../js/navigation.js"></script>
+  <link rel="stylesheet" href="../../css/animations.css">
+  <script defer src="../../js/animations.js"></script>
+  <link rel="icon" type="image/svg+xml" href="../../assets/branding/favicon.svg">
+  <link rel="stylesheet" href="../../css/branding.css">
+  <link rel="stylesheet" href="../../css/lab.css">
+  <link rel="stylesheet" href="../../css/journal.css">
+  <!-- Vercel Web Analytics -->
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><div class="container nav-inner">
+    <a class="logo" href="../../index.html" aria-label="&lt;JS /&gt; Joshua Shollenberger home"><svg class="logo-mark" viewBox="0 0 96 96" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><g stroke="currentColor" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M48 5 88 18V49C88 70 73 83 48 93 23 83 8 70 8 49V18Z"/><path d="M39 28V44Q39 53 30 53Q23 53 23 46M65 28H52Q46 28 46 35Q46 41 54 41H59Q66 41 66 48Q66 54 58 54H46"/><path d="M28 66 34 60 40 66M28 73 34 67 40 73"/><path d="M48 75C42 71 44 65 49 60 48 66 57 67 53 73 52 75 50 76 48 75Z" stroke-width="2.5"/><path d="M60 62 66 67 60 72M69 73H74" stroke-width="2.7"/></g></svg><span>&lt;JS /&gt;</span></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main navigation"><a href="../../pages/about.html" data-page="about">About</a><a href="../../pages/experience.html" data-page="experience">Experience</a><a href="../../pages/projects.html" data-page="projects">Projects</a><a href="../../pages/lab.html" aria-current="page" data-page="lab">Technical Lab</a><a href="../../pages/resume.html" data-page="resume">Resume</a><a href="../../pages/contact.html" data-page="contact">Contact</a></nav>
+  </div></header>
+  <main id="main" class="container">
+    <div class="page-header">
+      <a class="lab-back" href="../journal.html">← Engineering Journal</a>
+      <span class="eyebrow">ENGINEERING JOURNAL // Systems engineering</span>
+      <h1>Why My Backup Stopped at 69%<span class="accent">.</span></h1>
+      <p>The backup stopped at 69% with a message saying the disk was full. I checked the drive I’d set aside for backups. It still had well over a terabyte free. The clue I needed was near the top of the job log, several screens above the error.</p>
+    </div>
+    <article class="journal-article">
+      <div class="journal-meta"><span>Joshua Shollenberger</span><time datetime="2026-12-25">December 25, 2026</time><span>Systems engineering</span></div>
+      <section>
+        <h2>Getting the server to start on its own</h2>
+        <p>I started the day by enabling hardware virtualization on the rebuilt PC. After the restart, the virtual machine that refused to start yesterday came up on its own and reached the login screen. I also set the computer to power back on when electricity returns. I still need to test that with an actual loss of power.</p>
+      </section>
+      <section>
+        <h2>Following the archive</h2>
+        <p>The log listed the virtual disk being copied and, a few lines later, the location of the new archive. I’d been looking at the first line. The second one showed that I was writing to the smaller system drive.</p>
+        <p>I selected the dedicated backup drive in the backup window and tried again. This time the job finished. The archive took up about 126 GB, which gave me a much better idea of how much room to budget for each nightly copy.</p>
+      </section>
+      <section>
+        <h2>What the graphics card actually did</h2>
+        <p>While I was working on backups, I gave a local AI model three facts about a failed backup and asked for a two-sentence summary. The server has an RTX 2070 Super, so I checked which processor handled the work. The virtual machine had no access to the graphics card. Every run used the CPU.</p>
+        <p>The three replies averaged 3.59 seconds. Two got the facts right. The third said a restore had started when all I’d said was that recovery was untested. That’s why I’m keeping the answers alongside the stopwatch readings. I want to repeat the same exercise with GPU access, checking which processor is active, how much video memory it uses and whether each answer sticks to the facts.</p>
+        <p>The 2070 Super has 8 GB of video memory. The <a href="https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4080-family/">RTX 4080 I’ve ordered has 16 GB</a>. That gives me room to try larger models on the card. I’ll have to measure how much faster the same model responds.</p>
+        <p>I’m also expanding system RAM from 32 GB to 64 GB. One virtual machine already has 16 GB assigned to it. With the extra memory, I can give a restored test copy room to run alongside the original while keeping the rest of the server available.</p>
+      </section>
+      <section>
+        <h2>Giving the transfer drive a permanent job</h2>
+        <p>With the migration behind me, I reformatted the external hard drive I’d used to move the system. I ran a backup of all three virtual machines, copied the archives to a separate internal drive and verified the copies before setting up encryption on the external drive.</p>
+        <p>Tonight the server is overwriting the old data through the encrypted volume. I checked that the job was running independently so I could turn off my everyday computer and leave the server to finish overnight.</p>
+        <p>Once that finishes, I’ll create the new filesystem and run a fresh backup. The test I care about most is restoring a copy in isolation and watching it boot. That’s how I’ll know what I can recover.</p>
+      </section>
+    </article>
+    <div class="lab-bottom"><a class="button" href="../journal.html">← All journal entries</a></div>
+  </main>
+  <footer><div class="container footer-inner"><span>© 2026 Joshua Shollenberger</span><span class="footer-signal">[ SIG · 36 ]</span><span>BUILD. LEARN. REPEAT.</span></div></footer>
+</body>
+</html>

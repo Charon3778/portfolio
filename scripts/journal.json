@@ -1,5 +1,21 @@
 [
   {
+    "file": "backup-destination.html",
+    "date": "2026-12-25",
+    "topic": "Systems engineering",
+    "title": "Why My Backup Stopped at 69%",
+    "summary": "I had plenty of free space on the backup drive. The archive was going somewhere else.",
+    "label": "Read entry →"
+  },
+  {
+    "file": "desktop-to-home-server.html",
+    "date": "2026-12-24",
+    "topic": "Systems engineering",
+    "title": "Turning a Desktop Into My Home Server",
+    "summary": "I moved two virtual machines to a rebuilt PC. Both showed up in the dashboard, but the first one refused to start.",
+    "label": "Read entry →"
+  },
+  {
     "file": "quiet-network.html",
     "date": "2026-12-23",
     "topic": "Network troubleshooting",
