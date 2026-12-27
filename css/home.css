@@ -36,3 +36,22 @@
   #main :is(.hero-body, .showcase-stage article) { grid-template-columns: minmax(0, 1fr); }
   .showcase-art { grid-row: 1; }
 }
+
+#business-ventures {
+  display: grid;
+  grid-template-columns: clamp(175px, 23vw, 260px) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 56px);
+  padding: clamp(20px, 4vw, 44px);
+  background: linear-gradient(110deg, #030a1c, var(--panel) 65%);
+}
+.venture img { width: 100%; height: auto; border-radius: 12px; }
+.venture h2 { font-size: clamp(1.55rem, 3vw, 2.2rem); line-height: 1.2; margin: .45rem 0; }
+.venture p { max-width: 63ch; margin: 0 0 1rem; }
+.venture .venture-role { color: var(--accent); font: .9rem/1.6 var(--mono); }
+.venture .actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.venture .button { white-space: normal; text-align: center; }
+@media (max-width: 700px) {
+  #business-ventures { grid-template-columns: minmax(0, 1fr); background: var(--panel); }
+  .venture img { width: min(180px, 100%); justify-self: center; }
+}

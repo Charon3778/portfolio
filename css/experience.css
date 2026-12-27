@@ -239,3 +239,6 @@ html[data-theme="experience"] { scroll-behavior: auto; }
   .career-current, .career-pillars { grid-template-columns: minmax(0, 1fr); }
   .dock-item { padding: 10px 0; }
 }
+
+.venture-experience { display: grid; gap: .75rem; padding: var(--section-inset); background: var(--panel); }
+.venture-experience p { max-width: 78ch; margin: 0; }
