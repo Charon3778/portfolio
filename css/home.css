@@ -4,7 +4,7 @@
   padding: 0;
   background: transparent;
 }
-.hero-title, #featured-projects > summary {
+.hero-title, #featured-projects > summary, #business-ventures > summary {
   padding: 22px var(--section-pad);
   background: var(--panel);
   border-radius: 6px 6px 0 0;
@@ -37,21 +37,13 @@
   .showcase-art { grid-row: 1; }
 }
 
-#business-ventures {
-  display: grid;
-  grid-template-columns: clamp(175px, 23vw, 260px) minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(24px, 4vw, 56px);
-  padding: clamp(20px, 4vw, 44px);
-  background: linear-gradient(110deg, #030a1c, var(--panel) 65%);
-}
-.venture img { width: 100%; height: auto; border-radius: 12px; }
-.venture h2 { font-size: clamp(1.55rem, 3vw, 2.2rem); line-height: 1.2; margin: .45rem 0; }
-.venture p { max-width: 63ch; margin: 0 0 1rem; }
-.venture .venture-role { color: var(--accent); font: .9rem/1.6 var(--mono); }
-.venture .actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
-.venture .button { white-space: normal; text-align: center; }
-@media (max-width: 700px) {
-  #business-ventures { grid-template-columns: minmax(0, 1fr); background: var(--panel); }
-  .venture img { width: min(180px, 100%); justify-self: center; }
+/* The venture uses the shared showcase layout and its own page counter. */
+#business-ventures { margin-bottom: 24px; scroll-margin-top: 100px; }
+#business-ventures[open] > summary { border-bottom: 1px solid var(--accent-border); }
+#business-ventures[open] > summary::after { content: "−"; }
+#business-ventures:not([open]) > summary { border-radius: 6px; }
+#business-ventures .showcase-art img { object-fit: contain; background: #020719; }
+@media (max-width: 600px) {
+  #business-ventures .panel-links { flex: 1 0 100%; }
+  #business-ventures .button { flex: 1 1 155px; text-align: center; }
 }
