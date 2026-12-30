@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="lab">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A boot warning, an overheating processor and a firewall change reminded me why a successful test needs a clearly defined result.">
+  <link rel="canonical" href="https://www.joshuashollenberger.com/pages/journal/testing-changes-before-calling-them-fixed.html">
+  <meta property="og:title" content="Testing Changes Before Calling Them Fixed | Engineering Journal">
+  <meta property="og:description" content="A boot warning, an overheating processor and a firewall change reminded me why a successful test needs a clearly defined result.">
+  <meta property="og:url" content="https://www.joshuashollenberger.com/pages/journal/testing-changes-before-calling-them-fixed.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Joshua Shollenberger">
+  <meta property="og:image" content="https://www.joshuashollenberger.com/assets/images/profile/joshua-graduation.webp">
+  <meta property="og:image:alt" content="Joshua Shollenberger in his graduation cap and gown">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","url":"https://www.joshuashollenberger.com/pages/journal/testing-changes-before-calling-them-fixed.html","name":"Testing Changes Before Calling Them Fixed | Engineering Journal","description":"A boot warning, an overheating processor and a firewall change reminded me why a successful test needs a clearly defined result.","author":{"@type":"Person","@id":"https://www.joshuashollenberger.com/#person","name":"Joshua Shollenberger","url":"https://www.joshuashollenberger.com/pages/about.html","sameAs":["https://www.linkedin.com/in/josh-s-a29ab360/"]},"headline":"Testing Changes Before Calling Them Fixed","datePublished":"2026-12-29"}</script>
+  <title>Testing Changes Before Calling Them Fixed | Engineering Journal</title>
+  <link rel="stylesheet" href="../../css/global.css">
+  <link rel="stylesheet" href="../../css/themes.css">
+  <link rel="stylesheet" href="../../css/navigation.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <script defer src="../../js/navigation.js"></script>
+  <link rel="stylesheet" href="../../css/animations.css">
+  <script defer src="../../js/animations.js"></script>
+  <link rel="icon" type="image/svg+xml" href="../../assets/branding/favicon.svg">
+  <link rel="stylesheet" href="../../css/branding.css">
+  <link rel="stylesheet" href="../../css/lab.css">
+  <link rel="stylesheet" href="../../css/journal.css">
+  <!-- Vercel Web Analytics -->
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><div class="container nav-inner">
+    <a class="logo" href="../../index.html" aria-label="&lt;JS /&gt; Joshua Shollenberger home"><svg class="logo-mark" viewBox="0 0 96 96" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><g stroke="currentColor" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M48 5 88 18V49C88 70 73 83 48 93 23 83 8 70 8 49V18Z"/><path d="M39 28V44Q39 53 30 53Q23 53 23 46M65 28H52Q46 28 46 35Q46 41 54 41H59Q66 41 66 48Q66 54 58 54H46"/><path d="M28 66 34 60 40 66M28 73 34 67 40 73"/><path d="M48 75C42 71 44 65 49 60 48 66 57 67 53 73 52 75 50 76 48 75Z" stroke-width="2.5"/><path d="M60 62 66 67 60 72M69 73H74" stroke-width="2.7"/></g></svg><span>&lt;JS /&gt;</span></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main navigation"><a href="../../pages/about.html" data-page="about">About</a><a href="../../pages/experience.html" data-page="experience">Experience</a><a href="../../pages/projects.html" data-page="projects">Projects</a><a href="../../pages/lab.html" aria-current="page" data-page="lab">Technical Lab</a><a href="../../pages/resume.html" data-page="resume">Resume</a><a href="../../pages/contact.html" data-page="contact">Contact</a></nav>
+  </div></header>
+  <main id="main" class="container">
+    <div class="page-header">
+      <a class="lab-back" href="../journal.html">← Engineering Journal</a>
+      <span class="eyebrow">ENGINEERING JOURNAL // Systems engineering / Cybersecurity</span>
+      <h1>Testing Changes Before Calling Them Fixed<span class="accent">.</span></h1>
+      <p>A boot warning, an overheating processor and a firewall change reminded me why a successful test needs a clearly defined result.</p>
+    </div>
+    <article class="journal-article">
+      <div class="journal-meta"><span>Joshua Shollenberger</span><time datetime="2026-12-29">December 29, 2026</time><span>Systems engineering / Cybersecurity</span></div>
+      <section>
+        <h2>Isolating the boot warning</h2>
+        <p>A recurring partition-table warning appeared during startup. Rather than assume the operating system or memory was responsible, I compared boots with and without an external storage device. The warning followed the device, even after reformatting it. Startup completed normally when it was disconnected. That narrowed the trigger without proving the underlying cause.</p>
+      </section>
+      <section>
+        <h2>Measuring the cooling improvement</h2>
+        <p>An earlier memory diagnostic had to be stopped because CPU temperatures were too high. I replaced the aging liquid cooler, verified that the pump and fans were operating, and ran four progressively more demanding CPU stress tests under Linux. The short tests completed without reported failures; the highest logged CPU temperature was 55°C during the final run. That is encouraging evidence for cooling under those conditions—not proof of long-term stability. The previous memory test used a different workload, so the readings are not a direct benchmark comparison.</p>
+      </section>
+      <section>
+        <h2>Testing access, not just configuration</h2>
+        <p>I reviewed network addressing and access-control settings before enabling a host firewall. I confirmed that a permitted management connection still worked and that a separate client could not establish the same connection. I also examined rule activity to confirm that the expected rule was being used. A timeout alone does not establish which component rejected the traffic, and these checks did not validate every possible connection path.</p>
+      </section>
+      <section>
+        <h2>Leaving a useful checkpoint</h2>
+        <p>The biggest lesson was to separate a configuration change from its validation. I recorded the conditions, the observed results and the limits of each test. Extended memory testing and backup verification remain separate tasks. A repeatable record makes the next troubleshooting session more productive than starting over with assumptions.</p>
+      </section>
+    </article>
+    <div class="lab-bottom"><a class="button" href="../journal.html">← All journal entries</a></div>
+  </main>
+  <footer><div class="container footer-inner"><span>© 2026 Joshua Shollenberger</span><span class="footer-signal">[ SIG · 38 ]</span><span>BUILD. LEARN. REPEAT.</span></div></footer>
+</body>
+</html>
