@@ -1,5 +1,13 @@
 [
   {
+    "file": "what-i-know-and-what-i-assume.html",
+    "date": "2026-12-30",
+    "topic": "Engineering practice",
+    "title": "What I Know and What I Assume",
+    "summary": "One of the most valuable habits I’m developing is recognizing the difference between an observation and an assumption.",
+    "label": "Read entry →"
+  },
+  {
     "file": "testing-changes-before-calling-them-fixed.html",
     "date": "2026-12-29",
     "topic": "Systems engineering / Cybersecurity",
