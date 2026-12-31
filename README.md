@@ -2,6 +2,10 @@
 
 A standalone, multi-page HTML/CSS/JavaScript portfolio. No build tools or dependencies.
 
+## Design reference
+
+Read the [Website Design Standards](WEBSITE_DESIGN_STANDARDS.md) before adding a page or changing shared styles. The guide includes a section template, numbering rules, responsive checks and a release checklist.
+
 ## Open locally
 Open index.html in a browser, or open this folder in VS Code. For a local web server run:
 ```sh
@@ -11,7 +15,7 @@ Then open http://localhost:8000.
 
 ## Structure
 - index.html — homepage and selected work
-- pages/ — About, Experience, Projects, Technical Lab, Contact
+- pages/ — About, Experience, Projects, Technical Lab, Journal, Résumé, Services, Contact
 - css/global.css — colors, typography, spacing and global rules
 - css/navigation.css — shared navigation
 - css/components.css — buttons, tags, cards
@@ -25,7 +29,7 @@ Then open http://localhost:8000.
 Confirm your email and GitHub link (carried over from your original portfolio), add employment dates, titles and accomplishments, actual project screenshots, and any remaining profile details. No external publication was performed. The project illustrations are deliberately simple placeholders until actual screenshots are available.
 
 ## Page colors
-The shared css/themes.css defines six coordinated color palettes. Each HTML page selects its theme with the data-theme attribute on its html element. The selected navigation item uses that page accent; hovering another item previews its own accent. The homepage and animated terminal remain green.
+The shared css/themes.css defines coordinated color palettes. Each HTML page selects its theme with the data-theme attribute on its html element. The selected navigation item uses that page accent; hovering another item previews its own accent. The homepage and animated terminal remain green.
 
 ## Résumé
 The silver-themed pages/resume.html provides a print-friendly public résumé and PDF download. The PDF omits street address and phone number. Update the HTML and PDF together when the résumé changes. Experience includes the supplied employment timeline and education.
