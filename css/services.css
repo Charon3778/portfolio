@@ -203,3 +203,19 @@ dialog .demo-head button {
   outline: 2px solid var(--accent);
   outline-offset: -4px;
 }
+
+
+@media(max-width:900px){
+ .plans .sample{max-width:none}
+ .pitch p{max-width:none}
+}
+@media(min-width:620px) and (max-width:900px){
+ #main .hero.panel-section .hero-body{grid-template-columns:minmax(275px,1.2fr) minmax(0,1fr);gap:12px}
+ .drawing{max-height:210px;min-width:0} .quote{display:grid;grid-template-columns:1fr auto}
+ .plans article{display:grid;grid-template-columns:50% 1fr;grid-template-rows:auto 1fr auto auto 1fr auto;column-gap:16px}
+ .plans .bar{grid-row:6} .plans h3,.plans .bar{grid-column:1/-1}
+ .plans .sample{grid-row:2/6;grid-column:1;align-self:center;margin:16px 0 16px 16px}
+ .plans p{grid-row:3;grid-column:2;align-self:end;margin:16px 16px 10px 0}
+ .plans .launch{grid-row:4;grid-column:2;align-self:start}
+ .plans h3,.plans .bar{padding:12px 16px}
+}

@@ -179,3 +179,22 @@ if (nav) {
     }
   });
 })();
+
+
+// Aggregate portfolio page loads. Never transmit the URL, referrer or a visitor ID.
+(() => {
+  if (!["www.joshuashollenberger.com", "joshuashollenberger.com"].includes(location.hostname)) return;
+  const count = () => {
+    try {
+      if (location.hash === "#exclude-clicks" ||
+          localStorage.getItem("portfolio.skipResumeEvents") === "1") return;
+    } catch { return; }
+    fetch("https://portfolio-backend-two-puce-79.vercel.app/events", {
+      method: "POST", credentials: "omit", referrerPolicy: "no-referrer",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({event_name:"portfolio_page_view"}), keepalive: true
+    }).catch(() => {});
+  };
+  if (document.prerendering) document.addEventListener("prerenderingchange", count, {once:true});
+  else count();
+})();

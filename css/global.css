@@ -256,3 +256,42 @@ a.footer-signal:hover, a.footer-signal:focus-visible { color: var(--accent); }
     #main .contact-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
 }
+
+
+/* Shared split-window layout. Keep long labels inside their own panel. */
+@media screen {
+  #main :is(.page-header, .panel-card, .portfolio-section, .intro, .about-profile,
+    .workbench-project-detail, .case-sidebar, .career-current, .journal-article,
+    .resume-paper, .contact-list, .highlights, .lab-grid) { min-width:0; overflow-wrap:anywhere; }
+  #main :is(.panel-card, .case-content, .journal-article, .about-profile, .showcase-art) img {
+    max-width:100%;
+  }
+  #main :is(.hero-body, .career-current, .workbench-project-detail, .about-profile,
+    .contact-list, .case-grid, .journal-featured, .lab-grid) > * { min-width:0; }
+}
+@media screen and (min-width:620px) and (max-width:900px) {
+  #main :is(.about-profile,.workbench-project-detail,.career-current) {
+    grid-template-columns:minmax(0, 2fr) minmax(0, 3fr);gap:18px;align-items:center;
+  }
+  #main .about-profile .about-portrait { width:100%; max-width:100%; }
+  #main .career-current { grid-template-columns:minmax(0, 3fr) minmax(0, 2fr); }
+  #main .showcase .showcase-stage article { grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+  #main .showcase-stage article .showcase-art {grid-row:auto;}
+  #main .lab-grid, #main .credential-list, #main .education-grid {grid-template-columns:repeat(2,minmax(0,1fr));}
+  #main .contact-list {grid-template-columns:repeat(2,minmax(0,1fr));}
+  #main .contact-list > :first-child {grid-column:1/-1;}
+  #main .resume-panel .resume-actions {display:flex;flex-wrap:wrap;gap:12px;}
+  #main .resume-actions .button {flex:1 1 160px;}
+  #main .journal-featured .highlights {grid-template-columns:repeat(2,minmax(0,1fr));}
+  #main .journal-featured .highlights > :last-child:nth-child(odd){grid-column:1/-1;}
+  #main .case-grid .case-sidebar {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;}
+  #main .case-grid {grid-template-columns:minmax(0,1fr);}
+}
+@media screen and (min-width:720px) and (max-width:900px) {
+  #main .hero.panel-section .hero-body:has(.terminal) {grid-template-columns:minmax(0, 4fr) minmax(0, 5fr);gap:16px;}
+}
+@media screen and (max-width:619px) {
+  #main .lab-grid, #main .career-current, #main .contact-list, #main .case-grid,
+  #main .workbench-project-detail {grid-template-columns:minmax(0,1fr);}
+  #main .actions .button {max-width:100%;white-space:normal;text-align:center;}
+}
