@@ -3,7 +3,7 @@
   --background: #080e0c;
   --panel: #101a14;
   --accent: #5df6a1;
-  --muted: #91a69b;
+  --muted: #bbd0c4;
   --text: #e4e9e6;
   --border: #253b30;
   --accent-border: #448a63;
@@ -15,7 +15,7 @@
   --background: #080c12;
   --panel: #101925;
   --accent: #78b8ff;
-  --muted: #9aaec5;
+  --muted: #c1d0e4;
   --text: #e4ebf5;
   --border: #263a50;
   --accent-border: #426f9d;
@@ -27,7 +27,7 @@
   --background: #100d08;
   --panel: #201a10;
   --accent: #f5c66e;
-  --muted: #b8ad98;
+  --muted: #d8cbb6;
   --text: #f1e9dc;
   --border: #403524;
   --accent-border: #98743e;
@@ -39,7 +39,7 @@
   --background: #0e0913;
   --panel: #1a1225;
   --accent: #c59aff;
-  --muted: #ad9dbf;
+  --muted: #d4c4e5;
   --text: #eee6f4;
   --border: #38294b;
   --accent-border: #8057b0;
@@ -51,7 +51,7 @@
   --background: #080f11;
   --panel: #102024;
   --accent: #45e1e5;
-  --muted: #91b3b7;
+  --muted: #b9d5da;
   --text: #e3f0f1;
   --border: #244049;
   --accent-border: #388a94;
@@ -63,7 +63,7 @@
   --background: #10090e;
   --panel: #20131b;
   --accent: #ff91bf;
-  --muted: #c0a2b1;
+  --muted: #e2c5d3;
   --text: #f5e5ed;
   --border: #472b3b;
   --accent-border: #a6577c;
@@ -84,7 +84,7 @@
   --background: #090c0e;
   --panel: #151a20;
   --accent: #dce5ed;
-  --muted: #a7b4bf;
+  --muted: #cad2db;
   --text: #edf1f6;
   --border: #333c44;
   --accent-border: #606e7b;
@@ -93,3 +93,30 @@
   --art-glow: #334155;
 }
 .site-nav a[data-page="resume"] { --nav-accent: #dce5ed; }
+
+:root[data-theme="services"] {
+  --background: #110c0a;
+  --panel: #211612;
+  --accent: #ff936e;
+  --muted: #ddc3b9;
+  --text: #fff1e7;
+  --border: #52342a;
+  --accent-border: #bc7156;
+  --tag-text: #ffcfb9;
+  --tag-bg: #392119;
+  --art-glow: #582e20;
+}
+:root[data-theme="journal"] {
+  --background: #0c1009;
+  --panel: #191e11;
+  --accent: #c2e879;
+  --muted: #cbd6b8;
+  --text: #f1f6e9;
+  --border: #37452a;
+  --accent-border: #859e56;
+  --tag-text: #d9f3a7;
+  --tag-bg: #253518;
+  --art-glow: #344923;
+}
+.site-nav a[data-page="services"] { --nav-accent: #ff936e; }
+.site-nav a[data-page="journal"] { --nav-accent: #c2e879; }

@@ -1,18 +1,18 @@
 .site-header { position: sticky; top: 0; z-index: 10; background: var(--background); border-bottom: 1px solid var(--border); backdrop-filter: blur(12px); }
 .nav-inner { display: flex; align-items: center; justify-content: space-between; min-height: 76px; gap: 20px; }
 .logo { color: var(--accent); font: bold 1.45rem var(--mono); white-space: nowrap; }
-.site-nav { display: flex; gap: clamp(12px,2vw,24px); align-items: center; flex-wrap: wrap; }
-.site-nav a { color: var(--muted); font: .84rem var(--mono); padding: 12px 0; }
+.site-nav { display: flex; gap: clamp(12px,1.6vw,20px); align-items: center; flex-wrap: wrap; }
+.site-nav a { color: var(--muted); font: 1rem var(--mono); display: inline-flex; align-items: center; min-height: 44px; padding: 12px 0; }
 .site-nav a:hover { color: var(--nav-accent, var(--accent)); text-decoration: none; }
-.site-nav a[aria-current="page"] { color: var(--accent); border-bottom: 2px solid var(--accent); font-weight: 700; text-decoration: none; text-shadow: 0 0 12px var(--accent); }
-.menu-toggle { display: none; border: 1px solid var(--border); padding: 8px 12px; background: var(--panel); color: var(--accent); border-radius: 4px; }
-@media (max-width: 850px) {
+.site-nav a[aria-current="page"] { color: var(--accent); border-bottom: 2px solid var(--accent); font-weight: 700; text-decoration: none; text-shadow: 0 0 5px var(--art-glow); }
+.menu-toggle { display: none; min-height: 44px; font-size: 1rem; border: 1px solid var(--border); padding: 8px 12px; background: var(--panel); color: var(--accent); border-radius: 4px; }
+@media (max-width: 1080px) {
   .nav-inner { flex-wrap: wrap; padding-block: 14px; min-height: 64px; }
-  .site-nav { gap: 8px 18px; width: 100%; }
+  .site-nav { max-height: 65vh; overflow-y: auto; padding: 4px; gap: 8px 18px; width: 100%; }
   .js .menu-toggle { display: block; }
   .js .site-nav:not(.open) { display: none; }
 }
 
 /* The shield wordmark is the Home link across the portfolio. */
-.logo[aria-current="page"] { text-shadow:0 0 10px var(--accent); }
+.logo[aria-current="page"] { text-shadow:0 0 5px var(--art-glow); }
 .logo:focus-visible { outline:2px solid var(--accent); outline-offset:5px; border-radius:4px; }

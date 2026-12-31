@@ -53,7 +53,7 @@
   border: 1px solid var(--border);
   border-radius: 5px;
   overflow: hidden;
-  background: radial-gradient(ellipse, #163829, #070f0b);
+  background: radial-gradient(ellipse, var(--art-glow), var(--background));
 }
 .sample svg {
   display: block;
@@ -61,7 +61,7 @@
 }
 .plans p {
   font-size: var(--card-copy);
-  color: #b6c9be;
+  color: var(--muted);
 }
 .plans p {
   margin: 0 18px 20px;
@@ -78,7 +78,7 @@
   border-top: 1px solid var(--accent-border);
   border-bottom: none;
   color: var(--accent);
-  font: 14px var(--mono);
+  font: 1rem/1.5 var(--mono);
 }
 @media (max-width: 900px) {
   .plans,
@@ -95,12 +95,7 @@
 @media (max-width: 480px) {
   .button {
     padding: 12px 8px;
-    font-size: 12px;
   }
-  .bar {
-    font-size: 12px;
-  }
-
 }
 
 .plans h3 { font-size: var(--card-type); }
@@ -111,14 +106,14 @@
 .plans article:hover,
 .plans article:focus-within {
   border-color: var(--accent);
-  box-shadow: 0 0 25px #5df6a113;
+  box-shadow: 0 0 25px #ff936e19;
 }
 .launch {
   background: none;
   color: var(--accent);
   border: none;
   text-align: left;
-  font: bold 14px var(--mono);
+  font: bold 1rem/1.5 var(--mono);
   padding: 0 18px 19px;
 }
 .launch:after {
@@ -150,9 +145,9 @@ dialog {
   height: 96dvh;
   max-height: none;
   padding: 0;
-  border: 1px solid #448a63;
-  background: #101a14;
-  color: #eefff5;
+  border: 1px solid var(--accent-border);
+  background: var(--panel);
+  color: var(--text);
   border-radius: 8px;
 }
 dialog::backdrop {
@@ -173,12 +168,13 @@ dialog .demo-head {
   justify-content: space-between;
   padding: 10px 16px;
   gap: 8px;
-  font: 13px var(--mono);
+  font: 1rem/1.5 var(--mono);
 }
 dialog button {
-  color: #5df6a1;
+  min-height: 44px;
+  color: var(--accent);
   background: none;
-  border: 1px solid #448a63;
+  border: 1px solid var(--accent-border);
   padding: 8px;
   border-radius: 4px;
 }
@@ -241,7 +237,7 @@ dialog .demo-head button {
 #more details[open], #more details:hover { background: var(--panel); }
 #more details[open] summary { color: var(--accent); }
 #more details p { margin: 10px 0; max-width: 72ch; }
-#more details a { font: bold 14px var(--mono); }
+#more details a { font: bold 1rem/1.5 var(--mono); }
 #more summary:focus-visible, #more a:focus-visible, #start a:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 4px;
@@ -260,7 +256,14 @@ dialog .demo-head button {
   .ask a { width: 100%; }
 }
 
-/* Keep each price and inquiry together in the narrower three-column view. */
-@media (min-width: 901px) and (max-width: 1060px), (max-width: 380px) {
-  .plans .bar { gap: 6px; padding-inline: 10px; font-size: 12px; }
+/* Keep prices and actions readable when a package footer runs out of room. */
+.plans article { container-type: inline-size; }
+.plans .bar { padding-block: 8px; gap: 6px 12px; }
+.package-index { font-size: var(--card-label); }
+.bar a, #more details a { display: inline-flex; align-items: center; min-height: 44px; }
+@container (max-width: 320px) {
+  .plans .bar { display: grid; grid-template-columns: auto 1fr; }
+  .bar strong { margin: 0; justify-self: end; }
+  .bar a { grid-column: 1 / -1; }
+  .bar strong { text-align: right; }
 }

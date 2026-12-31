@@ -90,10 +90,31 @@ Use solid title and footer bands over the grid-backed content area. Align their 
 | Panel | `--card-line` (2px), `--card-edge`, 8px corner radius |
 | Insets | `--section-pad` from 16–32px and `--card-pad` from 16–24px |
 | Section heading | `--section-type` from 1.45rem to 2rem |
-| Card title, copy and label | `--card-type` 1.2rem, `--card-copy` 1rem, `--card-label` 0.85rem |
+| Card title, copy and label | `--card-type` 1.2rem, `--card-copy` 1.125rem, `--card-label` 0.9375rem |
 | Text | `--sans` for reading, `--mono` for labels, counters and actions |
 
-Use theme variables for backgrounds, borders, text and accents. Home and Services share green. About uses blue, Experience gold, Projects purple, Technical Lab and Journal cyan, Résumé silver and Contact pink. Keep the current page recognizable by its underline as well as color.
+Use theme variables for backgrounds, borders, text and accents. Give every primary destination a distinct accent. Keep the current page recognizable by its underline as well as color.
+
+| Destination | Theme | Accent |
+| --- | --- | --- |
+| Home | home | Mint green `#5DF6A1` |
+| About | about | Blue `#78B8FF` |
+| Experience | experience | Gold `#F5C66E` |
+| Projects | projects | Lavender `#C59AFF` |
+| Technical Lab | lab | Cyan `#45E1E5` |
+| Journal | journal | Soft lime `#C2E879` |
+| Résumé | resume | Silver `#DCE5ED` |
+| Services | services | Warm coral `#FF936E` |
+| Contact | contact | Pink `#FF91BF` |
+
+### Readability on screen
+
+- Use 1.125rem (18px at default settings) for body and card copy with 1.65 line spacing. Journal prose uses 1.7 and a maximum line length of 68ch.
+- Use 1rem for navigation and primary actions, and 0.9375rem for counters. Let actions wrap or move to their own row before reducing type size. Aim for a 44px minimum height for standalone controls.
+- Target 7:1 for ordinary reading text on solid surfaces. Test accent links, secondary copy and primary button labels separately. Inspect the grid and hover glow behind real text, including at 200% zoom.
+- Keep visible focus rings, active underlines and reduced-motion behavior. Avoid using color as the only cue. Preserve the paper résumé in print and the demos’ own palettes.
+- Use `data-theme="journal"` on the index, pagination, archive and every article. Copy an existing Journal article for new entries and run [the generator](scripts/build_journal.py) after changing the metadata. Check both generated lists and article pages.
+- Services and Home share hero layout rules. Journal and Technical Lab share panel geometry. Keep those layout selectors paired even when changing colors.
 
 ### Adding a distinct page color
 
@@ -109,11 +130,11 @@ Resize continuously, including Safari split view. Inspect both sides of each rel
 | Width | What to check |
 | --- | --- |
 | 320–390px | Long email addresses wrap. Prices, counters and inquiry links stay legible. No horizontal page scrolling. |
-| 540px and below | The site footer stacks and centers. |
+| 720px and below | The site footer stacks and centers. |
 | 619 / 620px | Services switches between stacked cards and horizontal image-and-copy rows. |
 | 820 / 821px | Panel gaps and insets change together. |
-| 850 / 851px | The menu toggle replaces desktop navigation on the narrower side. Check Escape and keyboard focus. |
-| 900 / 901px | Services switches to three columns above 900px. Check the narrowest three-card row. |
+| 1080 / 1081px | The menu toggle replaces desktop navigation on the narrower side. Check Escape and keyboard focus. |
+| 900 / 901px | Services switches to three columns above 900px. Check the narrowest three-card row. At card widths up to 320px, Inquire moves to its own row. |
 | 1150px and wider | Panels stay aligned as the content container reaches its cap. Images keep their aspect ratios. |
 
 Use flexible tracks such as `minmax(0, 1fr)` and allow text to wrap. Keep controls reachable at 200% zoom. Check the transition while opening a disclosure or closing a demo, especially whether the next action moves unexpectedly.
