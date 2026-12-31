@@ -25,5 +25,37 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/pages/journal/the-button-that-moved.html",
+      "destination": "/pages/journal/a-place-for-the-lid.html",
+      "permanent": true
+    },
+    {
+      "source": "/pages/journal/backup-destination.html",
+      "destination": "/pages/journal/the-turn-at-the-top-of-the-stairs.html",
+      "permanent": true
+    },
+    {
+      "source": "/pages/journal/quiet-network.html",
+      "destination": "/pages/journal/a-blank-square-on-the-calendar.html",
+      "permanent": true
+    },
+    {
+      "source": "/pages/journal/wake-phrase.html",
+      "destination": "/pages/journal/the-rest-of-the-question.html",
+      "permanent": true
+    },
+    {
+      "source": "/pages/journal/offline-beta.html",
+      "destination": "/pages/journal/one-chair-by-the-window.html",
+      "permanent": true
+    },
+    {
+      "source": "/pages/journal/field-reports.html",
+      "destination": "/pages/journal/what-helps-someone-find-you.html",
+      "permanent": true
+    }
   ]
 }

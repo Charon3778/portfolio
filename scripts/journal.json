@@ -10,17 +10,17 @@
   {
     "file": "testing-changes-before-calling-them-fixed.html",
     "date": "2026-12-29",
-    "topic": "Systems engineering / Cybersecurity",
-    "title": "Testing Changes Before Calling Them Fixed",
-    "summary": "A boot warning, an overheating processor and a firewall change reminded me why a successful test needs a clearly defined result.",
+    "topic": "Verification and Regression Testing",
+    "title": "When Is the Repair Finished?",
+    "summary": "If I adjusted a door that dragged across the floor, I’d probably swing it open a few times to see whether it still caught.",
     "label": "Read entry →"
   },
   {
-    "file": "the-button-that-moved.html",
+    "file": "a-place-for-the-lid.html",
     "date": "2026-12-28",
-    "topic": "Front-end engineering / User experience",
-    "title": "The Button That Moved",
-    "summary": "I got the answer I expected. I had to repeat the test to see what happened under my thumb.",
+    "topic": "Human-Centered Design",
+    "title": "A Place for the Lid",
+    "summary": "Picture a pot of soup on the stove. You lift the lid to give it a stir. Where does the lid go?",
     "label": "Read entry →"
   },
   {
@@ -42,17 +42,17 @@
   {
     "file": "iron-shepherd-systems.html",
     "date": "2026-12-26",
-    "topic": "Business ventures",
+    "topic": "Transparency and Informed Decision-Making",
     "title": "Why I Started Iron Shepherd Systems",
-    "summary": "A backup test taught me how much a single verb can change the meaning of a security alert.",
+    "summary": "One of the reasons I started Iron Shepherd Systems was a question I keep coming back to. How do we make technical subjects easier to talk about at the kitchen table?",
     "label": "Read entry →"
   },
   {
-    "file": "backup-destination.html",
+    "file": "the-turn-at-the-top-of-the-stairs.html",
     "date": "2026-12-25",
-    "topic": "Systems engineering",
-    "title": "Why My Backup Stopped at 69%",
-    "summary": "I had plenty of free space on the backup drive. The archive was going somewhere else.",
+    "topic": "Systems Thinking and Planning",
+    "title": "The Turn at the Top of the Stairs",
+    "summary": "A room can have plenty of space for a bookcase and still be a difficult place to put one.",
     "label": "Read entry →"
   },
   {
@@ -64,11 +64,11 @@
     "label": "Read entry →"
   },
   {
-    "file": "quiet-network.html",
+    "file": "a-blank-square-on-the-calendar.html",
     "date": "2026-12-23",
-    "topic": "Network troubleshooting",
-    "title": "What a Quiet Network Can Tell Me",
-    "summary": "When the pings stopped, I had to work out whether the device had gone quiet or the test itself had stopped.",
+    "topic": "Data Integrity and Documentation",
+    "title": "A Blank Square on the Calendar",
+    "summary": "Imagine keeping a calendar by the garden door and making a mark each time you water the tomatoes. What would a blank square tell you?",
     "label": "Read entry →"
   },
   {
@@ -128,11 +128,11 @@
     "label": "Read entry →"
   },
   {
-    "file": "wake-phrase.html",
+    "file": "the-rest-of-the-question.html",
     "date": "2026-12-16",
-    "topic": "Python and audio",
-    "title": "Implementing Wake-Phrase Recognition in Python",
-    "summary": "A quiet microphone and a muted one can sound identical. I needed a way to tell what Windows knew and when the assistant should respond.",
+    "topic": "Requirements Gathering and Communication",
+    "title": "The Rest of the Question",
+    "summary": "If someone starts asking me how long it takes to walk to the station, I’m already counting blocks.",
     "label": "Read entry →"
   },
   {
@@ -152,20 +152,20 @@
     "label": "Read entry →"
   },
   {
-    "file": "offline-beta.html",
+    "file": "one-chair-by-the-window.html",
     "date": "2026-12-13",
-    "topic": "Software development",
-    "title": "What Goes Into an Offline Beta?",
-    "summary": "I separated the Windows viewer from the macOS plan and decided what a tester could learn from sample data.",
+    "topic": "Prototyping and Iterative Design",
+    "title": "One Chair by the Window",
+    "summary": "I like the idea of putting a kitchen table by a sunny window. The part I have trouble picturing is how much room that leaves for opening the refrigerator while somebody’s eating breakfast.",
     "label": "Read entry →"
   },
   {
-    "file": "field-reports.html",
+    "file": "what-helps-someone-find-you.html",
     "date": "2026-12-12",
-    "topic": "Home network defense",
-    "title": "Field Reports",
-    "summary": "The story behind Network Command Post and a simulated incident from size-up through response.",
-    "label": "Read Field Reports"
+    "topic": "Information Relevance and Data Minimization",
+    "title": "What Helps Someone Find You",
+    "summary": "When I picture a crowded fairground, I can hear myself telling someone I’m standing by the food trucks. That narrows it down to about half the fairground.",
+    "label": "Read entry →"
   },
   {
     "file": "seasons-greetings.html",

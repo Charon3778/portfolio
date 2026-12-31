@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A boot warning, an overheating processor and a firewall change reminded me why a successful test needs a clearly defined result.">
+  <meta name="description" content="If I adjusted a door that dragged across the floor, I’d probably swing it open a few times to see whether it still caught.">
   <link rel="canonical" href="https://www.joshuashollenberger.com/pages/journal/testing-changes-before-calling-them-fixed.html">
-  <meta property="og:title" content="Testing Changes Before Calling Them Fixed | Engineering Journal">
-  <meta property="og:description" content="A boot warning, an overheating processor and a firewall change reminded me why a successful test needs a clearly defined result.">
+  <meta property="og:title" content="When Is the Repair Finished? | Engineering Journal">
+  <meta property="og:description" content="If I adjusted a door that dragged across the floor, I’d probably swing it open a few times to see whether it still caught.">
   <meta property="og:url" content="https://www.joshuashollenberger.com/pages/journal/testing-changes-before-calling-them-fixed.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Joshua Shollenberger">
   <meta property="og:image" content="https://www.joshuashollenberger.com/assets/images/profile/joshua-graduation.webp">
   <meta property="og:image:alt" content="Joshua Shollenberger in his graduation cap and gown">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","url":"https://www.joshuashollenberger.com/pages/journal/testing-changes-before-calling-them-fixed.html","name":"Testing Changes Before Calling Them Fixed | Engineering Journal","description":"A boot warning, an overheating processor and a firewall change reminded me why a successful test needs a clearly defined result.","author":{"@type":"Person","@id":"https://www.joshuashollenberger.com/#person","name":"Joshua Shollenberger","url":"https://www.joshuashollenberger.com/pages/about.html","sameAs":["https://www.linkedin.com/in/josh-s-a29ab360/"]},"headline":"Testing Changes Before Calling Them Fixed","datePublished":"2026-12-29"}</script>
-  <title>Testing Changes Before Calling Them Fixed | Engineering Journal</title>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","url":"https://www.joshuashollenberger.com/pages/journal/testing-changes-before-calling-them-fixed.html","name":"When Is the Repair Finished? | Engineering Journal","description":"If I adjusted a door that dragged across the floor, I’d probably swing it open a few times to see whether it still caught.","author":{"@type":"Person","@id":"https://www.joshuashollenberger.com/#person","name":"Joshua Shollenberger","url":"https://www.joshuashollenberger.com/pages/about.html","sameAs":["https://www.linkedin.com/in/josh-s-a29ab360/"]},"headline":"When Is the Repair Finished?","datePublished":"2026-12-29"}</script>
+  <title>When Is the Repair Finished? | Engineering Journal</title>
   <link rel="stylesheet" href="../../css/global.css">
   <link rel="stylesheet" href="../../css/themes.css">
   <link rel="stylesheet" href="../../css/navigation.css">
@@ -38,28 +38,16 @@
   <main id="main" class="container">
     <div class="page-header">
       <a class="lab-back" href="../journal.html">← Engineering Journal</a>
-      <span class="eyebrow">ENGINEERING JOURNAL // Systems engineering / Cybersecurity</span>
-      <h1>Testing Changes Before Calling Them Fixed<span class="accent">.</span></h1>
-      <p>A boot warning, an overheating processor and a firewall change reminded me why a successful test needs a clearly defined result.</p>
+      <span class="eyebrow">ENGINEERING JOURNAL // Verification and Regression Testing</span>
+      <h1>When Is the Repair Finished<span class="accent">?</span></h1>
+      <p>If I adjusted a door that dragged across the floor, I’d probably swing it open a few times to see whether it still caught.</p>
     </div>
     <article class="journal-article">
-      <div class="journal-meta"><span>Joshua Shollenberger</span><time datetime="2026-12-29">December 29, 2026</time><span>Systems engineering / Cybersecurity</span></div>
-      <section>
-        <h2>Isolating the boot warning</h2>
-        <p>A recurring partition-table warning appeared during startup. Rather than assume the operating system or memory was responsible, I compared boots with and without an external storage device. The warning followed the device, even after reformatting it. Startup completed normally when it was disconnected. That narrowed the trigger without proving the underlying cause.</p>
-      </section>
-      <section>
-        <h2>Measuring the cooling improvement</h2>
-        <p>An earlier memory diagnostic had to be stopped because CPU temperatures were too high. I replaced the aging liquid cooler, verified that the pump and fans were operating, and ran four progressively more demanding CPU stress tests under Linux. The short tests completed without reported failures; the highest logged CPU temperature was 55°C during the final run. That is encouraging evidence for cooling under those conditions—not proof of long-term stability. The previous memory test used a different workload, so the readings are not a direct benchmark comparison.</p>
-      </section>
-      <section>
-        <h2>Testing access, not just configuration</h2>
-        <p>I reviewed network addressing and access-control settings before enabling a host firewall. I confirmed that a permitted management connection still worked and that a separate client could not establish the same connection. I also examined rule activity to confirm that the expected rule was being used. A timeout alone does not establish which component rejected the traffic, and these checks did not validate every possible connection path.</p>
-      </section>
-      <section>
-        <h2>Leaving a useful checkpoint</h2>
-        <p>The biggest lesson was to separate a configuration change from its validation. I recorded the conditions, the observed results and the limits of each test. Extended memory testing and backup verification remain separate tasks. A repeatable record makes the next troubleshooting session more productive than starting over with assumptions.</p>
-      </section>
+      <div class="journal-meta"><span>Joshua Shollenberger</span><time datetime="2026-12-29">December 29, 2026</time><span>Verification and Regression Testing</span></div>
+      <p>Then I’d want to close it.</p>
+      <p>Moving a hinge just enough to clear the floor could also move the latch out of line. A door that swings freely and won’t stay shut would leave me with another trip to the toolbox.</p>
+      <p>Today I found myself thinking about how I decide when a job is finished. Writing down what a good result should look like before I start gives me something to come back to when the first encouraging sign appears.</p>
+      <p>I can hear the difference between verification and regression testing in two little words. Does the door clear the floor <em>now</em>? Does it <em>still</em> latch?</p>
     </article>
     <div class="lab-bottom"><a class="button" href="../journal.html">← All journal entries</a></div>
   </main>
