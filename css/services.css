@@ -1,0 +1,75 @@
+#main {
+  --section-pad: clamp(18px, 3vw, 32px);
+  padding: 32px 0;
+}
+#main > section {
+  border: 1px solid var(--accent-border);
+  border-radius: 7px;
+  margin-bottom: 24px;
+  overflow: hidden;
+}
+#main .hero-body {
+  grid-template-columns: 1.18fr 1fr;
+}
+.pitch p {
+  margin: 14px 0 22px;
+  max-width: 49ch;
+}
+.plans {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+.plans article {
+  padding: var(--section-pad);
+}
+article + article {
+  border-left: 1px solid var(--border);
+}
+.plans p {
+  margin: 12px 0;
+  font-size: 15px;
+}
+.price {
+  font: 15px var(--mono);
+  color: var(--accent);
+}
+.plans h3 {
+  margin: 12px 0;
+}
+.plans article {
+  display: flex;
+  flex-direction: column;
+}
+.plans p {
+  flex: 1;
+  margin-top: 0;
+}
+.drawing {
+  width: 100%;
+  max-height: 235px;
+}
+details {
+  padding: 16px var(--section-pad);
+  border-top: 1px solid var(--border);
+}
+summary {
+  cursor: pointer;
+  color: var(--accent);
+  font: 15px var(--mono);
+}
+details p {
+  margin-top: 12px;
+}
+@media (max-width: 850px) {
+  #main .hero-body,
+  .plans {
+    grid-template-columns: 1fr;
+  }
+  article + article {
+    border: 0;
+    border-top: 1px solid var(--border);
+  }
+  .drawing {
+    max-height: 175px;
+  }
+}

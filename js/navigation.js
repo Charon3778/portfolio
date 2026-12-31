@@ -16,6 +16,15 @@ if (toggle && nav) {
 }
 
 if (nav) {
+  const contact = nav.querySelector('a[data-page="contact"]');
+  if (contact && !nav.querySelector('a[data-page="services"]')) {
+    const services = document.createElement("a");
+    services.href = new URL("services.html", contact.href).href;
+    services.dataset.page = "services";
+    services.textContent = "Services";
+    contact.before(services);
+  }
+
   const lab = nav.querySelector('a[data-page="lab"]');
   if (lab && !nav.querySelector('a[data-page="journal"]')) {
     const journal = document.createElement("a");
