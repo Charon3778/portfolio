@@ -2,3 +2,10 @@
 .contact-list a { display: block; overflow-wrap: anywhere; }
 
 .contact-list h2 { font-size: 1.2rem; }
+
+
+#main #website { margin-block-end: var(--panel-gap, 24px); }
+#website .button { max-width: 100%; text-align: center; overflow-wrap: anywhere; }
+@media (max-width: 619px) {
+  #website .button { width: 100%; }
+}
