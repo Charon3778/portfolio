@@ -9,3 +9,32 @@
 @media (max-width: 619px) {
   #website .button { width: 100%; }
 }
+
+/* Keep each icon with its heading when navigation.js builds the numbered cards. */
+.contact-list h2 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+}
+.contact-icon { flex: none; display: block; }
+#main .contact-list .panel-card > .panel-title { border-bottom: 0; }
+#main .contact-list .panel-card > .panel-foot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+#main .contact-list .panel-links {
+  width: 100%;
+  margin: 0;
+  justify-content: flex-start;
+}
+#main .contact-list .panel-links a {
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+@media (min-width: 821px) and (max-width: 1030px) {
+  #main .contact-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #main .contact-list > :first-child { grid-column: 1 / -1; }
+}
