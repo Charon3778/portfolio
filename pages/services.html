@@ -57,6 +57,7 @@
     <link rel="stylesheet" href="../css/home.css" />
     <link rel="stylesheet" href="../css/services.css" />
     <script defer src="../js/navigation.js"></script>
+    <script defer src="../js/analytics-events.js?v=3"></script>
 
     <link
       rel="icon"
@@ -144,6 +145,7 @@
             <div class="actions">
               <a
                 class="button primary"
+                data-event="services_consultation_click"
                 href="mailto:joshuashollenberger@me.com?subject=A%20free%20website%20consultation&amp;body=Hi%20Joshua%2C%0A%0AI%E2%80%99d%20like%20to%20discuss%20a%20free%20website%20consultation.%0A%0AProject%20details%3A%20%0ACurrent%20website%20%28if%20any%29%3A%20%0APreferred%20timeline%3A%20%0A"
                 >Request a free consultation</a
               >
@@ -352,12 +354,13 @@
               Promote an event or introduce a service with one page and a clear
               way to sign up or get in touch.
             </p>
-            <button class="launch" data-site="run" aria-haspopup="dialog">
+            <button class="launch" data-event="services_single_page_demo_click" data-site="run" aria-haspopup="dialog">
               Try event demo →
             </button>
             <div class="bar">
               <strong>From $250</strong
               ><a
+                data-event="services_single_page_inquiry_click"
                 href="mailto:joshuashollenberger@me.com?subject=A%20single%20page%20website&amp;body=Hi%20Joshua%2C%0A%0AI%E2%80%99d%20like%20to%20discuss%20a%20single%20page%20website.%0A%0AProject%20details%3A%20%0ACurrent%20website%20%28if%20any%29%3A%20%0APreferred%20timeline%3A%20%0A"
                 aria-label="Ask about Single page"
                 >Inquire →</a
@@ -378,12 +381,13 @@
               See how I present my own projects, technical experience and résumé
               on my personal website.
             </p>
-            <button class="launch" data-site="portfolio" aria-haspopup="dialog">
+            <button class="launch" data-event="services_portfolio_demo_click" data-site="portfolio" aria-haspopup="dialog">
               Explore my portfolio →
             </button>
             <div class="bar">
               <strong>From $300</strong
               ><a
+                data-event="services_portfolio_inquiry_click"
                 href="mailto:joshuashollenberger@me.com?subject=A%20personal%20portfolio%20website&amp;body=Hi%20Joshua%2C%0A%0AI%E2%80%99d%20like%20to%20discuss%20a%20personal%20portfolio%20website.%0A%0AProject%20details%3A%20%0ACurrent%20website%20%28if%20any%29%3A%20%0APreferred%20timeline%3A%20%0A"
                 aria-label="Ask about Personal portfolio"
                 >Inquire →</a
@@ -404,12 +408,13 @@
               Give customers 3–5 pages to explore your services, find your
               location and request a quote.
             </p>
-            <button class="launch" data-site="cabinetry" aria-haspopup="dialog">
+            <button class="launch" data-event="services_business_demo_click" data-site="cabinetry" aria-haspopup="dialog">
               Try business demo →
             </button>
             <div class="bar">
               <strong>From $600</strong
               ><a
+                data-event="services_business_inquiry_click"
                 href="mailto:joshuashollenberger@me.com?subject=A%20small%20business%20website&amp;body=Hi%20Joshua%2C%0A%0AI%E2%80%99d%20like%20to%20discuss%20a%20small%20business%20website.%0A%0AProject%20details%3A%20%0ACurrent%20website%20%28if%20any%29%3A%20%0APreferred%20timeline%3A%20%0A"
                 aria-label="Ask about Small business"
                 >Inquire →</a
@@ -427,7 +432,8 @@
           </div>
           <a
             class="button"
-            href="mailto:joshuashollenberger@me.com?subject=A%20website%20redesign%20quote&amp;body=Hi%20Joshua%2C%0A%0AI%E2%80%99d%20like%20to%20discuss%20a%20website%20redesign%20quote.%0A%0AProject%20details%3A%20%0ACurrent%20website%20%28if%20any%29%3A%20%0APreferred%20timeline%3A%20%0A"
+            data-event="services_redesign_quote_click"
+                href="mailto:joshuashollenberger@me.com?subject=A%20website%20redesign%20quote&amp;body=Hi%20Joshua%2C%0A%0AI%E2%80%99d%20like%20to%20discuss%20a%20website%20redesign%20quote.%0A%0AProject%20details%3A%20%0ACurrent%20website%20%28if%20any%29%3A%20%0APreferred%20timeline%3A%20%0A"
             aria-label="Request a website redesign quote today"
             >Request a quote today ↗</a
           >
@@ -442,7 +448,8 @@
           </div>
           <a
             class="button"
-            href="mailto:joshuashollenberger@me.com?subject=A%20website%20maintenance%20quote&amp;body=Hi%20Joshua%2C%0A%0AI%E2%80%99d%20like%20to%20discuss%20a%20website%20maintenance%20quote.%0A%0AProject%20details%3A%20%0ACurrent%20website%20%28if%20any%29%3A%20%0APreferred%20timeline%3A%20%0A"
+            data-event="services_maintenance_quote_click"
+                href="mailto:joshuashollenberger@me.com?subject=A%20website%20maintenance%20quote&amp;body=Hi%20Joshua%2C%0A%0AI%E2%80%99d%20like%20to%20discuss%20a%20website%20maintenance%20quote.%0A%0AProject%20details%3A%20%0ACurrent%20website%20%28if%20any%29%3A%20%0APreferred%20timeline%3A%20%0A"
             aria-label="Request a website maintenance quote today"
             >Request a quote today ↗</a
           >
