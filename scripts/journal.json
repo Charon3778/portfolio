@@ -1,5 +1,13 @@
 [
   {
+    "file": "the-line-without-a-name.html",
+    "date": "2026-12-31",
+    "topic": "Measurement and Datums",
+    "title": "The Line Without a Name",
+    "summary": "Imagine a family marking the kids’ heights on a wooden doorframe every New Year’s Eve. I can picture the youngest one trying to gain an eighth of an inch by standing just a little straighter.",
+    "label": "Read entry →"
+  },
+  {
     "file": "what-i-know-and-what-i-assume.html",
     "date": "2026-12-30",
     "topic": "Engineering practice",
@@ -24,11 +32,11 @@
     "label": "Read entry →"
   },
   {
-    "file": "one-more-step-after-a-restore.html",
+    "file": "a-recipe-someone-else-can-use.html",
     "date": "2026-12-27",
-    "topic": "Systems testing",
-    "title": "One More Step After a Restore",
-    "summary": "The progress bar reached 100 percent. The next morning I wanted to know if I could actually use the restored copy.",
+    "topic": "Usability Testing",
+    "title": "A Recipe Someone Else Can Use",
+    "summary": "A family recipe might tell me to add enough flour for the dough to feel right. Whoever wrote it probably knew exactly what that meant.",
     "label": "Read entry →"
   },
   {
@@ -56,11 +64,11 @@
     "label": "Read entry →"
   },
   {
-    "file": "desktop-to-home-server.html",
+    "file": "before-the-last-box.html",
     "date": "2026-12-24",
-    "topic": "Systems engineering",
-    "title": "Turning a Desktop Into My Home Server",
-    "summary": "I moved two virtual machines to a rebuilt PC. Both showed up in the dashboard, but the first one refused to start.",
+    "topic": "Backward Planning",
+    "title": "Before the Last Box",
+    "summary": "There’s one box I’d want to unpack first after a move. It would have the kettle, a couple of mugs and everything I need for breakfast.",
     "label": "Read entry →"
   },
   {
@@ -74,33 +82,41 @@
   {
     "file": "portfolio-design-standard.html",
     "date": "2026-12-22",
-    "topic": "Front-end engineering / User experience",
-    "title": "How Three Project Cards Changed My Entire Portfolio",
-    "summary": "A slideshow glitch led me to rethink how cards, typography, and navigation work together across my portfolio.",
+    "topic": "Visual Hierarchy",
+    "title": "How I Choose What Gets the Most Space",
+    "summary": "When I look at a row of book covers, I expect the title to be easy to find. I don’t expect every title to take up exactly two lines.",
     "label": "Read entry →"
   },
   {
-    "file": "seo-and-resume-analytics.html",
+    "file": "a-heading-worth-reading.html",
     "date": "2026-12-21",
-    "topic": "Web analytics",
-    "title": "Measuring Résumé Clicks and Improving Search Visibility",
-    "summary": "I separated test clicks from visitor activity, added safeguards to my analytics backend, and improved the search metadata across my portfolio.",
+    "topic": "Information Architecture",
+    "title": "A Heading Worth Reading",
+    "summary": "If I’m looking for a cinnamon roll recipe, I’ll probably turn to C in the index. The person who wrote the cookbook might have put it under B for bread or R for rolls.",
     "label": "Read entry →"
   },
   {
-    "file": "sitemap-redirects.html",
+    "file": "the-address-on-the-invitation.html",
     "date": "2026-12-21",
-    "topic": "Technical SEO",
-    "title": "Why Did All 39 Sitemap URLs Fail?",
-    "summary": "I traced 39 HTTP 308 responses to a shared redirect and tested the www addresses before deploying my sitemap.",
+    "topic": "Verification and Validation",
+    "title": "The Address on the Invitation",
+    "summary": "Imagine mailing invitations to a gathering and discovering that the address sends people to the back of the building.",
     "label": "Read entry →"
   },
   {
-    "file": "infrastructure-and-recovery.html",
+    "file": "the-second-set-of-instructions.html",
     "date": "2026-12-20",
-    "topic": "Systems engineering",
-    "title": "Infrastructure and Systems Engineering",
-    "summary": "I formatted an external drive for backups and tested recovery by restoring a virtual machine.",
+    "topic": "Design for Maintainability",
+    "title": "The Second Set of Instructions",
+    "summary": "Printed instructions for putting a desk together can be surprisingly little help when it’s time to move it.",
+    "label": "Read entry →"
+  },
+  {
+    "file": "counting-the-audience.html",
+    "date": "2026-12-19",
+    "topic": "Defining a Measurement",
+    "title": "Counting the Audience",
+    "summary": "Picture a school concert with one entrance and an intermission. How would you count the audience?",
     "label": "Read entry →"
   },
   {
@@ -112,19 +128,19 @@
     "label": "Read entry →"
   },
   {
-    "file": "portfolio-analytics.html",
+    "file": "an-empty-basket.html",
     "date": "2026-12-18",
-    "topic": "Web analytics",
-    "title": "What Counts as a Résumé Download?",
-    "summary": "Page views rose from 6 to 14. I still couldn’t tell whether anyone had clicked Download PDF.",
+    "topic": "Choosing a Useful Metric",
+    "title": "An Empty Basket",
+    "summary": "Suppose a basket of trail maps is empty by lunchtime. How many people went hiking?",
     "label": "Read entry →"
   },
   {
-    "file": "inventory-security.html",
+    "file": "what-belongs-on-the-list.html",
     "date": "2026-12-17",
-    "topic": "Data privacy",
-    "title": "What Belongs in a Public Inventory?",
-    "summary": "I split my home lab inventory into two workbooks and learned why the same device name in two cells can reveal different information.",
+    "topic": "Privacy by Design",
+    "title": "What Belongs on the List?",
+    "summary": "Suppose I’m helping organize a neighborhood potluck. The person setting up tables needs to know how many people are coming. The person making place cards needs names.",
     "label": "Read entry →"
   },
   {
@@ -136,19 +152,19 @@
     "label": "Read entry →"
   },
   {
-    "file": "ethernet-link-speed.html",
+    "file": "how-long-is-the-trip.html",
     "date": "2026-12-15",
-    "topic": "Network troubleshooting",
-    "title": "Why Was My Ethernet Link at 1 Gbps?",
-    "summary": "I moved one cable and checked the result in PowerShell. The new link rate answered only part of the speed question.",
+    "topic": "End-to-End Performance",
+    "title": "How Long Is the Trip?",
+    "summary": "An express train could save ten minutes between stations. I’d still like to know what time I’d get home.",
     "label": "Read entry →"
   },
   {
-    "file": "when-access-expires.html",
+    "file": "returning-a-borrowed-key.html",
     "date": "2026-12-14",
-    "topic": "Systems testing",
-    "title": "When Access Expires",
-    "summary": "A lost Ubuntu desktop and a Firefox download marked complete too soon taught me to check both ends of a test.",
+    "topic": "Least Privilege",
+    "title": "Returning a Borrowed Key",
+    "summary": "If I borrowed a neighbor’s key to water the garden while they were away, I’d want to know how they’d like it returned.",
     "label": "Read entry →"
   },
   {

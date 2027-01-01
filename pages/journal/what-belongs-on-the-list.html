@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="How I separated a two-device Excel inventory into a private workbook and an eight-field copy, and what I checked before sharing.">
-  <link rel="canonical" href="https://www.joshuashollenberger.com/pages/journal/inventory-security.html">
-  <meta property="og:title" content="What Belongs in a Public Inventory? | Engineering Journal">
-  <meta property="og:description" content="How I separated a two-device Excel inventory into a private workbook and an eight-field copy, and what I checked before sharing.">
-  <meta property="og:url" content="https://www.joshuashollenberger.com/pages/journal/inventory-security.html">
+  <meta name="description" content="Suppose I’m helping organize a neighborhood potluck. The person setting up tables needs to know how many people are coming. The person making place cards needs names.">
+  <link rel="canonical" href="https://www.joshuashollenberger.com/pages/journal/what-belongs-on-the-list.html">
+  <meta property="og:title" content="What Belongs on the List? | Engineering Journal">
+  <meta property="og:description" content="Suppose I’m helping organize a neighborhood potluck. The person setting up tables needs to know how many people are coming. The person making place cards needs names.">
+  <meta property="og:url" content="https://www.joshuashollenberger.com/pages/journal/what-belongs-on-the-list.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Joshua Shollenberger">
   <meta property="og:image" content="https://www.joshuashollenberger.com/assets/images/profile/joshua-graduation.webp">
   <meta property="og:image:alt" content="Joshua Shollenberger in his graduation cap and gown">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","url":"https://www.joshuashollenberger.com/pages/journal/inventory-security.html","name":"What Belongs in a Public Inventory? | Engineering Journal","description":"How I separated a two-device Excel inventory into a private workbook and an eight-field copy, and what I checked before sharing.","author":{"@type":"Person","@id":"https://www.joshuashollenberger.com/#person","name":"Joshua Shollenberger","url":"https://www.joshuashollenberger.com/pages/about.html","sameAs":["https://www.linkedin.com/in/josh-s-a29ab360/"]},"headline":"What Belongs in a Public Inventory?"}</script>
-  <title>What Belongs in a Public Inventory? | Engineering Journal</title>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","url":"https://www.joshuashollenberger.com/pages/journal/what-belongs-on-the-list.html","name":"What Belongs on the List? | Engineering Journal","description":"Suppose I’m helping organize a neighborhood potluck. The person setting up tables needs to know how many people are coming. The person making place cards needs names.","author":{"@type":"Person","@id":"https://www.joshuashollenberger.com/#person","name":"Joshua Shollenberger","url":"https://www.joshuashollenberger.com/pages/about.html","sameAs":["https://www.linkedin.com/in/josh-s-a29ab360/"]},"headline":"What Belongs on the List?","datePublished":"2026-12-17"}</script>
+  <title>What Belongs on the List? | Engineering Journal</title>
   <link rel="stylesheet" href="../../css/global.css">
   <link rel="stylesheet" href="../../css/themes.css">
   <link rel="stylesheet" href="../../css/navigation.css">
@@ -38,26 +38,15 @@
   <main id="main" class="container">
     <div class="page-header">
       <a class="lab-back" href="../journal.html">← Engineering Journal</a>
-      <span class="eyebrow">ENGINEERING JOURNAL // Data privacy</span>
-      <h1>What Belongs in a Public Inventory<span class="accent">?</span></h1>
-      <p>My home lab inventory had just two devices. The harder question was how much someone else needed to know about them.</p>
+      <span class="eyebrow">ENGINEERING JOURNAL // Privacy by Design</span>
+      <h1>What Belongs on the List?<span class="accent">.</span></h1>
+      <p>Suppose I’m helping organize a neighborhood potluck. The person setting up tables needs to know how many people are coming. The person making place cards needs names.</p>
     </div>
     <article class="journal-article">
-      <div class="journal-meta"><span>Joshua Shollenberger</span><time datetime="2026-12-17">December 17, 2026</time><span>Data privacy</span></div>
-      <section>
-        <h2>Two copies for two jobs</h2>
-        <p>If I’m troubleshooting a device, I want its maintenance history close at hand. Someone reading my portfolio only needs to know what the device does in the lab. That distinction helped me decide which fields to share.</p>
-        <p>I classified five sample fields, then built a separate Excel workbook with eight approved fields. I kept device identifiers, network details, purchase records, and maintenance history in the encrypted original.</p>
-      </section>
-      <section>
-        <h2>Why I checked the formulas</h2>
-        <p>Two cells can display the same device name. One might hold plain text, while the other gets its value from a formula that points to a private workbook. Copying the formula could bring that reference along with it.</p>
-        <p>I reviewed the visible cells in columns A through H of the public copy and found no formulas. Then I reopened the encrypted original with my password and confirmed that both device records were intact.</p>
-      </section>
-      <section>
-        <h2>Where the check stops</h2>
-        <p>I can say what I saw in those eight columns. That check alone can’t tell me what’s in a hidden worksheet, a comment, or the file’s properties. Before sharing the workbook itself, I’d run Excel’s Document Inspector on a copy and review what it finds.</p>
-      </section>
+      <div class="journal-meta"><span>Joshua Shollenberger</span><time datetime="2026-12-17">December 17, 2026</time><span>Privacy by Design</span></div>
+      <p>If I’m carrying folding chairs across the lawn, a number will do.</p>
+      <p>There’s a quiet kind of respect in taking the time to make a shorter list. It asks me to consider what each person needs for their part of the job and how much everyone else has trusted me to keep to myself.</p>
+      <p>Privacy by design can start with a blank sheet of paper. I’d give the setup crew two columns, one for the table number and one for the number of chairs. Nobody has to remember to cross out a name later.</p>
     </article>
     <div class="lab-bottom"><a class="button" href="../journal.html">← All journal entries</a></div>
   </main>

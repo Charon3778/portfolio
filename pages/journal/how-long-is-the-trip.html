@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="I moved one cable and checked the result in PowerShell. The new link rate answered only part of the speed question.">
-  <link rel="canonical" href="https://www.joshuashollenberger.com/pages/journal/ethernet-link-speed.html">
-  <meta property="og:title" content="Why Was My Ethernet Link at 1 Gbps? | Engineering Journal">
-  <meta property="og:description" content="I moved one cable and checked the result in PowerShell. The new link rate answered only part of the speed question.">
-  <meta property="og:url" content="https://www.joshuashollenberger.com/pages/journal/ethernet-link-speed.html">
+  <meta name="description" content="An express train could save ten minutes between stations. I’d still like to know what time I’d get home.">
+  <link rel="canonical" href="https://www.joshuashollenberger.com/pages/journal/how-long-is-the-trip.html">
+  <meta property="og:title" content="How Long Is the Trip? | Engineering Journal">
+  <meta property="og:description" content="An express train could save ten minutes between stations. I’d still like to know what time I’d get home.">
+  <meta property="og:url" content="https://www.joshuashollenberger.com/pages/journal/how-long-is-the-trip.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Joshua Shollenberger">
   <meta property="og:image" content="https://www.joshuashollenberger.com/assets/images/profile/joshua-graduation.webp">
   <meta property="og:image:alt" content="Joshua Shollenberger in his graduation cap and gown">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","url":"https://www.joshuashollenberger.com/pages/journal/ethernet-link-speed.html","name":"Why Was My Ethernet Link at 1 Gbps? | Engineering Journal","description":"I moved one cable and checked the result in PowerShell. The new link rate answered only part of the speed question.","author":{"@type":"Person","@id":"https://www.joshuashollenberger.com/#person","name":"Joshua Shollenberger","url":"https://www.joshuashollenberger.com/pages/about.html","sameAs":["https://www.linkedin.com/in/josh-s-a29ab360/"]},"headline":"Why Was My Ethernet Link at 1 Gbps?"}</script>
-  <title>Why Was My Ethernet Link at 1 Gbps? | Engineering Journal</title>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","url":"https://www.joshuashollenberger.com/pages/journal/how-long-is-the-trip.html","name":"How Long Is the Trip? | Engineering Journal","description":"An express train could save ten minutes between stations. I’d still like to know what time I’d get home.","author":{"@type":"Person","@id":"https://www.joshuashollenberger.com/#person","name":"Joshua Shollenberger","url":"https://www.joshuashollenberger.com/pages/about.html","sameAs":["https://www.linkedin.com/in/josh-s-a29ab360/"]},"headline":"How Long Is the Trip?","datePublished":"2026-12-15"}</script>
+  <title>How Long Is the Trip? | Engineering Journal</title>
   <link rel="stylesheet" href="../../css/global.css">
   <link rel="stylesheet" href="../../css/themes.css">
   <link rel="stylesheet" href="../../css/navigation.css">
@@ -38,24 +38,15 @@
   <main id="main" class="container">
     <div class="page-header">
       <a class="lab-back" href="../journal.html">← Engineering Journal</a>
-      <span class="eyebrow">ENGINEERING JOURNAL // Network troubleshooting</span>
-      <h1>Why Was My Ethernet Link at 1 Gbps<span class="accent">?</span></h1>
-      <p>My desktop’s Ethernet adapter supported 2.5 Gbps. When I checked the active connection, Windows reported 1 Gbps.</p>
+      <span class="eyebrow">ENGINEERING JOURNAL // End-to-End Performance</span>
+      <h1>How Long Is the Trip?<span class="accent">.</span></h1>
+      <p>An express train could save ten minutes between stations. I’d still like to know what time I’d get home.</p>
     </div>
     <article class="journal-article">
-      <div class="journal-meta"><span>Joshua Shollenberger</span><time datetime="2026-12-15">December 15, 2026</time><span>Network troubleshooting</span></div>
-      <section>
-        <h2>Check both ends of the cable</h2>
-        <p>I started with <code>Get-NetAdapter -Physical</code> in PowerShell and looked at the Ethernet row. The adapter was up. The port at the other end of the cable supported only 1 Gbps, which explained the number Windows showed.</p>
-      </section>
-      <section>
-        <h2>Change one thing</h2>
-        <p>I moved the same cable to the router’s 2.5 Gbps port and ran the command again. The status was still <strong>Up</strong>. This time, <strong>LinkSpeed</strong> read <strong>2.5 Gbps</strong>. I didn’t need to buy a new adapter or cable.</p>
-      </section>
-      <section>
-        <h2>What the number tells me</h2>
-        <p>That reading describes the link between the desktop and the router. I hadn’t timed a file transfer or measured internet throughput. To see how much faster a file would move, I’d repeat the same transfer to a second wired device that could keep up with the faster link.</p>
-      </section>
+      <div class="journal-meta"><span>Joshua Shollenberger</span><time datetime="2026-12-15">December 15, 2026</time><span>End-to-End Performance</span></div>
+      <p>The local train stops a block from my house. The express skips that stop, so I’d need a bus for the last mile. If I just missed the connection, I could spend fifteen minutes on a bench watching the advantage disappear.</p>
+      <p>Suddenly the slower train looks pretty good.</p>
+      <p>For this trip, I’d measure end-to-end performance from the moment I leave work until I turn the key in my front door. The fifteen minutes on the bench belong in that measurement. They’re part of my evening.</p>
     </article>
     <div class="lab-bottom"><a class="button" href="../journal.html">← All journal entries</a></div>
   </main>

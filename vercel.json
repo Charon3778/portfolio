@@ -56,6 +56,56 @@
       "source": "/pages/journal/field-reports.html",
       "destination": "/pages/journal/what-helps-someone-find-you.html",
       "permanent": true
+    },
+    {
+      "source": "/pages/journal/one-more-step-after-a-restore.html",
+      "destination": "/pages/journal/a-recipe-someone-else-can-use.html",
+      "permanent": true
+    },
+    {
+      "source": "/pages/journal/desktop-to-home-server.html",
+      "destination": "/pages/journal/before-the-last-box.html",
+      "permanent": true
+    },
+    {
+      "source": "/pages/journal/sitemap-redirects.html",
+      "destination": "/pages/journal/the-address-on-the-invitation.html",
+      "permanent": true
+    },
+    {
+      "source": "/pages/journal/seo-and-resume-analytics.html",
+      "destination": "/pages/journal/a-heading-worth-reading.html",
+      "permanent": true
+    },
+    {
+      "source": "/pages/journal/infrastructure-and-recovery.html",
+      "destination": "/pages/journal/the-second-set-of-instructions.html",
+      "permanent": true
+    },
+    {
+      "source": "/pages/journal/click-events.html",
+      "destination": "/pages/journal/counting-the-audience.html",
+      "permanent": true
+    },
+    {
+      "source": "/pages/journal/portfolio-analytics.html",
+      "destination": "/pages/journal/an-empty-basket.html",
+      "permanent": true
+    },
+    {
+      "source": "/pages/journal/inventory-security.html",
+      "destination": "/pages/journal/what-belongs-on-the-list.html",
+      "permanent": true
+    },
+    {
+      "source": "/pages/journal/ethernet-link-speed.html",
+      "destination": "/pages/journal/how-long-is-the-trip.html",
+      "permanent": true
+    },
+    {
+      "source": "/pages/journal/when-access-expires.html",
+      "destination": "/pages/journal/returning-a-borrowed-key.html",
+      "permanent": true
     }
   ]
 }

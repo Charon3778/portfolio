@@ -15,7 +15,7 @@ entries.sort(key=lambda e: date.fromisoformat(e["date"]), reverse=True)
 by_file = {e["file"]: e for e in entries}
 if len(by_file) != len(entries) or not all(re.fullmatch(r'[\w-]+\.html', f) for f in by_file):
     raise ValueError("Check article paths and duplicate entries")
-featured = ["infrastructure-and-recovery.html", "ethernet-link-speed.html", "technical-lab.html"]
+featured = ["the-second-set-of-instructions.html", "how-long-is-the-trip.html", "technical-lab.html"]
 size = 10
 count = (len(entries)+size-1)//size
 months = {}

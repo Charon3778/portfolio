@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A slideshow glitch led me to rethink how cards, typography, and navigation work together across my portfolio.">
+  <meta name="description" content="When I look at a row of book covers, I expect the title to be easy to find. I don’t expect every title to take up exactly two lines.">
   <link rel="canonical" href="https://www.joshuashollenberger.com/pages/journal/portfolio-design-standard.html">
-  <meta property="og:title" content="How Three Project Cards Changed My Entire Portfolio | Engineering Journal">
-  <meta property="og:description" content="A slideshow glitch led me to rethink how cards, typography, and navigation work together across my portfolio.">
+  <meta property="og:title" content="How I Choose What Gets the Most Space | Engineering Journal">
+  <meta property="og:description" content="When I look at a row of book covers, I expect the title to be easy to find. I don’t expect every title to take up exactly two lines.">
   <meta property="og:url" content="https://www.joshuashollenberger.com/pages/journal/portfolio-design-standard.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Joshua Shollenberger">
   <meta property="og:image" content="https://www.joshuashollenberger.com/assets/images/profile/joshua-graduation.webp">
   <meta property="og:image:alt" content="Joshua Shollenberger in his graduation cap and gown">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","url":"https://www.joshuashollenberger.com/pages/journal/portfolio-design-standard.html","name":"How Three Project Cards Changed My Entire Portfolio | Engineering Journal","description":"A slideshow glitch led me to rethink how cards, typography, and navigation work together across my portfolio.","author":{"@type":"Person","@id":"https://www.joshuashollenberger.com/#person","name":"Joshua Shollenberger","url":"https://www.joshuashollenberger.com/pages/about.html","sameAs":["https://www.linkedin.com/in/josh-s-a29ab360/"]},"headline":"How Three Project Cards Changed My Entire Portfolio","datePublished":"2026-12-22"}</script>
-  <title>How Three Project Cards Changed My Entire Portfolio | Engineering Journal</title>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","url":"https://www.joshuashollenberger.com/pages/journal/portfolio-design-standard.html","name":"How I Choose What Gets the Most Space | Engineering Journal","description":"When I look at a row of book covers, I expect the title to be easy to find. I don’t expect every title to take up exactly two lines.","author":{"@type":"Person","@id":"https://www.joshuashollenberger.com/#person","name":"Joshua Shollenberger","url":"https://www.joshuashollenberger.com/pages/about.html","sameAs":["https://www.linkedin.com/in/josh-s-a29ab360/"]},"headline":"How I Choose What Gets the Most Space","datePublished":"2026-12-22"}</script>
+  <title>How I Choose What Gets the Most Space | Engineering Journal</title>
   <link rel="stylesheet" href="../../css/global.css">
   <link rel="stylesheet" href="../../css/themes.css">
   <link rel="stylesheet" href="../../css/navigation.css">
@@ -38,46 +38,15 @@
   <main id="main" class="container">
     <div class="page-header">
       <a class="lab-back" href="../journal.html">← Engineering Journal</a>
-      <span class="eyebrow">ENGINEERING JOURNAL // Front-end engineering</span>
-      <h1>How Three Project Cards Changed My Entire Portfolio<span class="accent">.</span></h1>
-      <p>In one screenshot, the lock from PrivateBrowser was sitting behind the words “Beyond the Hearth.” I could see exactly what was wrong. Explaining what I wanted took a little longer.</p>
+      <span class="eyebrow">ENGINEERING JOURNAL // Visual Hierarchy</span>
+      <h1>How I Choose What Gets the Most Space<span class="accent">.</span></h1>
+      <p>When I look at a row of book covers, I expect the title to be easy to find. I don’t expect every title to take up exactly two lines.</p>
     </div>
     <article class="journal-article">
-      <div class="journal-meta"><span>Joshua Shollenberger</span><time datetime="2026-12-22">December 22, 2026</time><span>HTML / CSS / JavaScript / Responsive design</span></div>
-      <section>
-        <h2>I wanted to keep the homepage</h2>
-        <p>I liked the introduction, the green grid, and the terminal. What I wanted to change was farther down the page. I had three small project cards, and I wanted someone visiting the site to be able to spend a few seconds with each project and see what I had built.</p>
-        <p>I compared a few versions before settling on one. Keep the header and footer solid. Let the grid show through the middle. Keep the artwork fully opaque. That last detail mattered because a snowy cabin is hard to appreciate when grid lines run through it.</p>
-      </section>
-      <section>
-        <h2>What the frozen frame showed me</h2>
-        <p>The transition looked fine at the beginning and end. Halfway through, an image could move behind the neighboring text. Slowing it down would have left the wrong image there even longer.</p>
-        <p>The fix was to give the artwork its own window. The images scale and slide inside a 16:9 frame that clips anything outside it. The descriptions fade separately. Both images follow the same 1.1-second transition, including the trip from the last project back to the first.</p>
-        <p>On the <a href="../../index.html#featured-projects">homepage</a>, each project gets eight seconds of reading time before the next transition when autoplay is active. Visitors can pause, move in either direction, or pick a thumbnail. The case-study link follows the selected project. The slideshow starts paused when reduced motion is requested.</p>
-      </section>
-      <section>
-        <h2>Two different things were being counted</h2>
-        <p>When I looked at the first two cards together, the numbers seemed wrong. The introduction said 01 / 02, but the next card could say 03 / 03. Both counts made sense once I identified what each was counting.</p>
-        <p>Selected Work is always section 02 / 02. PrivateBrowser is project 03 / 03. I gave the slideshow its own labeled counter and kept the section number on the left of the footer. On cards without links, the number can stand on its own.</p>
-      </section>
-      <section>
-        <h2>Why the same font looked different</h2>
-        <p>I kept going back and forth between Home and About. My name looked bigger. At a desktop width of 1,363 pixels, both headings measured 35.2 pixels. The letter spacing and line heights were different, and my name takes up a lot more space than “About Me.”</p>
-        <p>Then I opened <a href="../experience.html">Experience</a> and the <a href="../lab.html">Technical Lab</a>. Their headings measured 72 pixels. On <a href="../projects.html">Projects</a>, a heading inside the first card was larger than the title above it.</p>
-        <p>I moved the sizing rules into the shared card stylesheet. Page and section titles now scale up to 32 pixels at the default text size. I kept the heading levels in the HTML so the document still has a logical outline. After deployment, the main headings on all eight navigation pages measured 32 pixels at the desktop width we checked.</p>
-      </section>
-      <section>
-        <h2>The details I wanted to keep</h2>
-        <p>Each page still has its own color. My favorite example is the blue shield on <a href="../about.html#personal-identity">About</a>. The chevrons remind me of service and discipline, the flame of emergency response, and the command prompt of the satisfaction I get from figuring something out. I wanted the emblem to float beside those stories. The first glow was bright enough to distract me from reading them, so I turned it down.</p>
-        <p>On my iPhone, the shield sat comfortably above the three cards. The graduation photo on the same page sat off to the left. I kept its size and centered it in the single-column layout.</p>
-        <p>The terminal had its own constraint. I wanted a shorter window without losing the Christmas tree. The tree already scaled with the available space, so the desktop frame could change from a square to a wider 16:10 shape. I also kept the white <a href="../resume.html">résumé</a> readable inside its surrounding card.</p>
-      </section>
-      <section>
-        <h2>The last card I caught was on this page</h2>
-        <p>The Featured Entries on the <a href="../journal.html#featured-entries">journal index</a> looked like solid teal blocks. The colors were right. The category and title were sharing a solid header, and there was no excerpt between that header and the footer. Moving the title into the transparent middle brought the grid back without adding filler text.</p>
-        <p>I often know when something feels off before I have the words for it. Comparing screenshots, asking questions, and using AI assistance to work through the code helped me turn that feeling into decisions I can explain. The most useful question was simple. What is this part of the card supposed to do?</p>
-        <p>That is the standard I want to carry forward. When I add a project, I should be able to put the new work into the existing layout and spend my time explaining what I learned. My next checks are keyboard navigation, loading on slower connections, and how the finished pages read on smaller screens.</p>
-      </section>
+      <div class="journal-meta"><span>Joshua Shollenberger</span><time datetime="2026-12-22">December 22, 2026</time><span>Visual Hierarchy</span></div>
+      <p>A long title needs room to wrap. A short one can sit comfortably beside an illustration. What helps me scan the shelf is knowing roughly where to look and being able to pick the title out from everything around it.</p>
+      <p>I want the same thing for someone browsing my portfolio. They ought to be able to tell what a piece is about before deciding how much time to spend with it.</p>
+      <p>Visual hierarchy is about where the eye goes first. I like to imagine taking three steps back from a printed page. If I can still read the page number but I’ve lost the title, I know where to start.</p>
     </article>
     <div class="lab-bottom"><a class="button" href="../journal.html">← All journal entries</a></div>
   </main>
