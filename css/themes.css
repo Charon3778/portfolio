@@ -107,16 +107,16 @@
   --art-glow: #582e20;
 }
 :root[data-theme="journal"] {
-  --background: #0c1009;
-  --panel: #191e11;
-  --accent: #c2e879;
-  --muted: #cbd6b8;
-  --text: #f1f6e9;
-  --border: #37452a;
-  --accent-border: #859e56;
-  --tag-text: #d9f3a7;
-  --tag-bg: #253518;
-  --art-glow: #344923;
+  --background: #020719;
+  --panel: #0e1b33;
+  --accent: #75eafa;
+  --muted: #c1cee6;
+  --text: #f5f8ff;
+  --border: #263953;
+  --accent-border: #53799e;
+  --tag-text: #81eeff;
+  --tag-bg: #0b152a;
+  --art-glow: #181d49;
 }
 .site-nav a[data-page="services"] { --nav-accent: #ff936e; }
-.site-nav a[data-page="journal"] { --nav-accent: #c2e879; }
+.site-nav a[data-page="journal"] { --nav-accent: #75eafa; }

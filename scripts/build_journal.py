@@ -46,6 +46,12 @@ def save(name, title, body):
             data.update(url=url, name=page_title, description=description)
             return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False) + '</script>'
         start = re.sub(r'<script type="application/ld\+json">(.*?)</script>', update_schema, start)
+    # The latest index is also the template for future pages. Keep the interactive
+    # reader on the latest index only and leave the archive as standard HTML.
+    reader = '  <script defer src="../js/coded-journal.js"></script>\n'
+    start = start.replace(reader, "")
+    if name == filename(1):
+        start = start.replace("</head>", reader + "</head>", 1)
     target.write_text(start+"<!-- journal:start -->\n"+body+"\n<!-- journal:end -->\n"+tail, encoding="utf8")
 
 def card(entry, compact=False):
