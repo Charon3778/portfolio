@@ -16,17 +16,17 @@ shell.append(reading);
 const style=document.createElement('link');
 style.rel='stylesheet';
 style.href='/css/coded-journal.css?frame=2';
-const wrapper=document.createElement('div');
-wrapper.hidden=true;
-original.after(wrapper);
-wrapper.append(host);
+host.hidden=true;
 host.removeAttribute('id');
+original.after(host);
 style.onload=()=>{
+ if(!host.hidden||!original.isConnected)return;
+ style.onload=style.onerror=null;
  const title=document.title;
  try{
+  original.remove();
   host.id='main';
-  original.replaceWith(host);
-  wrapper.remove();
+  host.hidden=false;
   const mast=document.querySelector('body > header');
   function fit(){shell.style.setProperty('--mast',Math.ceil(mast?.getBoundingClientRect().height||0)+'px')}
   fit();
@@ -38,7 +38,7 @@ style.onload=()=>{
   console.error('Using the standard journal.',error);
  }
 };
-style.onerror=()=>wrapper.remove();
+style.onerror=()=>host.remove();
 scope.append(style,shell);
 function startJournal(){
 
@@ -102,7 +102,7 @@ const shapes={
  home:'M2 11 12 2l10 9m-17-2v12h14V9M10 21v-7h4v7'
 };
 function icon(k){let s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('class','i glyph-'+k);s.setAttribute('aria-hidden','true');let p=document.createElementNS(s.namespaceURI,'path');p.setAttribute('d',shapes[k]);s.append(p);return s}
-scope.querySelectorAll('[data-i]').forEach(x=>x.prepend(icon(x.dataset.i)));
+scope.querySelectorAll('[data-i]').forEach(x=>{if(!x.querySelector(':scope > svg.i'))x.prepend(icon(x.dataset.i))});
 const btn=(label,fn,c='')=>{let b=E('button',c,label);b.onclick=fn;return b};
 const pressed=(s,on)=>$(s).setAttribute('aria-pressed',String(on));
 const label=(s,v)=>{$(s).setAttribute('aria-label',v);$(s).title=v};
